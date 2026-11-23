@@ -13,6 +13,10 @@ figures/tikz/*.toc
 # MacOS deps
 .DS_Store
 
+# LocalLeaf ignore list stays on this machine
+.leafignore
+.localleaf/
+
 # Internal planning
 .cursor/*
 *draft*

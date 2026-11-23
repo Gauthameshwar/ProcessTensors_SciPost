@@ -337,18 +337,18 @@ For a suitably defined history--future Choi operator $\Upsilon_{HF}$, a witness 
 \begin{equation}
     \label{eq:memory-witness-sdp}
     \begin{aligned}
-        \min_{P,Q}\quad&
+        \min_{Q}\quad&
         \operatorname{Tr}\!\left[W\Upsilon_{HF}\right],
         \\[-2pt]
-        W&=P+\Lambda^\dagger(Q),\qquad P,Q\succeq0,
+        W&=\Lambda^\dagger(Q),\qquad Q\succeq0,
         \\
-        &\operatorname{Tr}(P+Q)=1,
+        &\operatorname{Tr}(Q)=1,
     \end{aligned}
 \end{equation}
 %
 where $\Lambda^\dagger$ is the adjoint map.
 By construction, $\operatorname{Tr}(W\sigma)\geq0$ for every $\sigma$ in the chosen classical-memory set, so a negative optimum certifies quantum memory relative to that ansatz.
-Partial transposition, $\Lambda=T_F$, is a familiar special case: it yields the decomposable form $W=P+Q^{T_F}$ used in entanglement-witness searches~\cite{giarmatzi2021witnessing}.
+Partial transposition, $\Lambda=T_F$, is a familiar special case: it yields the decomposable form $W=Q^{T_F}$ used in entanglement-witness searches~\cite{giarmatzi2021witnessing}.
 Julia's \texttt{JuMP.jl} modelling interface and semidefinite solvers such as \texttt{Clarabel.jl} offer a direct numerical route~\cite{dunning2017jump,goulart2024clarabel}.
 
 A first implementation could use the existing \texttt{evaluate\_process} interface to contract unwanted temporal legs with specified instruments or deterministic closures, while retaining only the history and future legs of interest.
@@ -357,13 +357,13 @@ Restricting the search to a small temporal window is important: although the ful
 The selected closures must preserve the intended operational interpretation of the history--future division; a witness on this reduced object certifies the corresponding reduced process, while an inconclusive result does not rule out quantum memory in the full process.
 
 A more ambitious extension would optimise witnesses directly against the Choi PT--MPO, avoiding its dense reconstruction.
-Inspired by locally purified matrix-product representations and matrix-product quantum channels~\cite{Verstraete2004,stucchi2026channels,yauk2026locallypurifiable}, one could parameterise the positive parts of a witness associated with the chosen map $\Lambda$ using auxiliary MPOs $X$ and $Y$,
+Inspired by locally purified matrix-product representations and matrix-product quantum channels~\cite{Verstraete2004,stucchi2026channels,yauk2026locallypurifiable}, one could parameterise the positive parts of a witness associated with the chosen map $\Lambda$ using an auxiliary MPO $X$,
 %
 \begin{equation}
     \label{eq:memory-witness-mpo}
-    W=X^\dagger X+\Lambda^\dagger\!\bigl(Y^\dagger Y\bigr),
+    W=\Lambda^\dagger\!\bigl(X^\dagger X\bigr),
     \qquad
-    \operatorname{Tr}(X^\dagger X+Y^\dagger Y)=1.
+    \operatorname{Tr}(X^\dagger X)=1.
 \end{equation}
 %
 Provided $\Lambda$ satisfies the classical-memory positivity condition above, this construction preserves the corresponding witness constraint throughout a variational search, while $\operatorname{Tr}(W\Upsilon_{HF})$ can be evaluated by tensor-network contractions.
