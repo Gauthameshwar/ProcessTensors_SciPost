@@ -2,7 +2,7 @@
 \label{app:sequential-ace}
 
 The ACE builder introduced in Sec.~\ref{subsec:pt-builders} constructs the environmental influence by adding one microscopic mode at a time and compressing the resulting temporal bonds.
-Here we describe this update in more detail, following the original ACE construction~\cite{Cygorek2022} and its implementation in the ACE toolkit~\cite{CygorekGauger2024}, 
+Here we describe this update in more detail, following the original ACE construction~\cite{cygorekSimulationOpenQuantum2022} and its implementation in the ACE toolkit~\cite{cygorekACEGeneralpurposeNonMarkovian2024}, 
 The system operations remain open during construction, so the resulting PT-MPO can subsequently be used with different instrument sequences. 
 
 Figure~\ref{fig:sequential-ace} shows the join for four modes and three propagation intervals, with time running from right to left. 
@@ -23,7 +23,7 @@ After every mode has been absorbed and the temporal bonds compressed, the networ
     The vertical legs of each bath mode contain the influence of that bath mode on the system. 
     By merging this leg sequentially for each bath mode with SVD truncation, we can retain only the relevant influence on the system at each timestep. 
     Repeating this over all bath modes gives the final PT-MPO. 
-    Figure adapted from Lacroix \textit{et al.}~\cite{LacroixReview2026}.}
+    Figure adapted from Lacroix \textit{et al.}~\cite{lacroixTensorNetworkMethods2026}.}
     \label{fig:sequential-ace}
 \end{figure}
 %
@@ -65,7 +65,7 @@ At a sweep step, the appropriate core and any factor carried from its neighbour 
 \end{equation}
 %
 One factor becomes the updated core, while the remaining factor is absorbed into the next core in the sweep direction. 
-Sweeping through the chain carries information from the initial state and final trace into the intermediate tensors~\cite{Cygorek2022}. 
+Sweeping through the chain carries information from the initial state and final trace into the intermediate tensors~\cite{cygorekSimulationOpenQuantum2022}. 
 Its dimension is determined by how well that influence can be compressed over the chosen time interval. 
 
 The two schedules compared in Sec.~\ref{subsec:ace-compressors} differ in when this truncation is performed. The \texttt{:canonzip} schedule completes the mode join without truncation, canonicalises towards the final time, and then performs a reverse relative-SVD sweep. 
@@ -73,6 +73,6 @@ The \texttt{:zipup\_cpp} schedule truncates during the forward join and subseque
 The same numerical cutoff therefore need not give the same accuracy in both schedules. 
 We refer to Sec.~\ref{subsec:ace-compressors} for their measured accuracy and computational cost. 
 
-Driven or dissipative modes modify the first ingredient, while tree-like ACE joins partial influences hierarchically and introduces preselection and further compression sweeps~\cite{Cygorek2024Treelike}.
+Driven or dissipative modes modify the first ingredient, while tree-like ACE joins partial influences hierarchically and introduces preselection and further compression sweeps~\cite{TreelikeProcessTensor}.
 These are the extension points described in Sec.~\ref{sec:roadmap} and can retain the same final \texttt{ProcessTensor} representation.
 Initially correlated modes or direct intermode interactions instead require revisiting the independent-mode decomposition used above.

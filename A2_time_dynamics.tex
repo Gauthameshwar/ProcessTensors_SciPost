@@ -15,7 +15,7 @@ If \(\lvert\rho(0)\rangle\!\rangle\) is an initial Liouville MPS and \(\mathcal 
 \texttt{ProcessTensors.jl} extends the time-evolution algorithms provided by \texttt{ITensorMPS.jl} to its typed Hilbert- and Liouville-space objects.\footnote{The gate-based MPS time-evolution interface is documented at \url{https://docs.itensor.org/ITensorMPS/stable/tutorials/MPSTimeEvolution.html}.}
 These routines are useful for time-local master equations and provide reference trajectories against which process tensor calculations can be validated.
 
-For a small two-spin example, Liouville-space TEBD approximates the propagator over successive time steps by constructing local gates for \(\exp(\Delta t\,\mathcal L)\) from a Hilbert-space Hamiltonian and local dissipators~\cite{Vidal2004,ZwolakVidal2004,Daley2004,WhiteFeiguin2004}:
+For a small two-spin example, Liouville-space TEBD approximates the propagator over successive time steps by constructing local gates for \(\exp(\Delta t\,\mathcal L)\) from a Hilbert-space Hamiltonian and local dissipators~\cite{vidalEfficientSimulationOneDimensional2004,MixedStateDynamicsOneDimensional,daleyTimedependentDensitymatrixRenormalizationgroup2004,RealTimeEvolutionUsing}:
 %
 \begin{juliacode}[
   caption={Time evolution of a dissipative Liouville-space state with TEBD.},
@@ -65,10 +65,10 @@ rho_L_tdvp = tdvp(
 \end{juliacode}
 %
 
-The two methods expose the same physical time dynamics through different tensor-network approximations: TEBD applies compressed local gates from the second-order Strang splitting~\cite{Strang1968,Suzuki1976}, whereas two-site TDVP projects the Liouvillian evolution onto the MPS tangent space and integrates it~\cite{Haegeman2011,Haegeman2016,Lubich2015}.
+The two methods expose the same physical time dynamics through different tensor-network approximations: TEBD applies compressed local gates from the second-order Strang splitting~\cite{strangConstructionComparisonDifference1968,suzukiGeneralizedTrottersFormula1976}, whereas two-site TDVP projects the Liouvillian evolution onto the MPS tangent space and integrates it~\cite{haegemanTimeDependentVariationalPrinciple2011,haegemanUnifyingTimeEvolution2016,lubichTimeIntegrationTensor2015}.
 In either case, convergence should be checked with respect to the time step, truncation cutoff, and maximum bond dimension.
 The resulting trajectory should also be validated by monitoring trace, Hermiticity, and positivity.
 
 Complete discussions of Trotter order, TDVP parameters, dense validation, and time-resolved observables are available in the \href{https://gauthameshwar.github.io/ProcessTensors.jl/stable/tutorials/unitary_dynamics/}{unitary-dynamics} and \href{https://gauthameshwar.github.io/ProcessTensors.jl/stable/tutorials/dissipative_dynamics/}{dissipative-dynamics} tutorials.
 Larger time-dependent examples, including dissipative spin chains, boundary-driven transport, and driven bosonic systems, are linked from the stable package documentation.
-For a more detailed overview of time evolution using MPS and MPO, refer to the review by Paeckel et al. \cite{Paeckel2019}.
+For a more detailed overview of time evolution using MPS and MPO, refer to the review by Paeckel et al. \cite{paeckelTimeevolutionMethodsMatrixproduct2019}.

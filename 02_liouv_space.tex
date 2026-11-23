@@ -6,8 +6,8 @@ Before constructing such an object, it is useful to place density matrices and q
 Moving to the Liouville space does precisely this: density matrices become state-like vectors, while operations on density matrices become ordinary linear operators.
 This change of language is especially natural for tensor networks, because the same ideas can be read in three equivalent ways---as an equation, as a tensor diagram, and as the corresponding \texttt{ITensor} code.
 We develop these three descriptions together below.
-Our graphical conventions are adapted from the open-system tensor calculus of Ref.~\cite{Wood2015}, with time and contractions drawn from right to left to match the convention used throughout this paper.
-In case the readers are not familiar with ITensors and their notations of sites and indices, they are encouraged to read the ITensor documentation~\cite{Fishman2022,ITensorsDocs,ITensorMPSDocs}.
+Our graphical conventions are adapted from the open-system tensor calculus of Ref.~\cite{woodTensorNetworksGraphical2015}, with time and contractions drawn from right to left to match the convention used throughout this paper.
+In case the readers are not familiar with ITensors and their notations of sites and indices, they are encouraged to read the ITensor documentation~\cite{fishmanITensorSoftwareLibrary2022,ITensorsDocs,ITensorMPSDocs}.
 Alternatively, they can also go through the tutorials in the \href{https://gauthameshwar.github.io/ProcessTensors.jl/stable/}{stable documentation} of our package.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -242,7 +242,7 @@ This allows Hamiltonian evolution, dissipative jumps, and process tensor contrac
 The only small surprise is that multiplication from the right does not look exactly like multiplication from the left after vectorisation.
 The transpose appearing below is the bookkeeping rule that keeps the two descriptions consistent.
 
-This viewpoint is closely related to the Choi--Jamio\l{}kowski isomorphism \cite{choi1975completely,jamiolkowski1972linear}.
+This viewpoint is closely related to the Choi--Jamio\l{}kowski isomorphism \cite{choiCompletelyPositiveLinear1975,jamiolkowskiLinearTransformationsWhich1972}.
 A linear map \(\Phi:\mathcal B(\mathcal H)\rightarrow\mathcal B(\mathcal H)\) can be represented in several equivalent ways.
 It may be described by its action on operators, \[ \rho\longmapsto\Phi(\rho), \] by a Liouville-space superoperator \(\mathsf S_{\Phi}\), \[ \lvert\Phi(\rho)\rangle\!\rangle
     = \mathsf S_{\Phi}\lvert\rho\rangle\!\rangle, \] or by its Choi operator, \[
@@ -252,9 +252,9 @@ It may be described by its action on operators, \[ \rho\longmapsto\Phi(\rho), \]
 The Liouville-space matrix and the Choi operator are two representations of the same linear map, where one can be obtained from the other via index reshuffling.
 Here we primarily use the Liouville representation, in which maps act on vectorized operators by ordinary matrix multiplication.
 The Choi representation is useful because it connects properties of maps to properties of operators, as discussed in Sec.~\ref{subsec:choi-instruments}.
-Introductory material can be found in Refs.~\cite{nielsenchuang2010,watrous2018theory}.
+Introductory material can be found in Refs.~\cite{nielsenQuantumComputationQuantum2010,watrousTheoryQuantumInformation2018}.
 
-% The Liouville-space matrix and the Choi operator contain the same map, but organise its input and output indices differently. In this work, we use the Liouville-space representation because it is the form that can be applied directly to tensor-network states. The Choi representation is particularly useful when studying complete positivity and quantum channels; introductory discussions can be found in Refs.~\cite{nielsenchuang2010,watrous2018theory}. \textcolor{red}{Fidel: Check if this para is sound, and see if you need more elaboration/correction.}
+% The Liouville-space matrix and the Choi operator contain the same map, but organise its input and output indices differently. In this work, we use the Liouville-space representation because it is the form that can be applied directly to tensor-network states. The Choi representation is particularly useful when studying complete positivity and quantum channels; introductory discussions can be found in Refs.~\cite{nielsenQuantumComputationQuantum2010,watrousTheoryQuantumInformation2018}. \textcolor{red}{Fidel: Check if this para is sound, and see if you need more elaboration/correction.}
 
 The connection between operator multiplication and Liouville-space action is most easily seen by sliding an operator around the same bend used to vectorise the identity in Fig.~\ref{fig:wire-bending-vectorisation}b.
 For the vectorised identity,
@@ -354,7 +354,7 @@ Tensor networks tame this growth by storing the local degrees of freedom in the 
 %
 Neighbouring cores are joined by virtual bonds.
 Their dimensions control how much correlation and entanglement the MPS can represent across each spatial cut, and truncating them provides the compression that makes the calculation practical.
-Standard introductions to MPS and matrix-product operators (MPOs) can be found in Refs.~\cite{Schollwock2011,Orus2014}; the ITensor implementation used here is described in Ref.~\cite{Fishman2022}.\footnote{MPS and MPO representations and inner products are documented at \url{https://docs.itensor.org/ITensorMPS/stable/MPSandMPO.html}.}
+Standard introductions to MPS and matrix-product operators (MPOs) can be found in Refs.~\cite{schollwockDensitymatrixRenormalizationGroup2011,orusPracticalIntroductionTensor2014a}; the ITensor implementation used here is described in Ref.~\cite{fishmanITensorSoftwareLibrary2022}.\footnote{MPS and MPO representations and inner products are documented at \url{https://docs.itensor.org/ITensorMPS/stable/MPSandMPO.html}.}
 
 A mixed many-body state is described by a density operator on this joint Hilbert space,
 %
@@ -505,8 +505,8 @@ Over a short interval \(\Delta t\), the time-evolution operator is given by
     \label{eq:liouville-time-step}
 \end{equation}
 %
-TEBD approximates this propagator by a product of local gates, applied with MPS compression~\cite{Vidal2003,Vidal2004,ZwolakVidal2004,Paeckel2019}.
-TDVP instead projects the evolution equation onto MPS tangent spaces and integrates the resulting dynamics~\cite{Haegeman2011,Haegeman2016,Paeckel2019}.
+TEBD approximates this propagator by a product of local gates, applied with MPS compression~\cite{vidalEfficientClassicalSimulation2003,vidalEfficientSimulationOneDimensional2004,MixedStateDynamicsOneDimensional,paeckelTimeevolutionMethodsMatrixproduct2019}.
+TDVP instead projects the evolution equation onto MPS tangent spaces and integrates the resulting dynamics~\cite{haegemanTimeDependentVariationalPrinciple2011,haegemanUnifyingTimeEvolution2016,paeckelTimeevolutionMethodsMatrixproduct2019}.
 Both methods implement Liouville-space evolution under a generally non-Hermitian generator.
 Appendix~\ref{app:time-dynamics} gives minimal examples where we can use the existing algorithms in \texttt{ITensorMPS.jl}, extend it to the Liouville space, and perform open-quantum dynamics.
 

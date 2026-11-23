@@ -64,7 +64,7 @@ or, equivalently,
 \end{equation}
 %
 The selected map \(\mathcal A_x\) is generally probabilistic and trace-non-increasing, while the non-selective operation \(\sum_x\mathcal A_x\), obtained by forgetting the outcome, is deterministic and trace preserving.
-This distinction between an individual event and the complete experiment is the central operational content of the instrument formalism \cite{DaviesLewis1970,Ozawa1984}.
+This distinction between an individual event and the complete experiment is the central operational content of the instrument formalism \cite{daviesOperationalApproachQuantum1970,ozawaQuantumMeasuringProcesses1984}.
 
 Most familiar laboratory operations fit into this hierarchy.
 An initial preparation has no incoming quantum state and is formally represented as a map from the one-dimensional space \(\mathbb C\) to the prepared state, $\mathcal P_{\rho_0}(\lambda)=\lambda\rho_0,$ where \(\lambda\) is a scalar weight, normally equal to one for a deterministic preparation.
@@ -115,7 +115,7 @@ For a sequence of outcomes \(\boldsymbol{x}=(x_0,\ldots,x_{N-1})\), the process 
 %
 Summing over every outcome at every time replaces the selected maps by deterministic CPTP operations and restores unit total probability.
 Thus, a process tensor itself is causally normalised, but a trajectory obtained from it need not have unit trace.
-This is precisely the distinction anticipated at the end of Sec.~3.1 and formalised by the operational process tensor framework \cite{Pollock2018Framework}.
+This is precisely the distinction anticipated at the end of Sec.~3.1 and formalised by the operational process tensor framework \cite{pollockNonMarkovianQuantumProcesses2018}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \markedsubsection{\tocjulia}{Instrument organisation in \texttt{ProcessTensors.jl}}
@@ -300,7 +300,7 @@ Conversely, incompatible placements are rejected before the costly contraction b
 \label{subsec:process-testers}
 
 An \texttt{InstrumentSeq} describes a product schedule whose entries are chosen independently at different intervention times.
-A \emph{process tester} is the more general multi-time experimental apparatus inserted into the open system legs of a process tensor \cite{Chiribella2009,White2025NonMarkovian}.
+A \emph{process tester} is the more general multi-time experimental apparatus inserted into the open system legs of a process tensor \cite{TheoreticalFrameworkQuantum,whiteUnifyingNonMarkovianCharacterization2025}.
 It may contain an ancillary quantum system \(A\) that is initialised once and retained throughout the experiment, allowing information acquired from the system at one intervention to influence controls applied at a later time.
 
 A constructive realisation of such a tester is specified by
@@ -347,7 +347,7 @@ An outcome-valued tester is obtained by terminating the network with a POVM \(\{
 \end{equation}
 %
 where \(\omega_{SA}(\Upsilon)\) is the final state produced after contracting the memory-bearing network with the process \(\Upsilon\).
-Absorbing this sequential realisation and its terminal POVM into Choi operators gives the process-POVM elements \cite{Ziman2008ProcessPOVM,Chiribella2009}
+Absorbing this sequential realisation and its terminal POVM into Choi operators gives the process-POVM elements \cite{zimanProcessPositiveoperatorvaluedMeasure2008,TheoreticalFrameworkQuantum}
 %
 \begin{equation}
     T_y\geq0, \qquad p(y\vert\Upsilon)=T_y\star\Upsilon, \qquad \sum_yT_y=T_{\mathrm{det}},

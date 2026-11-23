@@ -12,8 +12,8 @@ Below we outline several directions that we consider particularly natural contin
 \label{subsec:roadmap-baths-instruments}
 
 One of the most important missing environment classes in the current implementation is a fermionic bath. 
-Fermionic reservoirs arise naturally in quantum-transport scenarios, where a small localized electronic system is coupled to extended electronic leads~\cite{meir1992landauer,wojtowicz2021extended,nusseler2020fermionic,bulla2008nrg,cirio2023pseudofermion,landi2022boundary}.
-A paradigmatic example is the resonant-level model, which has already been treated directly within ACE using the localized fermionic level as the system and the discretized lead modes as independent environmental degrees of freedom~\cite{Cygorek2022}.
+Fermionic reservoirs arise naturally in quantum-transport scenarios, where a small localized electronic system is coupled to extended electronic leads~\cite{meirLandauerFormulaCurrent1992,wojtowiczDualCurrentAnomalies2021,nusselerEfficientSimulationOpen2020,NumericalRenormalizationGroup,cirioPseudofermionMethodExact2023,landiNonequilibriumBoundaryDriven2022}.
+A paradigmatic example is the resonant-level model, which has already been treated directly within ACE using the localized fermionic level as the system and the discretized lead modes as independent environmental degrees of freedom~\cite{cygorekSimulationOpenQuantum2022}.
 The ITensor ecosystem already provides \texttt{Fermion} and \texttt{Electron} site types together with fermionic creation and annihilation operators, fermion-parity quantum numbers, and Jordan--Wigner string operators required to represent anticommutation relations in tensor-network calculations.
 A natural extension of \texttt{ProcessTensors.jl} would therefore be to introduce corresponding fermionic Hilbert-space sites and to carry their parity structure consistently through the existing Hilbert-to-Liouville mapping.
 In Liouville space, left and right multiplication by fermionic operators must preserve the appropriate parity signs on the ket and bra sectors; once these superoperators are defined, they can enter the same Liouvillian and propagator routines presently used by bosonic and spin degrees of freedom.
@@ -55,8 +55,8 @@ This separation provides a straightforward route to damped cavity modes, lossy a
 \subsection{Scalable ACE contraction and custom bath modes}
 \label{subsec:roadmap-ace}
 
-The present ACE backend combines independent mode influences sequentially, following the construction used in the original ACE toolkit~\cite{CygorekGauger2024}.
-A particularly promising extension is the treelike contraction scheme introduced for ACE in Ref.~\cite{Cygorek2024Treelike}, where partial PT--MPOs are combined hierarchically rather than adding every new mode to one continuously growing process tensor.
+The present ACE backend combines independent mode influences sequentially, following the construction used in the original ACE toolkit~\cite{cygorekACEGeneralpurposeNonMarkovian2024}.
+A particularly promising extension is the treelike contraction scheme introduced for ACE in Ref.~\cite{TreelikeProcessTensor}, where partial PT--MPOs are combined hierarchically rather than adding every new mode to one continuously growing process tensor.
 The published construction shows that this reordering can substantially reduce the cost of the intermediate contractions, while preselection and additional compression sweeps can control the large temporary bond spaces that appear when two already-compressed PT--MPOs are joined.
 From the perspective of the present API, this is naturally a new contraction strategy rather than a new process tensor type:
 %
@@ -123,9 +123,9 @@ Such an extension would preserve the pedagogical simplicity of the standard API 
 \label{subsec:roadmap-pttempo}
 
 The ACE construction used in the present implementation is deliberately microscopic: a bath is resolved into individual modes, the influence of each mode is constructed explicitly, and the resulting process tensors are combined and compressed.
-This flexibility is valuable for structured, non-Gaussian, or otherwise mode-resolved environments, but a continuum bath must first be represented by a finite collection of modes, introducing an additional bath-discretisation parameter whose convergence must be checked~\cite{cygorek2022ace}.
+This flexibility is valuable for structured, non-Gaussian, or otherwise mode-resolved environments, but a continuum bath must first be represented by a finite collection of modes, introducing an additional bath-discretisation parameter whose convergence must be checked~\cite{cygorekSimulationOpenQuantum2022}.
 Fortunately, for stationary Gaussian environments there is a complementary route.
-If the bath consists of non-interacting modes and is initially in a stationary thermal Gaussian state, its influence can be integrated out analytically at the level of the Feynman--Vernon influence functional~\cite{feynman1963influence,makri1995tensor}.
+If the bath consists of non-interacting modes and is initially in a stationary thermal Gaussian state, its influence can be integrated out analytically at the level of the Feynman--Vernon influence functional~\cite{feynmanTheoryGeneralQuantum1963,makriTensorPropagatorIterative1995}.
 The bath may then be specified directly by a spectral density $J(\omega)$ and temperature rather than by an explicit list of microscopic modes.
 This removes the additional error associated with discretising a continuum spectrum into finitely many bath particles, while retaining the non-Markovian temporal correlations of the bath.
 The remaining numerical approximations are instead controlled by the time step, numerical quadrature, any imposed memory cutoff, and tensor-network truncation.
@@ -164,9 +164,9 @@ Each coefficient determines an influence tensor connecting the system's ket and 
 Together, these tensors form the discretised Feynman--Vernon influence functional: a tensor network describing how the bath connects the system's evolution at different times.
 PT-TEMPO contracts and compresses this network into a PT--MPO, keeping the system legs available for subsequent insertion of propagators and quantum instruments.
 The explicit influence tensors and their contraction are described in the original TEMPO and PT-TEMPO references.
-TEMPO rewrites this non-local temporal object as a tensor network and repeatedly applies singular-value decompositions to retain only the relevant temporal correlations~\cite{strathearn2018tempo}.
-PT-TEMPO takes the same construction one step further: rather than contracting the network for one chosen reduced-state trajectory, the system input and output legs are retained, so that the compressed influence functional becomes a reusable finite process tensor MPO~\cite{jorgensen2019pttempo}.
-Once constructed, this object can be interrogated with different controls, instruments, and multitime protocols without rebuilding the bath influence, as demonstrated in existing PT-TEMPO software such as OQuPy~\cite{fux2024oqupy}.
+TEMPO rewrites this non-local temporal object as a tensor network and repeatedly applies singular-value decompositions to retain only the relevant temporal correlations~\cite{strathearnEfficientNonMarkovianQuantum2018}.
+PT-TEMPO takes the same construction one step further: rather than contracting the network for one chosen reduced-state trajectory, the system input and output legs are retained, so that the compressed influence functional becomes a reusable finite process tensor MPO~\cite{jorgensenExploitingCausalTensor2019}.
+Once constructed, this object can be interrogated with different controls, instruments, and multitime protocols without rebuilding the bath influence, as demonstrated in existing PT-TEMPO software such as OQuPy~\cite{fuxOQuPyPythonPackage2024}.
 %
 \begin{figure}[t]
     \centering
@@ -247,12 +247,12 @@ Free-system propagation can then be embedded after the environmental PT--MPO has
 
 The same Gaussian-bath abstraction could later accept fermionic hybridisation functions in place of bosonic correlation functions.
 An ITensor-native route would order fermionic events along the temporal contour and encode their exchange signs through Jordan--Wigner parity strings, or equivalent parity sectors, producing an ordinary complex-valued but parity-aware influence MPO.
-Fermionic influence-functional MPS calculations using closely related super-fermion and Slater-determinant machinery have already been implemented for quench dynamics of the Anderson impurity model~\cite{Park2024FermionicInfluence}.
-Grassmann TEMPO provides an alternative formulation~\cite{Chen2024GTEMPO,ChenGuo2024KadanoffBaym}, but incorporating its Grassmann tensor algebra would require substantial changes to the present backend.
+Fermionic influence-functional MPS calculations using closely related super-fermion and Slater-determinant machinery have already been implemented for quench dynamics of the Anderson impurity model~\cite{TensorNetworkInfluence}.
+Grassmann TEMPO provides an alternative formulation~\cite{GrassmannTimeevolvingMatrix,chenSolvingEquilibriumQuantum2024}, but incorporating its Grassmann tensor algebra would require substantial changes to the present backend.
 
 Our immediate goal would be the standard finite-time PT-TEMPO setting: stationary thermal bosonic Gaussian baths with non-interacting modes, linear system--bath coupling, user-defined or built-in spectral densities, and controlled temporal SVD compression.
 More advanced influence-functional contractions can be incorporated only after this reference implementation is established.
-In particular, divide-and-conquer constructions can reduce the number of SVDs by exploiting self-similarity of Gaussian influence networks~\cite{cygorek2024sublinear}, while time-translationally invariant finite-time constructions can build bosonic and fermionic matrix-product representations of the influence functional with substantially fewer tensor-network multiplications~\cite{guo2024influence,SunLiGuo2025TTI}.
+In particular, divide-and-conquer constructions can reduce the number of SVDs by exploiting self-similarity of Gaussian influence networks~\cite{cygorekSublinearScalingNonMarkovian2024}, while time-translationally invariant finite-time constructions can build bosonic and fermionic matrix-product representations of the influence functional with substantially fewer tensor-network multiplications~\cite{guoEfficientConstructionFeynmanVernon2024,sunImprovedTimetranslationallyInvariant2026}.
 The latter tensors still grow with the requested time window, and exponential kernel fitting introduces additional convergence parameters, so fewer multiplications do not imply time-independent total cost.
 These algorithms provide natural future optimisation routes, but are not prerequisites for adding a self-contained PT-TEMPO backend to this package.
 
@@ -261,19 +261,19 @@ These algorithms provide natural future optimisation routes, but are not prerequ
 \label{subsec:roadmap-chainmapping}
 
 A complementary long-term direction is to construct process tensors from an explicit tensor-network simulation of the joint system--environment dynamics.
-Orthogonal-polynomial transformations map a system linearly coupled to a continuum of bosonic or fermionic modes onto a semi-infinite nearest-neighbour chain whose onsite energies, hopping amplitudes, and system--chain coupling are fixed by the bath spectral density~\cite{chin2010chain,prior2010tedopa}.
+Orthogonal-polynomial transformations map a system linearly coupled to a continuum of bosonic or fermionic modes onto a semi-infinite nearest-neighbour chain whose onsite energies, hopping amplitudes, and system--chain coupling are fixed by the bath spectral density~\cite{chinExactMappingSystemreservoir2010,priorEfficientSimulationStrong2010}.
 This mapping is exact before numerical truncation and places the environment in a geometry naturally suited to MPS/MPO methods.
-Finite-temperature extensions such as T-TEDOPA additionally permit thermal environments to be represented through temperature-dependent chain parameters and pure-state propagation~\cite{tamascelli2019ttedopa}.
-For finite simulations the chain length and, for bosons, the local Hilbert spaces must still be truncated, but rigorous error bounds are available for these approximations~\cite{woods2015errorbars}.
+Finite-temperature extensions such as T-TEDOPA additionally permit thermal environments to be represented through temperature-dependent chain parameters and pure-state propagation~\cite{EfficientSimulationFiniteTemperature}.
+For finite simulations the chain length and, for bosons, the local Hilbert spaces must still be truncated, but rigorous error bounds are available for these approximations~\cite{SimulatingBosonicBaths}.
 Compared with ACE, this route does not require the bath to remain a collection of mutually independent modes during the simulation; compared with PT-TEMPO, it does not rely on evaluating the Gaussian Feynman--Vernon influence functional analytically.
 More interestingly, this formalism can accept initially correlated bath as an initial condition (although the bath modes still don't talk to each other).
 It therefore offers a potentially broader route to strongly coupled and structured environments, at the price of explicitly propagating a many-body bath.
 
-The corresponding process tensor can be understood by viewing the discretised joint propagation as a two-dimensional space--time tensor network~\cite{Keeling2026}.
+The corresponding process tensor can be understood by viewing the discretised joint propagation as a two-dimensional space--time tensor network~\cite{keelingProcessTensorApproaches2025}.
 Standard TEDOPA contracts this network in the time direction and compresses the evolving system--environment state spatially.
 An alternative is to contract bath sites successively in the spatial direction, leaving the system legs open at every timestep.
 The resulting object is a temporal MPS/MPO encoding the influence of the eliminated environment, and can therefore be interpreted directly as an influence functional or finite process tensor.
-Iterative constructions of this kind have already been demonstrated for general quantum environments by Ye and Chan~\cite{ye2021influence}, while the relation between transverse tensor-network contraction, influence functionals, and process tensors has been reviewed recently in Ref.~\cite{cerezo2025spatiotemporal}.
+Iterative constructions of this kind have already been demonstrated for general quantum environments by Ye and Chan~\cite{yeConstructingTensorNetwork2021}, while the relation between transverse tensor-network contraction, influence functionals, and process tensors has been reviewed recently in Ref.~\cite{cerezo-roquebrunSpatiotemporalTensornetworkApproaches2025}.
 In favourable regimes, singular-value compression along the temporal bonds can make this representation substantially more compact than retaining the full propagated environment state.
 
 For \texttt{ProcessTensors.jl}, a future implementation could therefore follow the schematic pipeline
@@ -315,11 +315,11 @@ For \texttt{ProcessTensors.jl}, a future implementation could therefore follow t
     \label{fig:roadmap-chainmapping-pipeline}
 \end{figure}
 %
-The existing Julia package \texttt{MPSDynamics.jl} already provides mature T-TEDOPA chain mappings and MPS dynamics for bosonic and fermionic environments~\cite{lacroix2024mpsdynamics}, and therefore provides a useful reference implementation and benchmark.
+The existing Julia package \texttt{MPSDynamics.jl} already provides mature T-TEDOPA chain mappings and MPS dynamics for bosonic and fermionic environments~\cite{lacroixMPSDynamicsjlTensorNetwork2024}, and therefore provides a useful reference implementation and benchmark.
 We would nevertheless favour a lightweight chain-mapping layer compatible with the current ITensors backend rather than make a second tensor-network framework a required dependency.
 
 This direction is more ambitious than the ACE and PT-TEMPO extensions discussed above.
-Its efficiency is controlled by the temporal entanglement generated during transverse contraction: the final influence functional may be compact even when intermediate tensors become substantially more entangled, and generic ergodic environments can require rapidly growing temporal bond dimensions~\cite{ye2021influence,cerezo2025spatiotemporal}.
+Its efficiency is controlled by the temporal entanglement generated during transverse contraction: the final influence functional may be compact even when intermediate tensors become substantially more entangled, and generic ergodic environments can require rapidly growing temporal bond dimensions~\cite{yeConstructingTensorNetwork2021,cerezo-roquebrunSpatiotemporalTensornetworkApproaches2025}.
 Nevertheless, if this compression remains favourable, chain mapping would provide a powerful third route to finite PT--MPOs: ACE compresses explicitly separated bath modes, PT-TEMPO compresses analytically obtained Gaussian influence functions, while transverse chain contraction would construct the bath influence directly from an explicit many-body environment evolution.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -328,8 +328,8 @@ Nevertheless, if this compression remains favourable, chain mapping would provid
 
 Non-Markovianity tells us that the environment retains information about the system's history, but not whether this information requires a \emph{quantum} memory.
 Much like an entanglement witness distinguishes entangled states from separable ones, a quantum-memory witness seeks to rule out a specified class of processes explainable by classical memory.
-Giarmatzi and Costa showed how separability criteria on an appropriate process representation can reveal quantum memory~\cite{giarmatzi2021witnessing}.
-More recently, Sander \emph{et al.} developed witness searches based on history--future responses to interventions across a causal break~\cite{sander2026responses}.
+Giarmatzi and Costa showed how separability criteria on an appropriate process representation can reveal quantum memory~\cite{giarmatziWitnessingQuantumMemory2021}.
+More recently, Sander \emph{et al.} developed witness searches based on history--future responses to interventions across a causal break~\cite{sanderQuantumNonMarkovianResponse2026}.
 These results motivate extending \texttt{ProcessTensors.jl} from constructing and interrogating non-Markovian processes to certifying the quantum character of their memory.
 Following the witness construction of Sander \emph{et al.}, let $\Lambda$ be a linear map such that $\Lambda(\sigma)\succeq0$ for every process operator $\sigma$ in the specified classical-memory ansatz.
 For a suitably defined history--future Choi operator $\Upsilon_{HF}$, a witness search can then take the semidefinite-program form
@@ -348,8 +348,8 @@ For a suitably defined history--future Choi operator $\Upsilon_{HF}$, a witness 
 %
 where $\Lambda^\dagger$ is the adjoint map.
 By construction, $\operatorname{Tr}(W\sigma)\geq0$ for every $\sigma$ in the chosen classical-memory set, so a negative optimum certifies quantum memory relative to that ansatz.
-Partial transposition, $\Lambda=T_F$, is a familiar special case: it yields the decomposable form $W=Q^{T_F}$ used in entanglement-witness searches~\cite{giarmatzi2021witnessing}.
-Julia's \texttt{JuMP.jl} modelling interface and semidefinite solvers such as \texttt{Clarabel.jl} offer a direct numerical route~\cite{dunning2017jump,goulart2024clarabel}.
+Partial transposition, $\Lambda=T_F$, is a familiar special case: it yields the decomposable form $W=Q^{T_F}$ used in entanglement-witness searches~\cite{giarmatziWitnessingQuantumMemory2021}.
+Julia's \texttt{JuMP.jl} modelling interface and semidefinite solvers such as \texttt{Clarabel.jl} offer a direct numerical route~\cite{dunningJuMPModelingLanguage2017,goulartClarabelInteriorpointSolver2026}.
 
 A first implementation could use the existing \texttt{evaluate\_process} interface to contract unwanted temporal legs with specified instruments or deterministic closures, while retaining only the history and future legs of interest.
 The resulting partially contracted dense \texttt{ITensor} can be reshuffled into a reduced Choi operator for the SDP in Eq.~\eqref{eq:memory-witness-sdp}.
@@ -357,7 +357,7 @@ Restricting the search to a small temporal window is important: although the ful
 The selected closures must preserve the intended operational interpretation of the history--future division; a witness on this reduced object certifies the corresponding reduced process, while an inconclusive result does not rule out quantum memory in the full process.
 
 A more ambitious extension would optimise witnesses directly against the Choi PT--MPO, avoiding its dense reconstruction.
-Inspired by locally purified matrix-product representations and matrix-product quantum channels~\cite{Verstraete2004,stucchi2026channels,yauk2026locallypurifiable}, one could parameterise the positive parts of a witness associated with the chosen map $\Lambda$ using an auxiliary MPO $X$,
+Inspired by locally purified matrix-product representations and matrix-product quantum channels~\cite{verstraeteMatrixProductDensity2004,StructureClassificationMatrix,yaukStructureMatrixProduct2026}, one could parameterise the positive parts of a witness associated with the chosen map $\Lambda$ using an auxiliary MPO $X$,
 %
 \begin{equation}
     \label{eq:memory-witness-mpo}

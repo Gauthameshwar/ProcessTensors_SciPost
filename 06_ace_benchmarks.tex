@@ -165,7 +165,7 @@ A tighter zip-up cutoff can recover the required accuracy, so the appropriate ch
 \subsection{Benchmark against the original C++ ACE toolkit}
 \label{subsec:ace-cpp-comparison}
 
-We finally compare \texttt{ProcessTensors.jl} with the original C++ ACE toolkit of Cygorek and Gauger~\cite{CygorekGauger2024}, following the same sequential ACE algorithm and contraction procedure with \texttt{:zipup\_cpp} matching its compression schedule.\footnote{\url{https://github.com/mcygorek/ACE}}
+We finally compare \texttt{ProcessTensors.jl} with the original C++ ACE toolkit of Cygorek and Gauger~\cite{cygorekACEGeneralpurposeNonMarkovian2024}, following the same sequential ACE algorithm and contraction procedure with \texttt{:zipup\_cpp} matching its compression schedule.\footnote{\url{https://github.com/mcygorek/ACE}}
 C++ ACE was compiled with \texttt{g++}~13.3.0 and \texttt{-O3}, using Eigen~3.4.0 with OpenBLAS~0.3.30 and LAPACKE support, so its \texttt{JacobiSVD} interface calls LAPACK's \texttt{gesvd}.
 Julia~1.12.7 uses OpenBLAS~0.3.29 with ITensors' LAPACK divide-and-conquer SVD, \texttt{gesdd}.
 Both implementations use one application thread and one BLAS/OpenMP thread, with independent cases pinned to separate CPUs.
