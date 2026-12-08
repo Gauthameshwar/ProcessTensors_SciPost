@@ -4,33 +4,37 @@
 % Time runs left to right. Names and colours are local.
 \begingroup
 \definecolor{PTMemInk}{HTML}{202D3A}
-\definecolor{PTMemBlue}{HTML}{2D5D98}
-\definecolor{PTMemBlueLight}{HTML}{EAF1FC}
-\definecolor{PTMemTeal}{HTML}{247566}
-\definecolor{PTMemTealLight}{HTML}{E1F2EC}
-\definecolor{PTMemGold}{HTML}{A96818}
-\definecolor{PTMemGoldLight}{HTML}{FFF0CE}
-\definecolor{PTMemGoldDot}{HTML}{E9B254}
+\definecolor{PTMemState}{HTML}{59A89C}
+\colorlet{PTMemStateFill}{PTMemState!42}
+\definecolor{PTMemStateEdge}{HTML}{0D7D87}
+\definecolor{PTMemBath}{HTML}{F0C571}
+\colorlet{PTMemBathFill}{PTMemBath!42}
+\definecolor{PTMemBathEdge}{HTML}{F47A00}
+\definecolor{PTMemMap}{HTML}{A559AA}
+\colorlet{PTMemMapFill}{PTMemMap!36}
 \begin{tikzpicture}[
   x=1cm,y=1cm,
   line cap=round,line join=round,
   font=\sffamily\small,text=PTMemInk,
-  pm flow/.style={draw=PTMemInk,line width=2.25pt,
+  pm flow/.style={draw=PTMemStateEdge,line width=2.25pt,
     shorten <=1.7mm,shorten >=1.7mm,
     -{Latex[length=3.3mm,width=2.55mm]}},
-  pm memory/.style={draw=PTMemGold,line width=2.35pt,
+  pm memory/.style={draw=PTMemBathEdge,line width=2.35pt,
     shorten <=1.7mm,shorten >=1.7mm,
     rounded corners=3.6mm,
     -{Latex[length=3.4mm,width=2.65mm]}},
-  pm state/.style={circle,draw=PTMemBlue,fill=PTMemBlueLight,
+  pm state/.style={circle,draw=PTMemStateEdge,fill=PTMemStateFill,
     line width=2.25pt,minimum size=12.5mm,inner sep=1pt,
-    font=\normalsize\boldmath,text=PTMemBlue},
+    font=\normalsize\boldmath,text=PTMemStateEdge},
   pm map/.style={rounded corners=3.8pt,
-    draw=PTMemTeal,fill=PTMemTealLight,line width=2.35pt,
+    draw=PTMemBathEdge,fill=PTMemBathFill,line width=2.35pt,
     minimum width=17mm,minimum height=11mm,inner sep=2pt,
-    font=\large\boldmath,text=PTMemTeal},
+    font=\large\boldmath,text=PTMemBathEdge},
+  pm map memory/.style={rounded corners=3.8pt,
+    draw=PTMemMap,fill=PTMemMapFill,line width=2.45pt,
+    minimum width=17mm,minimum height=11mm,inner sep=2pt,
+    font=\large\boldmath,text=PTMemMap},
   pm heading/.style={anchor=west,font=\sffamily\bfseries\normalsize},
-  pm bathdot/.style={draw=PTMemGold,fill=PTMemGoldDot,line width=1.7pt}
 ]
 % -----------------------------------------------------------------------------
 % (a) Effective system-only channels.
@@ -47,7 +51,7 @@
 \draw[pm flow] (pm-a12.east) -- (pm-a2.west);
 \draw[pm flow] (pm-a2.east) -- (12.22,4.55);
 \foreach \x in {12.52,12.77,13.02}
-  \fill[PTMemInk] (\x,4.55) circle[radius=0.055];
+  \fill[PTMemStateEdge] (\x,4.55) circle[radius=0.055];
 \node[anchor=west,font=\sffamily\bfseries] at (13.32,4.55) {System};
 
 % -----------------------------------------------------------------------------
@@ -56,29 +60,29 @@
 % -----------------------------------------------------------------------------
 \node[pm heading] at (0,2.88) {(b)\quad Non-Markovian evolution};
 
-\fill[PTMemGoldLight] (0.95,1.52) rectangle (12.15,2.32);
-\shade[left color=white,right color=PTMemGoldLight]
+\fill[PTMemBathFill] (0.95,1.52) rectangle (12.15,2.32);
+\shade[left color=white,right color=PTMemBathFill]
   (0.12,1.52) rectangle (0.95,2.32);
-\shade[left color=PTMemGoldLight,right color=white]
+\shade[left color=PTMemBathFill,right color=white]
   (12.15,1.52) rectangle (12.98,2.32);
-\draw[PTMemGold,line width=2.35pt] (0.95,2.32) -- (12.15,2.32);
-\draw[PTMemGold,line width=2.35pt] (0.95,1.52) -- (12.15,1.52);
+\draw[PTMemBathEdge,line width=2.35pt] (0.95,2.32) -- (12.15,2.32);
+\draw[PTMemBathEdge,line width=2.35pt] (0.95,1.52) -- (12.15,1.52);
 \foreach \k in {1,...,7}{
   \pgfmathsetmacro{\op}{\k/7}
   \pgfmathsetmacro{\xa}{0.12+0.118*(\k-1)}
   \pgfmathsetmacro{\xb}{0.12+0.118*\k}
-  \draw[PTMemGold,line width=2.35pt,opacity=\op] (\xa,2.32) -- (\xb,2.32);
-  \draw[PTMemGold,line width=2.35pt,opacity=\op] (\xa,1.52) -- (\xb,1.52);
+  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xa,2.32) -- (\xb,2.32);
+  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xa,1.52) -- (\xb,1.52);
   \pgfmathsetmacro{\xc}{12.98-0.118*(\k-1)}
   \pgfmathsetmacro{\xd}{12.98-0.118*\k}
-  \draw[PTMemGold,line width=2.35pt,opacity=\op] (\xd,2.32) -- (\xc,2.32);
-  \draw[PTMemGold,line width=2.35pt,opacity=\op] (\xd,1.52) -- (\xc,1.52);
+  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xd,2.32) -- (\xc,2.32);
+  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xd,1.52) -- (\xc,1.52);
 }
-\node[anchor=west,font=\sffamily\bfseries,text=PTMemGold]
-  at (13.32,1.92) {Bath};
+\node[align=center,font=\sffamily\bfseries,text=PTMemBathEdge,anchor=west]
+  at (13.32,1.92) {Bath\\memory};
 
-\node[pm map] (pm-b01) at (3.5,0.22) {$\Lambda_{1:0}$};
-\node[pm map] (pm-b12) at (8.5,0.22) {$\Lambda_{2:1}$};
+\node[pm map memory] (pm-b01) at (3.5,0.22) {$\Lambda_{1:0}$};
+\node[pm map memory] (pm-b12) at (8.5,0.22) {$\Lambda_{2:1}$};
 
 % Each channel is entered and left by the same bent arrow, set apart
 % so a straight arrow can continue along the bath between them.
@@ -97,15 +101,14 @@
 \draw[pm flow] (pm-b01.east) -- (pm-b12.west);
 \draw[pm flow] (pm-b12.east) -- (12.22,0.22);
 \foreach \x in {12.52,12.77,13.02}
-  \fill[PTMemInk] (\x,0.22) circle[radius=0.055];
+  \fill[PTMemStateEdge] (\x,0.22) circle[radius=0.055];
 \node[anchor=west,font=\sffamily\bfseries] at (13.32,0.22) {System};
 
 \foreach \x/\k in {1/0,6/1,11/2}{
   \node[pm state] (pm-b\k) at (\x,-0.88) {$\rho_S(t_\k)$};
-  \draw[draw=PTMemBlue,line width=1.85pt,densely dotted,
-        shorten <=1.3mm,shorten >=1.3mm]
-    (pm-b\k.north) -- (\x,0.22);
-  \fill[PTMemBlue] (\x,0.22) circle[radius=0.07];
+  \draw[draw=PTMemStateEdge,line width=1.85pt] (pm-b\k.north) -- (\x,0.22);
+  \draw[draw=PTMemStateEdge,fill=white,line width=2.2pt]
+    (\x,0.22) circle[radius=2.5mm];
 }
 \end{tikzpicture}
 \endgroup
