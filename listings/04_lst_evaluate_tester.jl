@@ -40,7 +40,7 @@ seq += observable_measurement(O_final), pt_dense.nsteps
 
 tester_sites = siteinds("Qubit", 1)
 rho_A0 = to_dm(MPS(tester_sites, ["1"]))
-memory = tester(tester_sites, rho_A0)
+memory = tester_memory(tester_sites, rho_A0)
 U_SA = op("SWAP", only(system_sites), only(tester_sites))
 U_A = op("X", only(tester_sites))
 joint_U_SA = joint_unitary(U_SA, system_sites, tester_sites)
@@ -54,7 +54,7 @@ tester_seq += joint_U_SA, 3
 result = evaluate_process(
     pt_dense,
     seq;
-    tester=memory,
+    tester_memory=memory,
     tester_seq=tester_seq,
     progress=false,
 )

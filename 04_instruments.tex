@@ -298,7 +298,7 @@ Conversely, incompatible placements are rejected before the costly contraction b
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \markedsubsection{\tocboth}{Memory-bearing instruments: process testers}
 \label{subsec:process-testers}
-\textcolor{red}{Fidel: Update the tester description and the tester function calls, following the changes in PR \# 36.}
+
 An \texttt{InstrumentSeq} describes a product schedule whose entries are chosen independently at different intervention times.
 A \emph{process tester} is the more general multi-time experimental apparatus inserted into the open system legs of a process tensor \cite{TheoreticalFrameworkQuantum,whiteUnifyingNonMarkovianCharacterization2025}.
 It may contain an ancillary quantum system \(A\) that is initialised once and retained throughout the experiment, allowing information acquired from the system at one intervention to influence controls applied at a later time.
@@ -358,8 +358,8 @@ where \(T_{\mathrm{det}}\) is the causally normalised deterministic tester.
 Its sequential realisation uses CPTP maps \(\mathcal C_k^{SA}\) and \(\mathcal V_k^A\); an individual outcome branch may instead be CP and trace non-increasing, provided that the complete set of branches sums to a CPTP deterministic strategy.
 
 \texttt{ProcessTensors.jl} represents Eq.~\eqref{eq:tester-sequential-realisation} using two objects.
-A \texttt{Tester} stores the ancillary site and its initial state, whereas a \texttt{TesterSeq} stores the ancillary-only and joint actions applied at each timestep.
-System-only controls remain in the ordinary \texttt{InstrumentSeq}; in the current API, the initial state is assembled as \(\rho_{SA}=\rho_S\otimes\rho_A\) from the two objects.
+A \texttt{TesterMemory} stores the ancillary site and its initial state, whereas a \texttt{TesterSeq} stores the ancillary-only and joint actions applied at each timestep.
+System-only controls remain in the ordinary \texttt{InstrumentSeq}; in the current API, the initial state is assembled as \(\rho_{SA}=\rho_S\otimes\rho_A\) from \texttt{InstrumentSeq} and \texttt{TesterMemory}.
 %
 \begin{juliacode}[
     caption={A single-qubit tester with reusable joint and local unitaries.},
@@ -368,7 +368,7 @@ System-only controls remain in the ordinary \texttt{InstrumentSeq}; in the curre
 system_sites = siteinds("Qubit", 1)
 tester_sites = siteinds("Qubit", 1)
 rho_A0 = to_dm(MPS(tester_sites, ["1"]))
-memory = tester(tester_sites, rho_A0)
+memory = tester_memory(tester_sites, rho_A0)
 
 U_SA = op("SWAP", only(system_sites), only(tester_sites))
 U_A = op("X", only(tester_sites))
@@ -381,10 +381,10 @@ tester_seq += local_U_A, 2
 tester_seq += joint_U_SA, 3
 \end{juliacode}
 %
-The site ordering of \texttt{U\_SA} is system then tester, matching \texttt{vcat(system\_sites, tester\_sites)}.
+The site ordering of \texttt{U\_SA} is system then tester memory, matching \texttt{vcat(system\_sites, tester\_sites)}.
 The joint unitary at steps 1 and 3 couples the system and ancilla, while the local unitary at step 2 acts only on the retained ancilla memory.
 Unspecified timesteps use \texttt{tester\_identity()}.
-The current implementation supports one tester site and joint actions on one system site and one tester site.
+The current implementation supports one tester memory site and joint actions on one system site and one tester memory site.
 Tester actions are kept in \texttt{TesterSeq} and cannot be added to an \texttt{InstrumentSeq}, preventing the two schedules from being mixed.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -496,7 +496,7 @@ Passing both objects into \texttt{evaluate\_process} compiles the persistent \(A
 result = evaluate_process(
     pt_dense,
     seq;
-    tester=memory,
+    tester_memory=memory,
     tester_seq=tester_seq,
     progress=false,
 )
@@ -521,7 +521,7 @@ rho_hilbert = trajectory.states_hilbert
 The returned arrays contain the initial state together with one snapshot after every stored PT core, so an \(N\)-core process yields \(N+1\) states.
 For the three-step example the array index \(j=1,2,3,4\) labels the physical times \(0,\Delta t,2\Delta t,3\Delta t\).
 Later instruments in \texttt{seq} cannot affect an earlier reduced state since they are protected by the causality (no-signalling-from-the-future) property of the process tensor, Eq.~\eqref{eq:process-tensor-causality} in Sec.~\ref{subsec:from-channels}.
-With a tester present, \texttt{states\_liouville} and \texttt{states\_hilbert} still contain the reduced system states; \texttt{tester\_states\_\{liouville,hilbert\}} are returned by default, and the joint fields \texttt{joint\_states\_\{liouville,hilbert\}} can be requested with \texttt{return\_joint=true}.
+With a tester present, \texttt{states\_liouville} and \texttt{states\_hilbert} still contain the reduced system states; \texttt{memory\_states\_\{liouville,hilbert\}} are returned by default (and may be omitted with \texttt{return\_memory=false}), and the joint fields \texttt{joint\_states\_\{liouville,hilbert\}} can be requested with \texttt{return\_joint=true}.
 
 Figure~\ref{fig:evaluate-evolve-schedules} depicts the schedule for one snapshot.
 The past preparation and controls are retained, the required output is left open, and every later core is discarded through the disconnected CPTP closure

@@ -41,7 +41,7 @@ pt_dense = build_process_tensor(
 system_sites = siteinds("Qubit", 1)
 tester_sites = siteinds("Qubit", 1)
 rho_A0 = to_dm(MPS(tester_sites, ["1"]))
-memory = tester(tester_sites, rho_A0)
+memory = tester_memory(tester_sites, rho_A0)
 
 U_SA = op("SWAP", only(system_sites), only(tester_sites))
 U_A = op("X", only(tester_sites))

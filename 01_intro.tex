@@ -20,11 +20,6 @@ Here, the environment retains information about the system’s past, and this me
 Many tools and techniques have been developed to describe non-Markovian quantum systems. At the master-equation level, the Nakajima--Zwanzig equation accounts for the influence of earlier system states through a memory kernel. 
 Another approach is the \textit{hierarchical equations of motion} (HEOM), which constructs a hierarchy of auxiliary operators to systematically capture the resulting environmental memory~\cite{rivasQuantumNonMarkovianityCharacterization2014, devegaDynamicsNonMarkovianOpen2017}. 
 Such approaches can describe the system’s state as a function of time, providing snapshots at different times $\{\rho(t_1),\ldots,\rho(t_n)\}$. 
-
-Modern experimental settings require multi-time correlations of the form $\left<A_n(t_n),\ldots,A_0(t_0) \right>$ for a sequence of observables $\{A_n,\ldots,A_0\}$ applied to the system. 
-This include gate design in quantum processors, the response of driven systems, repeated measurements, multidimensional spectroscopy, quantum-noise spectroscopy, and the characterization of many-body dynamics. 
-Crucially, multi-time correlations cannot be obtained from a sequence of states because these descriptions retain different information. 
-This necessitates methods that naturally capture the multi-time structure of open quantum dynamics.
 %
 \begin{figure}[htbp]
     \centering
@@ -36,6 +31,11 @@ This necessitates methods that naturally capture the multi-time structure of ope
     \label{fig:process-memory-cartoon}
 \end{figure}
 %
+
+Modern experimental settings require multi-time correlations of the form $\left<A_n(t_n),\ldots,A_0(t_0) \right>$ for a sequence of observables $\{A_n,\ldots,A_0\}$ applied to the system. 
+This include gate design in quantum processors, the response of driven systems, repeated measurements, multidimensional spectroscopy, quantum-noise spectroscopy, and the characterization of many-body dynamics. 
+Crucially, multi-time correlations cannot be obtained from a sequence of states because these descriptions retain different information. 
+This necessitates methods that naturally capture the multi-time structure of open quantum dynamics.
 
 The process tensor framework~\cite{pollockNonMarkovianQuantumProcesses2018, milzQuantumStochasticProcesses2021} was developed to capture the multi-time correlations of non-Markovian processes while retaining the spirit of open-system dynamics. 
 In other words, a process tensor only retains the temporal connections that are measurable in an experiment~\cite{pollockOperationalMarkovCondition2018}. 
@@ -72,12 +72,6 @@ When these temporal correlations are compressible, the bond spaces provide an ef
 The resulting network must still represent a valid quantum process, respecting the appropriate positivity, normalisation, and causal constraints of multi-time maps~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
 An MPO is not the only possible tensor network geometry: tree-like constructions can reorganise how different contributions are combined, while more general spatio-temporal networks can retain structure in both the bath and time directions~\cite{dowling,cerezo-roquebrunSpatiotemporalTensornetworkApproaches2025}. 
 Here we focus primarily on the PT-MPO representation because it provides a common temporal object that can subsequently be connected to preparations, controls, measurements, and other interventions. 
-
-The remaining question is how to obtain this compressed temporal network from the physical environment in the first place. 
-As summarised in Fig.~\ref{fig:pt-construction-map}, the answer depends strongly on which structure of the bath can be exploited. 
-If its influence is characterised efficiently by Gaussian correlation functions, these correlations can be converted directly into a temporal influence network; if the individual microscopic bath constituents are important, their separate influences can instead be constructed and combined; and if the environment has an essential spatial or many-body structure of its own, that structure can be retained while its surrounding network is contracted into a temporal influence on the system. 
-Over the past several years, all these routes have led to a family of compression algorithms and software packages that differ in how they construct the same kind of useful object: a manageable representation of the bath's multi-time influence. 
-We shall briefly look into the main algorithms and existing software that exist for this purpose. 
 %
 \begin{figure}[H]
     \centering
@@ -88,6 +82,12 @@ We shall briefly look into the main algorithms and existing software that exist 
     \label{fig:pt-construction-map}
 \end{figure}
 %
+
+The remaining question is how to obtain this compressed temporal network from the physical environment in the first place. 
+As summarised in Fig.~\ref{fig:pt-construction-map}, the answer depends strongly on which structure of the bath can be exploited. 
+If its influence is characterised efficiently by Gaussian correlation functions, these correlations can be converted directly into a temporal influence network; if the individual microscopic bath constituents are important, their separate influences can instead be constructed and combined; and if the environment has an essential spatial or many-body structure of its own, that structure can be retained while its surrounding network is contracted into a temporal influence on the system. 
+Over the past several years, all these routes have led to a family of compression algorithms and software packages that differ in how they construct the same kind of useful object: a manageable representation of the bath's multi-time influence. 
+We shall briefly look into the main algorithms and existing software that exist for this purpose. 
 
 \textbf{\emph{Gaussian bath correlations:}}
 The blue branch of Fig.~\ref{fig:pt-construction-map} starts from environments whose influence can be described through Gaussian correlation functions.

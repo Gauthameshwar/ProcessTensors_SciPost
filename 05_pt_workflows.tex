@@ -357,7 +357,7 @@ The persistent ancillary wire turns this sequence into a temporally correlated t
     caption={SWAP--phase--SWAP tester sequence for memory-assisted control.},
     label={lst:workflow-tester},
 ]
-memory = tester(ancilla_sites, rho_A0)
+memory = tester_memory(ancilla_sites, rho_A0)
 
 U_SA = op("SWAP", only(system_sites), only(ancilla_sites))
 U_A = op("Z", only(ancilla_sites))
@@ -371,7 +371,7 @@ controls += joint_U_SA, retrieve_step
 
 trajectory = evolve(
     process_tensor, rho_S0;
-    tester=memory, tester_seq=controls, return_joint=true,
+    tester_memory=memory, tester_seq=controls, return_joint=true,
 )
 \end{juliacode}
 %
@@ -380,7 +380,7 @@ trajectory = evolve(
     \includegraphics[width=\linewidth]{figures/tester_instrument.pdf}
     \caption{%
         \textbf{(a)~Schematic of the SWAP--phase--SWAP protocol.}
-        The process tensor acts on the processor qubit; two SWAPs exchange that qubit with the tester, and a $Z$ gate acts on the tester while the logical state is parked away from the bath.
+        The process tensor acts on the processor qubit; two SWAPs exchange that qubit with the tester's ancillary memory, and a $Z$ gate acts on the ancilla while the logical state is parked away from the bath.
         \textbf{(b)~Transverse magnetisation.}
         The first SWAP transfers $\langle X\rangle$ from the noisy processor $S$ to the isolated ancilla $A$, the $Z$ gate reverses its sign, and the second SWAP returns it; without a tester, $S$ continues to dephase.
         \textbf{(c)~System--ancilla mutual information.}

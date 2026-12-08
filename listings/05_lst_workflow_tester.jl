@@ -30,7 +30,7 @@ phase_step = 2
 retrieve_step = 3
 
 # ===== LISTING =====
-memory = tester(ancilla_sites, rho_A0)
+memory = tester_memory(ancilla_sites, rho_A0)
 
 U_SA = op("SWAP", only(system_sites), only(ancilla_sites))
 U_A = op("Z", only(ancilla_sites))
@@ -44,7 +44,7 @@ controls += joint_U_SA, retrieve_step
 
 trajectory = evolve(
     process_tensor, rho_S0;
-    tester=memory, tester_seq=controls, return_joint=true,
+    tester_memory=memory, tester_seq=controls, return_joint=true,
 )
 
 # ===== CHECKS =====
@@ -56,4 +56,5 @@ trajectory = evolve(
 @assert trajectory.times[1] == 0.0
 @assert trajectory.times[end] == process_tensor.nsteps * process_tensor.dt
 @assert length(trajectory.states_hilbert) == length(trajectory.times)
+@assert length(trajectory.memory_states_hilbert) == length(trajectory.times)
 @assert length(trajectory.joint_states_hilbert) == length(trajectory.times)
