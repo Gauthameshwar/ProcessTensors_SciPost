@@ -4,14 +4,18 @@
 % Time runs left to right. Names and colours are local.
 \begingroup
 \definecolor{PTMemInk}{HTML}{202D3A}
-\definecolor{PTMemState}{HTML}{59A89C}
-\colorlet{PTMemStateFill}{PTMemState!42}
-\definecolor{PTMemStateEdge}{HTML}{0D7D87}
+\definecolor{PTMemStateFill}{HTML}{CAEBE1}
+\definecolor{PTMemStateEdge}{HTML}{05B083}
 \definecolor{PTMemBath}{HTML}{F0C571}
 \colorlet{PTMemBathFill}{PTMemBath!42}
 \definecolor{PTMemBathEdge}{HTML}{F47A00}
+\definecolor{PTMemRed}{HTML}{FD005C}
+\definecolor{PTMemRedFill}{HTML}{FECED6}
+\definecolor{PTMemPurpFill}{HTML}{D3CCFF}
+\definecolor{PTMemPurpEdge}{HTML}{7B66FF}
 \definecolor{PTMemMap}{HTML}{A559AA}
 \colorlet{PTMemMapFill}{PTMemMap!36}
+\usetikzlibrary{decorations.pathmorphing}
 \begin{tikzpicture}[
   x=1cm,y=1cm,
   line cap=round,line join=round,
@@ -19,27 +23,61 @@
   pm flow/.style={draw=PTMemStateEdge,line width=2.25pt,
     shorten <=1.7mm,shorten >=1.7mm,
     -{Latex[length=3.3mm,width=2.55mm]}},
-  pm memory/.style={draw=PTMemBathEdge,line width=2.35pt,
+  pm memory/.style={draw=PTMemRed,line width=2.35pt,
     shorten <=1.7mm,shorten >=1.7mm,
     rounded corners=3.6mm,
     -{Latex[length=3.4mm,width=2.65mm]}},
+  pm red/.style={draw=PTMemRed,line width=2.35pt,
+    shorten <=0mm,shorten >=0mm,
+    -{Latex[length=3.4mm,width=2.65mm]}},
+  pm purp/.style={draw=PTMemPurpEdge,line width=2.35pt,
+    shorten <=1.7mm,shorten >=1.7mm,
+    rounded corners=3.6mm,
+    -{Latex[length=3.4mm,width=2.65mm]}},
+  pm purp flat/.style={draw=PTMemPurpEdge,line width=2.35pt,
+    shorten <=0mm,shorten >=0mm,
+    -{Latex[length=3.4mm,width=2.65mm]}},
+  pm wiggle/.style={draw=PTMemPurpEdge,line width=0.95pt,
+    decorate,decoration={snake,amplitude=0.72mm,segment length=2.35mm,
+      pre length=0.25mm,post length=0.9mm},
+    -{Latex[length=1.5mm,width=1.2mm]}},
   pm state/.style={circle,draw=PTMemStateEdge,fill=PTMemStateFill,
     line width=2.25pt,minimum size=12.5mm,inner sep=1pt,
     font=\normalsize\boldmath,text=PTMemStateEdge},
   pm map/.style={rounded corners=3.8pt,
-    draw=PTMemBathEdge,fill=PTMemBathFill,line width=2.35pt,
+    draw=PTMemRed,fill=PTMemRedFill,line width=2.35pt,
     minimum width=17mm,minimum height=11mm,inner sep=2pt,
-    font=\large\boldmath,text=PTMemBathEdge},
+    font=\large\boldmath,text=PTMemRed},
   pm map memory/.style={rounded corners=3.8pt,
-    draw=PTMemMap,fill=PTMemMapFill,line width=2.45pt,
+    draw=PTMemPurpEdge,fill=PTMemPurpFill,line width=2.45pt,
     minimum width=17mm,minimum height=11mm,inner sep=2pt,
-    font=\large\boldmath,text=PTMemMap},
+    font=\large\boldmath,text=PTMemPurpEdge},
   pm heading/.style={anchor=west,font=\sffamily\bfseries\normalsize},
 ]
 % -----------------------------------------------------------------------------
 % (a) Effective system-only channels.
 % -----------------------------------------------------------------------------
-\node[pm heading] at (0,5.55) {(a)\quad Markovian evolution};
+\node[pm heading] at (0,7.05) {(a)\quad Markovian evolution};
+\fill[PTMemRedFill] (0.95,5.75) rectangle (12.15,6.55);
+\shade[left color=white,right color=PTMemRedFill]
+  (0.12,5.75) rectangle (0.95,6.55);
+\shade[left color=PTMemRedFill,right color=white]
+  (12.15,5.75) rectangle (12.98,6.55);
+\draw[PTMemRed,line width=2.35pt] (0.95,6.55) -- (12.15,6.55);
+\draw[PTMemRed,line width=2.35pt] (0.95,5.75) -- (12.15,5.75);
+\foreach \k in {1,...,7}{
+  \pgfmathsetmacro{\op}{\k/7}
+  \pgfmathsetmacro{\xa}{0.12+0.118*(\k-1)}
+  \pgfmathsetmacro{\xb}{0.12+0.118*\k}
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xa,6.55) -- (\xb,6.55);
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xa,5.75) -- (\xb,5.75);
+  \pgfmathsetmacro{\xc}{12.98-0.118*(\k-1)}
+  \pgfmathsetmacro{\xd}{12.98-0.118*\k}
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xd,6.55) -- (\xc,6.55);
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xd,5.75) -- (\xc,5.75);
+}
+\node[align=center,font=\sffamily\bfseries,text=PTMemRed,anchor=west]
+  at (13.32,6.15) {Bath\\memory};
 \node[pm state] (pm-a0) at (1,4.55) {$\rho_S(t_0)$};
 \node[pm map]   (pm-a01) at (3.5,4.55) {$\Lambda_{1:0}$};
 \node[pm state] (pm-a1) at (6,4.55) {$\rho_S(t_1)$};
@@ -52,7 +90,13 @@
 \draw[pm flow] (pm-a2.east) -- (12.22,4.55);
 \foreach \x in {12.52,12.77,13.02}
   \fill[PTMemStateEdge] (\x,4.55) circle[radius=0.055];
-\node[anchor=west,font=\sffamily\bfseries] at (13.32,4.55) {System};
+\node[anchor=west,font=\sffamily\bfseries,text=PTMemStateEdge] at (13.32,4.55) {System};
+% Information leaves each map along its vertical centre and does not return.
+\draw[pm memory,shorten <=0mm,shorten >=0mm] (0.40,6.15) -- (3.28,6.15);
+\draw[pm memory] (pm-a01.north) -- (3.5,6.15) -- (4.55,6.15);
+\draw[pm memory,shorten <=0mm,shorten >=0mm] (4.55,6.15) -- (8.28,6.15);
+\draw[pm memory] (pm-a12.north) -- (8.5,6.15) -- (9.55,6.15);
+\draw[pm memory,shorten <=0mm,shorten >=0mm] (9.55,6.15) -- (12.05,6.15);
 
 % -----------------------------------------------------------------------------
 % (b) The same channels, now jointly with a bath that keeps a record.
@@ -60,55 +104,78 @@
 % -----------------------------------------------------------------------------
 \node[pm heading] at (0,2.88) {(b)\quad Non-Markovian evolution};
 
-\fill[PTMemBathFill] (0.95,1.52) rectangle (12.15,2.32);
-\shade[left color=white,right color=PTMemBathFill]
-  (0.12,1.52) rectangle (0.95,2.32);
-\shade[left color=PTMemBathFill,right color=white]
-  (12.15,1.52) rectangle (12.98,2.32);
-\draw[PTMemBathEdge,line width=2.35pt] (0.95,2.32) -- (12.15,2.32);
-\draw[PTMemBathEdge,line width=2.35pt] (0.95,1.52) -- (12.15,1.52);
+% Twice the previous thickness. Light red above and light purple below,
+% meeting in a thin band on the midline.
+\fill[PTMemPurpFill] (0.95,0.72) rectangle (12.15,1.40);
+\shade[bottom color=PTMemPurpFill,top color=PTMemRedFill]
+  (0.95,1.40) rectangle (12.15,1.64);
+\fill[PTMemRedFill] (0.95,1.64) rectangle (12.15,2.32);
+\foreach \k in {1,...,8}{
+  \pgfmathsetmacro{\op}{\k/8}
+  \pgfmathsetmacro{\xa}{0.12+0.10375*(\k-1)}
+  \pgfmathsetmacro{\xb}{0.12+0.10375*\k}
+  \fill[PTMemPurpFill,opacity=\op] (\xa,0.72) rectangle (\xb,1.40);
+  \shade[bottom color=PTMemPurpFill,top color=PTMemRedFill,opacity=\op]
+    (\xa,1.40) rectangle (\xb,1.64);
+  \fill[PTMemRedFill,opacity=\op] (\xa,1.64) rectangle (\xb,2.32);
+  \pgfmathsetmacro{\xc}{12.98-0.10375*(\k-1)}
+  \pgfmathsetmacro{\xd}{12.98-0.10375*\k}
+  \fill[PTMemPurpFill,opacity=\op] (\xd,0.72) rectangle (\xc,1.40);
+  \shade[bottom color=PTMemPurpFill,top color=PTMemRedFill,opacity=\op]
+    (\xd,1.40) rectangle (\xc,1.64);
+  \fill[PTMemRedFill,opacity=\op] (\xd,1.64) rectangle (\xc,2.32);
+}
+\draw[PTMemRed,line width=2.35pt] (0.95,2.32) -- (12.15,2.32);
+\draw[PTMemPurpEdge,line width=2.35pt] (0.95,0.72) -- (12.15,0.72);
 \foreach \k in {1,...,7}{
   \pgfmathsetmacro{\op}{\k/7}
   \pgfmathsetmacro{\xa}{0.12+0.118*(\k-1)}
   \pgfmathsetmacro{\xb}{0.12+0.118*\k}
-  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xa,2.32) -- (\xb,2.32);
-  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xa,1.52) -- (\xb,1.52);
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xa,2.32) -- (\xb,2.32);
+  \draw[PTMemPurpEdge,line width=2.35pt,opacity=\op] (\xa,0.72) -- (\xb,0.72);
   \pgfmathsetmacro{\xc}{12.98-0.118*(\k-1)}
   \pgfmathsetmacro{\xd}{12.98-0.118*\k}
-  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xd,2.32) -- (\xc,2.32);
-  \draw[PTMemBathEdge,line width=2.35pt,opacity=\op] (\xd,1.52) -- (\xc,1.52);
+  \draw[PTMemRed,line width=2.35pt,opacity=\op] (\xd,2.32) -- (\xc,2.32);
+  \draw[PTMemPurpEdge,line width=2.35pt,opacity=\op] (\xd,0.72) -- (\xc,0.72);
 }
-\node[align=center,font=\sffamily\bfseries,text=PTMemBathEdge,anchor=west]
-  at (13.32,1.92) {Bath\\memory};
+\node[align=center,font=\sffamily\bfseries,text=PTMemPurpEdge,anchor=west]
+  at (13.32,1.52) {Bath\\memory};
 
-\node[pm map memory] (pm-b01) at (3.5,0.22) {$\Lambda_{1:0}$};
-\node[pm map memory] (pm-b12) at (8.5,0.22) {$\Lambda_{2:1}$};
+\node[pm map memory] (pm-b01) at (3.5,-0.40) {$\Lambda_{1:0}$};
+\node[pm map memory] (pm-b12) at (8.5,-0.40) {$\Lambda_{2:1}$};
 
-% Each channel is entered and left by the same bent arrow, set apart
-% so a straight arrow can continue along the bath between them.
-% The two legs of every bend have equal length.
-\draw[pm memory,shorten <=0mm,shorten >=0mm] (0.40,1.92) -- (1.67,1.92);
-\draw[pm memory] (1.67,1.92) -- (2.82,1.92) -- ([xshift=-6.8mm]pm-b01.north);
-\draw[pm memory,shorten <=0mm,shorten >=0mm] (3.10,1.92) -- (3.90,1.92);
-\draw[pm memory] ([xshift=6.8mm]pm-b01.north) -- (4.18,1.92) -- (5.33,1.92);
-\draw[pm memory,shorten <=0mm,shorten >=0mm] (5.33,1.92) -- (6.67,1.92);
-\draw[pm memory] (6.67,1.92) -- (7.82,1.92) -- ([xshift=-6.8mm]pm-b12.north);
-\draw[pm memory,shorten <=0mm,shorten >=0mm] (8.10,1.92) -- (8.90,1.92);
-\draw[pm memory] ([xshift=6.8mm]pm-b12.north) -- (9.18,1.92) -- (10.33,1.92);
-\draw[pm memory,shorten <=0mm,shorten >=0mm] (10.33,1.92) -- (12.05,1.92);
+% Rightward arrows stay in the red part of the tape.
+\draw[pm red] (0.40,1.98) -- (2.50,1.98);
+\draw[pm red] (2.85,1.98) -- (5.40,1.98);
+\draw[pm red] (5.75,1.98) -- (8.20,1.98);
+\draw[pm red] (8.55,1.98) -- (12.05,1.98);
+% Purple arrows enter and leave the maps. Straight arrows share that line,
+% in the gaps, and stop short of the bends.
+\draw[pm purp flat] (0.40,1.12) -- (1.55,1.12);
+\draw[pm purp] (1.85,1.12) -- (2.82,1.12) -- ([xshift=-6.8mm]pm-b01.north);
+\draw[pm purp flat] (3.12,1.12) -- (3.88,1.12);
+\draw[pm purp] ([xshift=6.8mm]pm-b01.north) -- (4.18,1.12) -- (5.15,1.12);
+\draw[pm purp flat] (5.48,1.12) -- (6.52,1.12);
+\draw[pm purp] (6.85,1.12) -- (7.82,1.12) -- ([xshift=-6.8mm]pm-b12.north);
+\draw[pm purp flat] (8.12,1.12) -- (8.88,1.12);
+\draw[pm purp] ([xshift=6.8mm]pm-b12.north) -- (9.18,1.12) -- (10.15,1.12);
+\draw[pm purp flat] (10.48,1.12) -- (12.05,1.12);
+% Six shorter waves, equally spaced across the tape, heads straight up.
+\foreach \x in {1.45,3.50,5.55,7.60,9.65,11.70}
+  \draw[pm wiggle] (\x,1.22) -- (\x,1.86);
 
-\draw[pm flow] (0.28,0.22) -- (pm-b01.west);
+\draw[pm flow] (0.28,-0.40) -- (pm-b01.west);
 \draw[pm flow] (pm-b01.east) -- (pm-b12.west);
-\draw[pm flow] (pm-b12.east) -- (12.22,0.22);
+\draw[pm flow] (pm-b12.east) -- (12.22,-0.40);
 \foreach \x in {12.52,12.77,13.02}
-  \fill[PTMemStateEdge] (\x,0.22) circle[radius=0.055];
-\node[anchor=west,font=\sffamily\bfseries] at (13.32,0.22) {System};
+  \fill[PTMemStateEdge] (\x,-0.40) circle[radius=0.055];
+\node[anchor=west,font=\sffamily\bfseries,text=PTMemStateEdge] at (13.32,-0.40) {System};
 
 \foreach \x/\k in {1/0,6/1,11/2}{
-  \node[pm state] (pm-b\k) at (\x,-0.88) {$\rho_S(t_\k)$};
-  \draw[draw=PTMemStateEdge,line width=1.85pt] (pm-b\k.north) -- (\x,0.22);
+  \node[pm state,font=\small\boldmath] (pm-b\k) at (\x,-1.50) {$A_{\k}(t_{\k})$};
+  \draw[draw=PTMemStateEdge,line width=1.85pt] (pm-b\k.north) -- (\x,-0.40);
   \draw[draw=PTMemStateEdge,fill=white,line width=2.2pt]
-    (\x,0.22) circle[radius=2.5mm];
+    (\x,-0.40) circle[radius=2.5mm];
 }
 \end{tikzpicture}
 \endgroup
