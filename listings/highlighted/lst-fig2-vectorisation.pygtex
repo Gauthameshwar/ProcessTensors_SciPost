@@ -1,0 +1,22 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{k}{using}\PYG{+w}{ }\PYG{n}{ProcessTensors}
+
+\PYG{n}{sites}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S=1/2}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n}{sites\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{liouv\PYGZus{}sites}\PYG{p}{(}\PYG{n}{sites}\PYG{p}{)}
+
+\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{A}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{n}{A\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n+nf+fm}{MPO}\PYG{p}{(}\PYG{n}{A}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sites}\PYG{p}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{n}{sites\PYGZus{}L}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (a) |A\PYGZgt{}\PYGZgt{}}
+
+\PYG{n}{Id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{Id}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Id}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{n}{Id\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n+nf+fm}{MPO}\PYG{p}{(}\PYG{n}{Id}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sites}\PYG{p}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{n}{sites\PYGZus{}L}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (b) \PYGZlt{}\PYGZlt{}I|}
+
+\PYG{n}{TrA}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{inner}\PYG{p}{(}\PYG{n}{Id\PYGZus{}L}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{A\PYGZus{}L}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (c) Tr(A) = \PYGZlt{}\PYGZlt{}I|A\PYGZgt{}\PYGZgt{}}
+
+\PYG{n}{rho\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n+nf+fm}{to\PYGZus{}dm}\PYG{p}{(}\PYG{n+nf+fm}{MPS}\PYG{p}{(}\PYG{n}{sites}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{[}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Up}\PYG{l+s}{\PYGZdq{}}\PYG{p}{]}\PYG{p}{)}\PYG{p}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{n}{sites\PYGZus{}L}\PYG{p}{)}
+\PYG{n}{O}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{O}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{n}{O\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n+nf+fm}{MPO}\PYG{p}{(}\PYG{n}{O}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sites}\PYG{p}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{n}{sites\PYGZus{}L}\PYG{p}{)}
+\PYG{n}{expect\PYGZus{}O}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{inner}\PYG{p}{(}\PYG{n}{O\PYGZus{}L}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}L}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (d) \PYGZlt{}O\PYGZgt{} = \PYGZlt{}\PYGZlt{}O|rho\PYGZgt{}\PYGZgt{}}
+\end{Verbatim}

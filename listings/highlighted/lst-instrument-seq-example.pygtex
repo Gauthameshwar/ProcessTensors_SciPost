@@ -1,0 +1,18 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{psi0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{MPS}\PYG{p}{(}\PYG{n}{system\PYGZus{}sites}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{[}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Up}\PYG{l+s}{\PYGZdq{}}\PYG{p}{]}\PYG{p}{)}
+\PYG{n}{rho0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}dm}\PYG{p}{(}\PYG{n}{psi0}\PYG{p}{)}
+
+\PYG{n}{H\PYGZus{}control}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{H\PYGZus{}control}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{l+m+mf}{0.4}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sy}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+
+\PYG{n}{O\PYGZus{}final}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{O\PYGZus{}final}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+
+\PYG{n}{seq}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nc}{InstrumentSeq}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{default}\PYG{o}{=}\PYG{n}{identity\PYGZus{}operation}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{pt\PYGZus{}dense}\PYG{o}{.}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{p}{)}
+\PYG{n}{seq}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n+nf+fm}{state\PYGZus{}preparation}\PYG{p}{(}\PYG{n}{rho0}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{n}{seq}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{unitary\PYGZus{}propagation}\PYG{p}{(}\PYG{n}{H\PYGZus{}control}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{system}\PYG{o}{.}\PYG{n}{sites}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}
+\PYG{n}{seq}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n+nf+fm}{observable\PYGZus{}measurement}\PYG{p}{(}\PYG{n}{O\PYGZus{}final}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pt\PYGZus{}dense}\PYG{o}{.}\PYG{n}{nsteps}
+\end{Verbatim}

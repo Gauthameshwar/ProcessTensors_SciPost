@@ -28,8 +28,7 @@
 \usepackage{float}
 \usepackage{caption}
 \usepackage{keyval}
-\usepackage[outputdir=out,cachedir=minted]{minted}
-\usepackage[skins,breakable,minted]{tcolorbox}
+\usepackage{julia-listings}
 \input{figures/tikz/pt_tikz_styles.tex}
 \urlstyle{same}
 \usepackage{xurl}
@@ -51,206 +50,13 @@
 \fancyfoot[C]{\textbf{\thepage}}
 }
 
-% Affiliation macros (reused in the affiliations block below)
+% Affiliation macros
 \newcommand{\sutd}{Singapore University of Technology and Design, Singapore}
 \newcommand{\tum}{Technical University of Munich, Munich, Germany}
 \newcommand{\monash}{Monash University, Melbourne, Australia}
 \newcommand{\astar}{Agency for Science, Technology and Research (A*STAR), Singapore}
 \newcommand{\cqt}{Centre for Quantum Technologies, Singapore}
 \newcommand{\majulab}{MajuLab, CNRS-UNS-NUS-NTU International Joint Research Unit, Singapore}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Julia listing palette (print-friendly)
-\definecolor{julialistingbg}{HTML}{F7F8FA}
-\definecolor{julialistingframe}{HTML}{C5CAD3}
-\definecolor{juliabadge}{HTML}{4063D8}
-\definecolor{julialineno}{HTML}{6B7280}
-\definecolor{juliaoutputbg}{HTML}{ECEEF2}
-\definecolor{juliaoutputframe}{HTML}{B8BDC7}
-\definecolor{juliaoutputbadge}{HTML}{4B5563}
-\definecolor{juliaoutputtext}{HTML}{1F2937}
-
-% Julia code highlighting via minted + custom ptjulia lexer/style:
-% keywords (Julia), ITensor.jl-exclusive (teal), ProcessTensors.jl exports (violet), types, variables, numbers.
-% Frame / badge / rounding are handled by tcolorbox in juliacode.
-\setminted{
-  style=ptjulia,
-  fontsize=\small,
-  linenos,
-  numbersep=4mm,
-  frame=none,
-  framesep=0pt,
-  breaklines=true,
-  breakanywhere=false,
-  tabsize=4,
-  obeytabs=false,
-  baselinestretch=1.05,
-}
-\setmintedinline{style=ptjulia, fontsize=\small}
-\renewcommand{\listingscaption}{Listing}
-\newcommand{\jlinline}[1]{\mintinline{ptjulia}{#1}}
-\renewcommand{\theFancyVerbLine}{%
-  \textcolor{julialineno}{\scriptsize\arabic{FancyVerbLine}}%
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Julia listing macro to be used whenever we present a Julia code listing.
-% Figure-like Julia listing (minted + tcolorbox details hidden):
-%   \begin{juliacode}[
-%     caption={...},
-%     label={lst:...},
-%   ]
-%   <julia source>
-%   \end{juliacode}
-% Stacked code (top) + output (bottom), one caption after both:
-%   \begin{julialistingpair}[caption={...},label={lst:...}]
-%   \begin{juliacode}[paired]
-%   ...
-%   \end{juliacode}
-%   \begin{juliaoutput}[paired]
-%   ...
-%   \end{juliaoutput}
-%   \end{julialistingpair}
-\makeatletter
-\newif\ifjuliacodepaired
-\define@key{juliacode}{caption}{\def\juliacodeCaption{#1}}
-\define@key{juliacode}{label}{\def\juliacodeLabel{#1}}
-\define@key{juliacode}{paired}[true]{\juliacodepairedtrue}
-\newcommand{\juliacode@resetkeys}{%
-  \juliacodepairedfalse
-  \def\juliacodeCaption{}%
-  \def\juliacodeLabel{}%
-}
-\newif\ifjuliaoutputpaired
-\define@key{juliaoutput}{paired}[true]{\juliaoutputpairedtrue}
-\newcommand{\juliaoutput@resetkeys}{\juliaoutputpairedfalse}
-\define@key{julialistingpair}{caption}{\def\julialistingpairCaption{#1}}
-\define@key{julialistingpair}{label}{\def\julialistingpairLabel{#1}}
-\newcommand{\julialistingpair@resetkeys}{%
-  \def\julialistingpairCaption{}%
-  \def\julialistingpairLabel{}%
-}
-\newtcblisting{juliacode}[1][]{%
-  listing engine=minted,
-  minted language=ptjulia,
-  minted options={
-    style=ptjulia,
-    fontsize=\small,
-    linenos,
-    numbersep=4mm,
-    frame=none,
-    breaklines,
-    breakanywhere=false,
-    tabsize=4,
-    obeytabs=false,
-    baselinestretch=1.05,
-  },
-  listing only,
-  colback=julialistingbg,
-  colframe=julialistingframe,
-  arc=2.5mm,
-  boxrule=0.55pt,
-  left=7mm,
-  right=2.5mm,
-  top=3.5mm,
-  bottom=2.5mm,
-  enhanced jigsaw,
-  breakable,
-  attach boxed title to top right={xshift=-2.8mm,yshift=-2.1mm},
-  boxed title style={
-    colback=juliabadge,
-    colframe=juliabadge,
-    arc=1.2mm,
-    boxrule=0pt,
-    top=1.2pt,
-    bottom=1.2pt,
-    left=5pt,
-    right=5pt,
-  },
-  coltitle=white,
-  title={\sffamily\bfseries\scriptsize Julia},
-  code={%
-    \juliacode@resetkeys
-    \setkeys{juliacode}{#1}%
-    \ifjuliacodepaired
-      \pgfkeysalso{nobeforeafter,after skip=1.2mm}%
-    \fi
-  },
-  before={%
-    \par\medskip
-  },
-  after={%
-    \ifjuliacodepaired\else
-      \ifx\juliacodeCaption\empty\else\captionof{listing}{\juliacodeCaption}\fi
-      \ifx\juliacodeLabel\empty\else\label{\juliacodeLabel}\fi
-      \par\medskip
-    \fi
-  },
-}
-% Printed Julia output (unhighlighted, gray Terminal badge):
-%   \begin{juliaoutput}
-%   <stdout>
-%   \end{juliaoutput}
-\newtcblisting{juliaoutput}[1][]{%
-  listing engine=minted,
-  minted language=text,
-  minted options={
-    style=bw,
-    fontsize=\small,
-    linenos=false,
-    frame=none,
-    breaklines,
-    breakanywhere=false,
-    tabsize=4,
-    obeytabs=false,
-    baselinestretch=1.05,
-  },
-  listing only,
-  colback=juliaoutputbg,
-  colframe=juliaoutputframe,
-  colupper=juliaoutputtext,
-  fontupper=\ttfamily,
-  arc=2.5mm,
-  boxrule=0.55pt,
-  left=2.5mm,
-  right=2.5mm,
-  top=3.5mm,
-  bottom=2.5mm,
-  enhanced jigsaw,
-  breakable,
-  attach boxed title to top right={xshift=-2.8mm,yshift=-2.1mm},
-  boxed title style={
-    colback=juliaoutputbadge,
-    colframe=juliaoutputbadge,
-    arc=1.2mm,
-    boxrule=0pt,
-    top=1.2pt,
-    bottom=1.2pt,
-    left=5pt,
-    right=5pt,
-  },
-  coltitle=white,
-  title={\sffamily\bfseries\scriptsize Terminal},
-  code={%
-    \juliaoutput@resetkeys
-    \setkeys{juliaoutput}{#1}%
-    \ifjuliaoutputpaired
-      \pgfkeysalso{nobeforeafter}%
-    \fi
-  },
-  before={\par\smallskip},
-  after={\par\medskip},
-}
-\newenvironment{julialistingpair}[1][]{%
-  \julialistingpair@resetkeys
-  \setkeys{julialistingpair}{#1}%
-  \par\medskip
-}{%
-  \ifx\julialistingpairCaption\empty\else\captionof{listing}{\julialistingpairCaption}\fi
-  \ifx\julialistingpairLabel\empty\else\label{\julialistingpairLabel}\fi
-  \par\medskip
-}
-\makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TOC mode icons: notebook = theory-heavy, Julia dots = listing-heavy.

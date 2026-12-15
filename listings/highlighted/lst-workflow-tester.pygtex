@@ -1,0 +1,18 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{memory}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{tester\PYGZus{}memory}\PYG{p}{(}\PYG{n}{ancilla\PYGZus{}sites}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}A0}\PYG{p}{)}
+
+\PYG{n}{U\PYGZus{}SA}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{op}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{SWAP}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n}{system\PYGZus{}sites}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n}{ancilla\PYGZus{}sites}\PYG{p}{)}\PYG{p}{)}
+\PYG{n}{U\PYGZus{}A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{op}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Z}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n}{ancilla\PYGZus{}sites}\PYG{p}{)}\PYG{p}{)}
+\PYG{n}{joint\PYGZus{}U\PYGZus{}SA}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{joint\PYGZus{}unitary}\PYG{p}{(}\PYG{n}{U\PYGZus{}SA}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{system\PYGZus{}sites}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{ancilla\PYGZus{}sites}\PYG{p}{)}
+\PYG{n}{local\PYGZus{}U\PYGZus{}A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{tester\PYGZus{}unitary}\PYG{p}{(}\PYG{n}{U\PYGZus{}A}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{ancilla\PYGZus{}sites}\PYG{p}{)}
+
+\PYG{n}{controls}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nc}{TesterSeq}\PYG{p}{(}\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{process\PYGZus{}tensor}\PYG{o}{.}\PYG{n}{nsteps}\PYG{p}{)}
+\PYG{n}{controls}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{joint\PYGZus{}U\PYGZus{}SA}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{store\PYGZus{}step}
+\PYG{n}{controls}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{local\PYGZus{}U\PYGZus{}A}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{phase\PYGZus{}step}
+\PYG{n}{controls}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{joint\PYGZus{}U\PYGZus{}SA}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{retrieve\PYGZus{}step}
+
+\PYG{n}{trajectory}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{evolve}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{process\PYGZus{}tensor}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}S0}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nf+fm}{tester\PYGZus{}memory}\PYG{o}{=}\PYG{n}{memory}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{tester\PYGZus{}seq}\PYG{o}{=}\PYG{n}{controls}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{return\PYGZus{}joint}\PYG{o}{=}\PYG{n+nb}{true}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

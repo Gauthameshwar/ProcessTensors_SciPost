@@ -1,0 +1,13 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{bath}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{gaussian\PYGZus{}bath}\PYG{p}{(}\PYG{n}{J}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{T}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{coupling}\PYG{o}{=}\PYG{n}{H\PYGZus{}SB}\PYG{p}{)}
+
+\PYG{n}{process\PYGZus{}tensor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{build\PYGZus{}process\PYGZus{}tensor}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{system}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{environment}\PYG{o}{=}\PYG{n}{bath}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{method}\PYG{o}{=}\PYG{n}{PTTEMPO}\PYG{p}{(}
+\PYG{+w}{        }\PYG{c}{\PYGZsh{}kwargs...}
+\PYG{+w}{    }\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{dt}\PYG{o}{=}\PYG{n}{dt}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

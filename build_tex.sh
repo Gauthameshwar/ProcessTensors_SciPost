@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build main.tex
-# - Aux/log/minted/bbl live in out/
+# - Aux/log/bbl live in out/. Refresh Julia code separately with bash regen_highlight.sh.
 # - Final PDF is written to out/ and copied to the project root on success
 set -euo pipefail
 
@@ -12,27 +12,18 @@ JOB="main"
 OUT_PDF="out/${JOB}.pdf"
 ROOT_PDF="${JOB}.pdf"
 
-# minted / custom ptjulia lexer
-export PATH="${ROOT}/.venv-minted/bin:${PATH}"
-
 if [[ ! -f "$TEX" ]]; then
   echo "error: missing $TEX" >&2
   exit 1
 fi
 
-if ! command -v pygmentize >/dev/null 2>&1; then
-  echo "error: pygmentize not found (expected in .venv-minted/bin)" >&2
-  echo "       create it with: python3 -m venv .venv-minted && .venv-minted/bin/pip install Pygments && .venv-minted/bin/pip install -e ./ptjulia_pygments" >&2
-  exit 1
-fi
-
-mkdir -p out/minted
+mkdir -p out
 
 run_pdflatex() {
-  pdflatex -shell-escape -interaction=nonstopmode -output-directory=out "$TEX"
+  pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=out "$TEX"
 }
 
-echo "==> pdflatex (1/3, shell-escape)"
+echo "==> pdflatex (1/3)"
 run_pdflatex
 
 echo "==> bibtex"

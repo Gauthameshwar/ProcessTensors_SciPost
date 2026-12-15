@@ -1,0 +1,9 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{result}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{evaluate\PYGZus{}process}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{pt\PYGZus{}dense}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{seq}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nf+fm}{tester\PYGZus{}memory}\PYG{o}{=}\PYG{n}{memory}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{tester\PYGZus{}seq}\PYG{o}{=}\PYG{n}{tester\PYGZus{}seq}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{progress}\PYG{o}{=}\PYG{n+nb}{false}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

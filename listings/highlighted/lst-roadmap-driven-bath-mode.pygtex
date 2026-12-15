@@ -1,0 +1,10 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{H\PYGZus{}E}\PYG{p}{(}\PYG{n}{t}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{H}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{H}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{omega\PYGZus{}E}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{+w}{    }\PYG{n}{H}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{drive}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{cos}\PYG{p}{(}\PYG{n}{nu}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{+w}{    }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{H}
+\PYG{k}{end}
+
+\PYG{n}{driven\PYGZus{}mode}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}mode}\PYG{p}{(}\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{H\PYGZus{}E}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}E0\PYGZus{}L}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{coupling}\PYG{o}{=}\PYG{n}{H\PYGZus{}SE}\PYG{p}{)}
+\end{Verbatim}

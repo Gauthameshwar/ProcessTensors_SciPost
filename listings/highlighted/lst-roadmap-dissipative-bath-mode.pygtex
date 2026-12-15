@@ -1,0 +1,12 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{loss}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{loss}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{kappa}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{A}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+
+\PYG{n}{mode}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{bosonic\PYGZus{}mode}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{H\PYGZus{}E}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{rho\PYGZus{}E0\PYGZus{}L}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{o}{=}\PYG{n}{H\PYGZus{}SE}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{jump\PYGZus{}ops}\PYG{o}{=}\PYG{p}{[}\PYG{n}{loss}\PYG{p}{]}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

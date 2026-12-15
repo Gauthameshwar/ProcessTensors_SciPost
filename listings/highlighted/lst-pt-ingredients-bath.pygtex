@@ -1,0 +1,26 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{bath\PYGZus{}sites}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S=1/2}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{liouv\PYGZus{}sites}\PYG{p}{(}\PYG{n}{bath\PYGZus{}sites}\PYG{p}{)}
+
+\PYG{n}{omega\PYGZus{}E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.1}
+\PYG{n}{H\PYGZus{}E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{H\PYGZus{}E}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{omega\PYGZus{}E}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+
+\PYG{n}{psi\PYGZus{}E0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{MPS}\PYG{p}{(}\PYG{n}{bath\PYGZus{}sites}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{[}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Dn}\PYG{l+s}{\PYGZdq{}}\PYG{p}{]}\PYG{p}{)}
+\PYG{n}{rho\PYGZus{}E0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}dm}\PYG{p}{(}\PYG{n}{psi\PYGZus{}E0}\PYG{p}{)}
+\PYG{n}{rho\PYGZus{}E0\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n}{rho\PYGZus{}E0}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{)}
+
+\PYG{n}{g}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.35}
+\PYG{n}{H\PYGZus{}SE}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{H\PYGZus{}SE}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{g}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}
+
+\PYG{n}{mode}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}mode}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{H\PYGZus{}E}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{rho\PYGZus{}E0\PYGZus{}L}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{o}{=}\PYG{n}{H\PYGZus{}SE}\PYG{p}{,}
+\PYG{p}{)}
+\PYG{n}{environment}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}bath}\PYG{p}{(}\PYG{p}{[}\PYG{n}{mode}\PYG{p}{]}\PYG{p}{)}
+
+\PYG{n}{println}\PYG{p}{(}\PYG{n}{environment}\PYG{p}{)}
+\end{Verbatim}

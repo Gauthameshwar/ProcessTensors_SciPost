@@ -1,0 +1,12 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{Czz}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}
+\PYG{+w}{    }\PYG{n+nf+fm}{evaluate\PYGZus{}process}\PYG{p}{(}
+\PYG{+w}{        }\PYG{n}{process\PYGZus{}tensor}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n+nf+fm}{two\PYGZus{}time\PYGZus{}correlation\PYGZus{}seq}\PYG{p}{(}
+\PYG{+w}{            }\PYG{n}{process\PYGZus{}tensor}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sigma\PYGZus{}z}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sigma\PYGZus{}z}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n1}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n}{rho0}\PYG{o}{=}\PYG{n}{rho\PYGZus{}S0}\PYG{p}{,}
+\PYG{+w}{        }\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{n1}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{time\PYGZus{}indices}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{n2}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{time\PYGZus{}indices}
+\PYG{p}{]}
+\end{Verbatim}

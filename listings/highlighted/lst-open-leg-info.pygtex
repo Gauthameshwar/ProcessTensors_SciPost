@@ -1,0 +1,18 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{seq\PYGZus{}open}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nc}{InstrumentSeq}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{default}\PYG{o}{=}\PYG{n}{identity\PYGZus{}operation}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{pt\PYGZus{}dense}\PYG{o}{.}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{p}{)}
+\PYG{n+nf+fm}{add!}\PYG{p}{(}\PYG{n}{seq\PYGZus{}open}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf+fm}{state\PYGZus{}preparation}\PYG{p}{(}\PYG{n}{rho0}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n+nf+fm}{add!}\PYG{p}{(}\PYG{n}{seq\PYGZus{}open}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{open\PYGZus{}inout}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{)}
+\PYG{n+nf+fm}{add!}\PYG{p}{(}\PYG{n}{seq\PYGZus{}open}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{trace\PYGZus{}out}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{pt\PYGZus{}dense}\PYG{o}{.}\PYG{n}{nsteps}\PYG{p}{)}
+
+\PYG{n}{info}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{open\PYGZus{}leg\PYGZus{}info}\PYG{p}{(}\PYG{n}{pt\PYGZus{}dense}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{seq\PYGZus{}open}\PYG{p}{)}
+\PYG{n}{reduced}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{evaluate\PYGZus{}process}\PYG{p}{(}\PYG{n}{pt\PYGZus{}dense}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{seq\PYGZus{}open}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{progress}\PYG{o}{=}\PYG{n+nb}{false}\PYG{p}{)}
+
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{open input tsteps: }\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{info}\PYG{o}{.}\PYG{n}{open\PYGZus{}in}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{open output tsteps: }\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{info}\PYG{o}{.}\PYG{n}{open\PYGZus{}out}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{expected open legs: }\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{info}\PYG{o}{.}\PYG{n}{n\PYGZus{}open\PYGZus{}expected}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{open dimensions: }\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{info}\PYG{o}{.}\PYG{n}{open\PYGZus{}dims}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{return type: }\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{typeof}\PYG{p}{(}\PYG{n}{reduced}\PYG{p}{)}\PYG{p}{)}
+\end{Verbatim}

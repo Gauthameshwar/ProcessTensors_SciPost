@@ -1,0 +1,25 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{k}{using}\PYG{+w}{ }\PYG{n}{ITensors}
+
+\PYG{n}{s}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Index}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{s}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{psi}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{ITensor}\PYG{p}{(}\PYG{p}{[}\PYG{l+m+mf}{1.0}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (a) ket |psi\PYGZgt{} = psi\PYGZus{}s}
+
+\PYG{n}{psidag}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{dag}\PYG{p}{(}\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{psi}\PYG{p}{)}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (b) bra \PYGZlt{}psi| = psi\PYGZus{}s\PYGZsq{}}
+
+\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{random\PYGZus{}itensor}\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{s}\PYG{p}{)}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (c) operator A = a\PYGZus{}ss\PYGZsq{}}
+
+\PYG{n}{Apsi}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{psi}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (d) A|psi\PYGZgt{} = A\PYGZus{}ss\PYGZsq{} psi\PYGZus{}s\PYGZsq{}}
+
+\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Index}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{i}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{k}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Index}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{k}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Index}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{j}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{AB}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{random\PYGZus{}itensor}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{k}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nb}{random\PYGZus{}itensor}\PYG{p}{(}\PYG{n}{k}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (e) AB = a\PYGZus{}ik b\PYGZus{}kj}
+
+\PYG{n}{l}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Index}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{l}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{AxB}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{random\PYGZus{}itensor}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nb}{random\PYGZus{}itensor}\PYG{p}{(}\PYG{n}{k}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{l}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (f) A ox B = a\PYGZus{}ij b\PYGZus{}kl  (no shared index)}
+
+\PYG{n}{TrA}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nb}{delta}\PYG{p}{(}\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{s}\PYG{p}{)}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (g) Tr(A) = a\PYGZus{}ii}
+
+\PYG{n}{AT}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{swapinds}\PYG{p}{(}\PYG{n}{A}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{s}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{s}\PYG{p}{)}\PYG{p}{)}\PYG{+w}{ }\PYG{c}{\PYGZsh{} (h) AT = a\PYGZus{}ji}
+\end{Verbatim}

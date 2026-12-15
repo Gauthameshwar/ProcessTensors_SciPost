@@ -1,0 +1,15 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{pt\PYGZus{}tree}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{build\PYGZus{}process\PYGZus{}tensor}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{system}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{method}\PYG{o}{=}\PYG{n+nc}{ACE}\PYG{p}{(}
+\PYG{+w}{        }\PYG{n}{cutoff}\PYG{o}{=}\PYG{l+m+mf}{1e\PYGZhy{}10}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{compression}\PYG{o}{=}\PYG{l+s+ss}{:canonzip}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{contraction}\PYG{o}{=}\PYG{l+s+ss}{:tree}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{parallel}\PYG{o}{=}\PYG{n+nb}{true}\PYG{p}{,}
+\PYG{+w}{        }\PYG{c}{\PYGZsh{} Other ACE kwargs}
+\PYG{+w}{    }\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{environment}\PYG{o}{=}\PYG{n}{environment}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{dt}\PYG{o}{=}\PYG{n}{dt}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

@@ -1,0 +1,17 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{ace\PYGZus{}environment}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}bath}\PYG{p}{(}\PYG{n}{modes}\PYG{p}{)}
+
+\PYG{n}{pt\PYGZus{}ace}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{build\PYGZus{}process\PYGZus{}tensor}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{system}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{method}\PYG{o}{=}\PYG{n+nc}{ACE}\PYG{p}{(}
+\PYG{+w}{        }\PYG{n}{cutoff}\PYG{o}{=}\PYG{l+m+mf}{1e\PYGZhy{}10}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{maxdim}\PYG{o}{=}\PYG{l+m+mi}{512}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n}{compression}\PYG{o}{=}\PYG{l+s+ss}{:canonzip}\PYG{p}{,}
+\PYG{+w}{    }\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{environment}\PYG{o}{=}\PYG{n}{ace\PYGZus{}environment}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{dt}\PYG{o}{=}\PYG{n}{dt}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{sys\PYGZus{}alg}\PYG{o}{=}\PYG{k+kt}{Trotter}\PYG{p}{\PYGZob{}}\PYG{l+m+mi}{2}\PYG{p}{\PYGZcb{}}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{combine\PYGZus{}alg}\PYG{o}{=}\PYG{k+kt}{Trotter}\PYG{p}{\PYGZob{}}\PYG{l+m+mi}{2}\PYG{p}{\PYGZcb{}}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}
+\PYG{p}{)}
+\end{Verbatim}

@@ -1,0 +1,6 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{dt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.05}
+\PYG{n}{nsteps}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{3}
+\PYG{n}{t\PYGZus{}final}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{round}\PYG{p}{(}\PYG{n}{dt}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{nsteps}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{digits}\PYG{o}{=}\PYG{l+m+mi}{10}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{time grid: dt=}\PYG{l+s+si}{\PYGZdl{}dt}\PYG{l+s}{, nsteps=}\PYG{l+s+si}{\PYGZdl{}nsteps}\PYG{l+s}{, t\PYGZus{}final=}\PYG{l+s+si}{\PYGZdl{}t\PYGZus{}final}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\end{Verbatim}

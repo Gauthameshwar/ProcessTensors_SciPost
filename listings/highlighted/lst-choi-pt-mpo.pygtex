@@ -1,0 +1,9 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{W}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{choi\PYGZus{}pt\PYGZus{}mpo}\PYG{p}{(}\PYG{n}{pt\PYGZus{}dense}\PYG{p}{)}
+
+\PYG{n}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{1}
+\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{n}{W}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{tags}\PYG{o}{=}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{in}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{plev}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}\PYG{p}{)}
+\PYG{n}{o}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{n}{W}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{j}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{tags}\PYG{o}{=}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{out}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{plev}\PYG{o}{=}\PYG{l+m+mi}{0}\PYG{p}{)}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{i}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{o}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nb}{prime}\PYG{p}{(}\PYG{n}{o}\PYG{p}{)}\PYG{p}{)}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{n}{tr}\PYG{p}{(}\PYG{n}{W}\PYG{p}{)}\PYG{p}{)}
+\end{Verbatim}

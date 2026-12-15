@@ -1,0 +1,28 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{bath\PYGZus{}sites}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S=1/2}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{)}
+\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{liouv\PYGZus{}sites}\PYG{p}{(}\PYG{n}{bath\PYGZus{}sites}\PYG{p}{)}
+
+\PYG{n}{modes}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{SpinMode}\PYG{p}{[}\PYG{p}{]}
+\PYG{k}{for}\PYG{+w}{ }\PYG{n}{k}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{o}{:}\PYG{n}{N}
+\PYG{+w}{    }\PYG{n}{rho\PYGZus{}k}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}dm}\PYG{p}{(}\PYG{n+nf+fm}{MPS}\PYG{p}{(}\PYG{p}{[}\PYG{n}{bath\PYGZus{}sites}\PYG{p}{[}\PYG{n}{k}\PYG{p}{]}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{[}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Up}\PYG{l+s}{\PYGZdq{}}\PYG{p}{]}\PYG{p}{)}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{rho\PYGZus{}k\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{to\PYGZus{}liouville}\PYG{p}{(}\PYG{n}{rho\PYGZus{}k}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{sites}\PYG{o}{=}\PYG{p}{[}\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{[}\PYG{n}{k}\PYG{p}{]}\PYG{p}{]}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{J}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{J}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sy}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sy}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}
+\PYG{+w}{    }\PYG{n}{coupling}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{J}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{N}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{2}
+\PYG{+w}{    }\PYG{n}{push!}\PYG{p}{(}
+\PYG{+w}{        }\PYG{n}{modes}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n+nf+fm}{spin\PYGZus{}mode}\PYG{p}{(}\PYG{p}{[}\PYG{n}{bath\PYGZus{}sites\PYGZus{}L}\PYG{p}{[}\PYG{n}{k}\PYG{p}{]}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}k\PYGZus{}L}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{coupling}\PYG{o}{=}\PYG{n}{coupling}\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{p}{)}
+\PYG{k}{end}
+\PYG{n}{bath}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}bath}\PYG{p}{(}\PYG{n}{modes}\PYG{p}{)}
+
+\PYG{n}{process\PYGZus{}tensor}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{build\PYGZus{}process\PYGZus{}tensor}\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{system}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{method}\PYG{o}{=}\PYG{n+nc}{ACE}\PYG{p}{(}\PYG{n}{cutoff}\PYG{o}{=}\PYG{l+m+mf}{1e\PYGZhy{}10}\PYG{p}{)}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{environment}\PYG{o}{=}\PYG{n}{bath}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{dt}\PYG{o}{=}\PYG{l+m+mf}{0.01}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nsteps}\PYG{o}{=}\PYG{n}{nsteps}\PYG{p}{,}
+\PYG{p}{)}
+
+\PYG{n}{trajectory}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{evolve}\PYG{p}{(}\PYG{n}{process\PYGZus{}tensor}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{rho\PYGZus{}S0}\PYG{p}{)}
+\PYG{n}{Sx\PYGZus{}t}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{n}{real}\PYG{p}{(}\PYG{n}{tr}\PYG{p}{(}\PYG{n}{Sx}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{density\PYGZus{}matrix}\PYG{p}{(}\PYG{n}{rho}\PYG{p}{)}\PYG{p}{)}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{rho}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{trajectory}\PYG{o}{.}\PYG{n}{states\PYGZus{}hilbert}\PYG{p}{]}
+\end{Verbatim}

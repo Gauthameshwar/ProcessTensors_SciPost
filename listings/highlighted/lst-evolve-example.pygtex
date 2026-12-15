@@ -1,0 +1,7 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{trajectory}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{evolve}\PYG{p}{(}\PYG{n}{pt\PYGZus{}dense}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{seq}\PYG{p}{;}\PYG{+w}{ }\PYG{n}{progress}\PYG{o}{=}\PYG{n+nb}{false}\PYG{p}{)}
+
+\PYG{n}{times}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{trajectory}\PYG{o}{.}\PYG{n}{times}
+\PYG{n}{rho\PYGZus{}liouville}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{trajectory}\PYG{o}{.}\PYG{n}{states\PYGZus{}liouville}
+\PYG{n}{rho\PYGZus{}hilbert}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{trajectory}\PYG{o}{.}\PYG{n}{states\PYGZus{}hilbert}
+\end{Verbatim}

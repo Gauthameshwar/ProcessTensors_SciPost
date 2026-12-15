@@ -1,0 +1,11 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{k}{using}\PYG{+w}{ }\PYG{n}{ProcessTensors}
+
+\PYG{n}{sites}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S=1/2}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{n}{sites\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{liouv\PYGZus{}sites}\PYG{p}{(}\PYG{n}{sites}\PYG{p}{)}
+\PYG{n}{sL}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{only}\PYG{p}{(}\PYG{n}{sites\PYGZus{}L}\PYG{p}{)}
+
+\PYG{n}{A\PYGZus{}L}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{op}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx\PYGZus{}L}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sL}\PYG{p}{)}\PYG{+w}{        }\PYG{c}{\PYGZsh{} vec(Sx * rho)}
+\PYG{n}{B\PYGZus{}R}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{op}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sz\PYGZus{}R}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sL}\PYG{p}{)}\PYG{+w}{        }\PYG{c}{\PYGZsh{} vec(rho * Sz)}
+\PYG{n}{A\PYGZus{}jump}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{op}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S\PYGZhy{}\PYGZus{}Jump}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sL}\PYG{p}{)}\PYG{+w}{  }\PYG{c}{\PYGZsh{} vec(S\PYGZhy{} * rho * S+)}
+\end{Verbatim}

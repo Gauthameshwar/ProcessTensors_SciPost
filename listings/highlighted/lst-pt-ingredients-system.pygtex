@@ -1,0 +1,10 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{system\PYGZus{}sites}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{siteinds}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{S=1/2}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+
+\PYG{n}{h}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.7}
+\PYG{n}{H\PYGZus{}S}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{OpSum}\PYG{p}{(}\PYG{p}{)}
+\PYG{n}{H\PYGZus{}S}\PYG{+w}{ }\PYG{o}{+=}\PYG{+w}{ }\PYG{n}{h}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{}}\PYG{l+s}{Sx}\PYG{l+s}{\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}
+
+\PYG{n}{system}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nf+fm}{spin\PYGZus{}system}\PYG{p}{(}\PYG{n}{system\PYGZus{}sites}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{H\PYGZus{}S}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{n}{system}\PYG{p}{)}
+\end{Verbatim}
