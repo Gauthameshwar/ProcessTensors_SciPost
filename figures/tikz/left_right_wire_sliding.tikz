@@ -55,7 +55,7 @@
     % -----------------------------------------------------------------
     % (a) RHS: A^T on the k rail, then immediately the cap
     % -----------------------------------------------------------------
-    \PTOperator[minimum width=7.0mm,minimum height=7.0mm]
+    \PTOperator[fill=PTDual,minimum width=7.0mm,minimum height=7.0mm]
       {aAT}{(2.78,\railY)}{\(A^{\mathsf T}\)}
     \coordinate (aR-k) at ($(aAT.west)+(-\stubL,0)$);
     \coordinate (aR-j) at ($(aAT.west)+(-\stubL,-\railY)$);
@@ -71,7 +71,7 @@
     % (b) LHS: A, rho, B on the j rail, then immediately the cap
     % -----------------------------------------------------------------
     \PTOperator[minimum width=6.4mm,minimum height=6.4mm]{bA}{(5.08,0)}{\(A\)}
-    \PTOperator[minimum width=6.4mm,minimum height=6.4mm]{br}{(5.92,0)}{\(\rho\)}
+    \PTOperator[fill=PTNeighbor,minimum width=6.4mm,minimum height=6.4mm]{br}{(5.92,0)}{\(\rho\)}
     \PTOperator[minimum width=6.4mm,minimum height=6.4mm]{bB}{(6.76,0)}{\(B\)}
     \coordinate (bL-k) at ($(bA.west)+(-\stubL,\railY)$);
     \coordinate (bL-j) at ($(bA.west)+(-\stubL,0)$);
@@ -94,13 +94,13 @@
     \def\midR{6.4mm}%
     \def\rhoHalf{3.2mm}%
     \pgfmathsetlengthmacro{\rhoOff}{sqrt(\midR*\midR-\rhoHalf*\rhoHalf)}%
-    \PTOperator[minimum width=6.4mm,minimum height=6.4mm]
+    \PTOperator[fill=PTDual,minimum width=6.4mm,minimum height=6.4mm]
       {bBT}{($(8.72,0.32)+(0,\midR)$)}{\(B^{\mathsf T}\)}
     \PTOperator[minimum width=6.4mm,minimum height=6.4mm]
       {bAr}{($(8.72,0.32)+(0,-\midR)$)}{\(A\)}
     \coordinate (bR-capT) at ($(bBT.east)+(\preCap,0)$);
     \coordinate (bR-capB) at ($(bAr.east)+(\preCap,0)$);
-    \PTOperator[minimum width=6.4mm,minimum height=6.4mm]
+    \PTOperator[fill=PTNeighbor,minimum width=6.4mm,minimum height=6.4mm]
       {bRhoBox}{($(bR-capT)+(\rhoOff,-\midR)$)}{\(\rho\)}
     \draw[g3dash]
       ($(bAr.south west)+(-1.4mm,-1.4mm)$)
@@ -127,7 +127,7 @@
     % -----------------------------------------------------------------
     \PTSuperoperator[minimum width=14.8mm,minimum height=7.0mm]
       {bSup}{(11.72,0.32)}{\(B^{\mathsf T}\otimes A\)}
-    \PTLiouvilleKet{bRhoL}{(13.12,0.32)}{\(\rho\)}
+    \PTLiouvilleKet[PTNeighbor]{bRhoL}{(13.12,0.32)}{\(\rho\)}
     \draw[PTLiouvilleLeg] (bSup.west) -- ++(-0.28,0);
     \draw[PTLiouvilleLeg] (bSup.east) -- (bRhoL.west);
 

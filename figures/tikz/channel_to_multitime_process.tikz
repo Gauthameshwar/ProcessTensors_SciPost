@@ -52,7 +52,7 @@
       \PTSetTriangleRound{\ketAlt}{\mapSide}%
       \filldraw[
         draw=black,
-        fill=PTLiouville!16,
+        fill=PTState,
         line width=\PTCoreStroke,
         line join=round,
         rounded corners=\PTRelRound,
@@ -80,7 +80,7 @@
       \PTSetTriangleRound{\Uwid}{\Uhgt}%
       \filldraw[
         draw=black,
-        fill=PTLiouville!16,
+        fill=PTState,
         line width=\PTCoreStroke,
         line join=round,
         rounded corners=\PTRelRound,
@@ -133,11 +133,11 @@
         {b-A1}{(5.15, \sysY)}{\(\mathcal A_1\)}
       \PTInstrument[minimum width=7.2mm,minimum height=7.2mm]
         {b-A0}{(7.25, \sysY)}{\(\mathcal A_0\)}
-      \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+      \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
         {b-U32}{(2.00, \midY)}{\(\mathcal U_{3:2}\)}
-      \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+      \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
         {b-U21}{(4.10, \midY)}{\(\mathcal U_{2:1}\)}
-      \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+      \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
         {b-U10}{(6.20, \midY)}{\(\mathcal U_{1:0}\)}
       \GFiveSEKet{b-rho}{(8.42, \midY)}
 
@@ -208,11 +208,11 @@
     \def\cBulgeR{5.7mm}%
     \def\cRoofR{5.2pt}%
 
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {c-U32}{(2.15, \midY)}{\(\mathcal U_{3:2}\)}
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {c-U21}{(4.55, \midY)}{\(\mathcal U_{2:1}\)}
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {c-U10}{(6.95, \midY)}{\(\mathcal U_{1:0}\)}
     \GFiveSEKet{c-rho}{(9.15, \midY)}
     \coordinate (c-tr) at ($(c-U32.west |- c-ey)+(-\cTrDist,0)$);
@@ -239,8 +239,8 @@
     \coordinate (c-U32WtrS) at ([xshift=-\cPad]c-U32.west |- c-trS);
     \begin{scope}[on background layer]
       \filldraw[
-        draw=green!28!black,
-        fill=green!38!black!18!white,
+        draw=PTChannel!55!black,
+        fill=PTChannel!42,
         fill opacity=1,
         draw opacity=1,
         dash pattern=on 1.7pt off 1.25pt,

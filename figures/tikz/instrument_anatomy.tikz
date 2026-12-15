@@ -37,8 +37,6 @@
       inner sep=0.5pt,
     },
   }
-  \definecolor{PTTesterInit}{HTML}{E4B4F0}
-
   % Instrument ket (right-pointing); #1 = fill, wire attaches at .west.
   \newcommand{\GEightInstKet}[4]{%
     \node[
@@ -80,7 +78,7 @@
       \PTSetTriangleRound{\Uwid}{\Uhgt}%
       \filldraw[
         draw=black,
-        fill=PTTesterInit,
+        fill=PTState,
         line width=\PTCoreStroke,
         line join=round,
         rounded corners=\PTRelRound,
@@ -154,7 +152,7 @@
 
     % (c) two-leg map: primed i_{k+1} (left) to unprimed o_k (right)
     \begin{scope}[shift={(6.55, 0.22)}]
-      \PTInstrument[fill=PTInstMap, minimum width=\mapSide, minimum height=\mapSide]
+      \PTInstrument[fill=PTInstrument, minimum width=\mapSide, minimum height=\mapSide]
         {c-A}{(1.55, 0.48)}{\(\mathcal A_k\)}
       \draw[PTLiouvilleLeg primed]
         (c-A.west) -- ++(-0.52,0) coordinate (c-i);
@@ -178,20 +176,20 @@
     % half-height in the open i/o gaps. Dual of Fig. 5c with I/O on top.
 
     % Joint maps C_1 earliest after the initial state (right), C_3 latest (left).
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {d-C2}{(2.15, \midY)}{\(\mathcal C_3\)}
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {d-C1}{(4.55, \midY)}{\(\mathcal C_2\)}
-    \PTTensor[fill=PTTensor,minimum width=\Uwid,minimum height=\Uhgt]
+    \PTTensor[fill=PTUnitaryFill,minimum width=\Uwid,minimum height=\Uhgt]
       {d-C0}{(6.95, \midY)}{\(\mathcal C_1\)}
     \GEightRhoSA{d-rho}{(9.35, \midY)}{\(\rho_{SA}\)}
 
     % Ancilla-only operations in the gaps, on the A rail.
-    \PTInstrument[fill=PTInstIn,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
+    \PTInstrument[fill=PTInstMap,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
       {d-V2}{(3.35, \ancY)}{\(\mathcal V_3\)}
-    \PTInstrument[fill=PTInstIn,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
+    \PTInstrument[fill=PTInstMap,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
       {d-V1}{(5.75, \ancY)}{\(\mathcal V_2\)}
-    \PTInstrument[fill=PTInstIn,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
+    \PTInstrument[fill=PTInstMap,minimum width=\sqSide,minimum height=\sqSide,font=\scriptsize]
       {d-V0}{(8.15, \ancY)}{\(\mathcal V_1\)}
 
     \coordinate (d-floor) at ([yshift=-\cPad]d-rho.south);
@@ -216,8 +214,8 @@
 
     \begin{scope}[on background layer]
       \filldraw[
-        draw=PTMeasurement!45!black,
-        fill=PTInstrument!58!white,
+        draw=PTInstrument!55!black,
+        fill=PTInstrument!42,
         fill opacity=1,
         draw opacity=1,
         dash pattern=on 1.7pt off 1.25pt,

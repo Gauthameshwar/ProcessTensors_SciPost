@@ -126,39 +126,32 @@
 ProcessTensors.jl: An ITensor-native framework for non-Markovian open quantum dynamics
 }}}\end{center}
 
-\begin{center}\textbf{
-% Write the author list here.
-% Use (full) first name (+ middle name initials) + surname format.
-% Separate subsequent authors by a comma, omit comma and use "and" for the last author.
-% Mark the corresponding author(s) with a superscript symbol in this order
-% \star, \dagger, \ddagger, \circ, \S, \P, \parallel, ...
-Gauthameshwar S.\,\orcidlink{0009-0005-9715-5758}\textsuperscript{1,2,$\star$},
-John F. Kam\,\orcidlink{0009-0008-7597-1094}\textsuperscript{4,5},
-Aaron Sander\,\orcidlink{0009-0007-9166-6113}\textsuperscript{3},
-Dario Poletti\,\orcidlink{0000-0001-5626-0176}\textsuperscript{1,2,6},
-and
-Kavan Modi\,\orcidlink{0000-0002-2054-9901}\textsuperscript{1,2,$\dagger$}
-}\end{center}
+\begin{center}
+  \textbf{
+    Gauthameshwar S.\,\orcidlink{0009-0005-9715-5758}\textsuperscript{1,2,$\star$},
+    John F. Kam\,\orcidlink{0009-0008-7597-1094}\textsuperscript{4,5},
+    Aaron Sander\,\orcidlink{0009-0007-9166-6113}\textsuperscript{3},
+    Dario Poletti\,\orcidlink{0000-0001-5626-0176}\textsuperscript{1,2,6},
+    and
+    Kavan Modi\,\orcidlink{0000-0002-2054-9901}\textsuperscript{1,2,$\dagger$}
+  }
+\end{center}
 
 \begin{center}
-% Write all affiliations here.
-% Format: institute, city, country
-
-{\bf 1} \sutd
-\\
-{\bf 2} \cqt
-\\
-{\bf 3} \tum
-\\
-{\bf 4} \monash
-\\
-{\bf 5} \astar
-\\
-{\bf 6} \majulab
-% Provide email address of corresponding author(s)
-\\[\baselineskip]
-$\star$ \href{mailto:gauthameshwar_s@mymail.sutd.edu.sg}{\small gauthameshwar\_s@mymail.sutd.edu.sg}\,,\quad
-$\dagger$ \href{mailto:kavan@quantumlah.edu}{\small kavan@quantumlah.edu}
+  {\bf 1} \sutd
+  \\
+  {\bf 2} \cqt
+  \\
+  {\bf 3} \tum
+  \\
+  {\bf 4} \monash
+  \\
+  {\bf 5} \astar
+  \\
+  {\bf 6} \majulab
+  \\[\baselineskip]
+  $\star$ \href{mailto:gauthameshwar_s@mymail.sutd.edu.sg}{\small gauthameshwar\_s@mymail.sutd.edu.sg}\,,\quad
+  $\dagger$ \href{mailto:kavan@quantumlah.edu}{\small kavan@quantumlah.edu}
 \end{center}
 
 
@@ -197,8 +190,6 @@ Our goal is to make process tensors approachable for new users while providing a
 % For convenience during refereeing we turn on line numbers:
 %\linenumbers
 
-% Guideline: if your paper is longer that 6 pages, include a TOC
-% To remove the TOC, simply cut the following block
 \vspace{10pt}
 \noindent\rule{\textwidth}{1pt}
 {\small\color{julialineno}%
@@ -254,7 +245,7 @@ Our goal is to make process tensors approachable for new users while providing a
 % =========================================================================
 
 \section*{Acknowledgements}
-S. G. thanks Abhirup Chatterjee and Sujay Mondal for the fruitful discussions on the theory of Feynman-Vernon Influence Functionals and Hierarchical Equations of Motion, respectively, during the  Winter School on Non-local Correlations in Quantum Technology at the Tata Institute of Fundamental Research (TIFR), Mumbai. G.S., D.P., and K.M. acknowledged the support from Advanced Quantum Algorithms and Solutions (AQAS) Grant No. S25Q9DA001/02 and the Centre for Quantum Technologies grant \code{CQT_SUTD_2025_01}. K.M. is supported by the Singapore Ministry of Education grant MOE Kick-Starter grant \code{SKI_2021_07_02}.
+G.S. thanks Abhirup Chatterjee and Sujay Mondal for the fruitful discussions on the theory of Feynman-Vernon Influence Functionals and Hierarchical Equations of Motion, respectively, during the  Winter School on Non-local Correlations in Quantum Technology at the Tata Institute of Fundamental Research (TIFR), Mumbai. 
 
 \paragraph{Disclosure of generative AI use}
 The authors disclose that large language models accessed through coding assistants were used to draft \code{TikZ} figures, to generate example code listings that were subsequently verified by hand, and to assist in the construction of \code{ProcessTensors.jl}.
@@ -266,14 +257,14 @@ The authors take full responsibility for the contents of the manuscript and of t
 \textcolor{red}{Dario and Modiji, do we need this?
 Contributions should be succinctly described in a single short paragraph, using author initials.}
 
-% TODO: include funding information
 \paragraph{Funding information}
-\textcolor{red}{Dario and Modiji: Authors are required to provide funding information, including relevant agencies and grant numbers with linked author's initials.
-Correctly-provided data will be linked to funders listed in the \href{https://www.crossref.org/services/funder-registry/}{\sf Fundref registry}.}
+% \textcolor{red}{Dario and Modiji: Authors are required to provide funding information, including relevant agencies and grant numbers with linked author's initials.
+% Correctly-provided data will be linked to funders listed in the \href{https://www.crossref.org/services/funder-registry/}{\sf Fundref registry}.}
+G.S., D.P., and K.M. acknowledged the support from Advanced Quantum Algorithms and Solutions (AQAS) Grant No. S25Q9DA001/02 and the Centre for Quantum Technologies grant \code{CQT_SUTD_2025_01}. K.M. is supported by the Singapore Ministry of Education grant MOE Kick-Starter grant \code{SKI_2021_07_02}.
 
 \paragraph{Code and data availability}
 The development repository is available at \url{https://github.com/Gauthameshwar/ProcessTensors.jl} and the documentation at \url{https://gauthameshwar.github.io/ProcessTensors.jl/stable/}.
-\textbf{[TODO: insert release DOI/Zenodo or SciPost codebase DOI at submission.]}
+\textcolor{red}{[TODO: insert release DOI/Zenodo or SciPost codebase DOI at submission.]}
 
 
 % =========================================================================

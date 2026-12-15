@@ -61,7 +61,7 @@
       \PTIndexLabel[anchor=south east, math={k}, xshift=-1.0pt, yshift=0.4pt]{vAb-bra}
       \PTIndexLabel[anchor=north east, math={j}, xshift=-1.0pt, yshift=-0.4pt]{vAb-ket}
 
-      \PTLiouvilleKet{vAL}{(2.78,0)}{\(A\)}
+      \PTLiouvilleKet[PTOperatorFill]{vAL}{(2.78,0)}{\(A\)}
       \draw[PTLiouvilleLeg] (vAL.west) -- ++(-0.62,0) coordinate (vAL-ell);
       \path let \p1=(vAb-elbow), \p2=(vAL-ell) in
         node[font=\small, text=PTLabel] at ({0.5*(\x1+\x2)}, 0) {\(\equiv\)};
@@ -142,7 +142,7 @@
       \node[font=\small, text=PTLabel] at (1.52,0) {\(\equiv\)};
 
       \PTTraceOut{cslash}{(2.18,0)}
-      \PTLiouvilleKet{cAL}{(2.72,0)}{\(A\)}
+      \PTLiouvilleKet[PTOperatorFill]{cAL}{(2.72,0)}{\(A\)}
       \draw[PTLiouvilleLeg] (cslash-east) -- (cAL.west);
 
       \node[g2eq] at (-2.55,-1.05)
@@ -158,8 +158,8 @@
   \begin{scope}[shift={(7.40, 0)}]
     \node[g2lab] at (0, \cellH) {(d)};
     \begin{scope}[shift={(3.70, 1.55)}]
-      \PTOperator[minimum width=7.2mm,minimum height=7.2mm]{dO}{(-3.42,0)}{\(O\)}
-      \PTOperator[minimum width=7.2mm,minimum height=7.2mm]{dr}{(-2.50,0)}{\(\rho\)}
+      \PTOperator[fill=PTOperatorFill,minimum width=7.2mm,minimum height=7.2mm]{dO}{(-3.42,0)}{\(O\)}
+      \PTOperator[fill=PTNeighbor,minimum width=7.2mm,minimum height=7.2mm]{dr}{(-2.50,0)}{\(\rho\)}
       \draw[PTBondLeg] (dO.east) -- (dr.west);
       \draw[PTWire]
         (dO.west)
@@ -170,9 +170,9 @@
       \begingroup
       \setlength{\PTVecDipH}{2.0mm}%
       \setlength{\PTVecRun}{1.0mm}%
-      \PTOperator[minimum width=7.2mm,minimum height=7.2mm]{dOb}{(-0.88,0)}{\(O\)}
+      \PTOperator[fill=PTOperatorFill,minimum width=7.2mm,minimum height=7.2mm]{dOb}{(-0.88,0)}{\(O\)}
       \PTVectoriseToBra{dOb}
-      \PTOperator[minimum width=7.2mm,minimum height=7.2mm]{drb}{(0.50,0)}{\(\rho\)}
+      \PTOperator[fill=PTNeighbor,minimum width=7.2mm,minimum height=7.2mm]{drb}{(0.50,0)}{\(\rho\)}
       \PTVectoriseToKet{drb}
       \draw[PTHilbertKetLeg] (dOb-ket) -- (drb-bra);
       \draw[PTHilbertBraLeg] (dOb-bra) -- (drb-ket);
@@ -191,8 +191,8 @@
       in coordinate (g2d-e) at ($ (g2d-tl) + (-\n{d2}, \n{d2}) $);
       \draw[g2arr] (g2d-s) to[bend left=34] (g2d-e);
 
-      \PTLiouvilleBra{dOL}{(1.68,0)}{\(O\)}
-      \PTLiouvilleKet{drL}{(2.60,0)}{\(\rho\)}
+      \PTLiouvilleBra[PTOperatorFill]{dOL}{(1.68,0)}{\(O\)}
+      \PTLiouvilleKet[PTNeighbor]{drL}{(2.60,0)}{\(\rho\)}
       \draw[PTLiouvilleLeg] (dOL.east) -- (drL.west);
       \node[font=\small, text=PTLabel] at ($ (drb.east)!0.5!(dOL.west) + (1.5mm,-2.6mm) $)
         {\(\equiv\)};

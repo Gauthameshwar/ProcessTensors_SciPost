@@ -24,12 +24,23 @@
 % Boundary states are equilateral triangles, not arrowheads:
 %   * Ket  ----|>     right-pointing triangle; wire enters from the left.
 %   * Bra  <|----     left-pointing triangle;  wire exits to the right.
-% Outlines are black.  Fills may differ (ket / bra / Liouville / instrument).
-% A Liouville vector has a plain triangle; only its leg is double-wired.
+% Outlines are black.  A Liouville vector has a plain triangle; only its
+% leg is double-wired.
 %
-% Operators and two-legged tensors are squares with a thick stroke and slight
-% corner rounding.  Process cores use a light-blue fill; instruments use a
-% light-gold fill; ordinary operators use a light-grey fill.
+% Fills name the mathematical class.  The same class keeps the same fill
+% in every main-text figure:
+%   * state, initial state, input instrument  baby-blue ice  #A0C4FF
+%   * Hilbert-space operator                  cream          #FDFFB6
+%   * neighbouring block of a different kind  powder blush   #FFADAD
+%   * bra, and a transposed block             periwinkle     #BDB2FF
+%   * channel and process-tensor core         tea green      #CAFFBF
+%   * unitary propagator                      mauve          #FFC6FF
+%   * two-leg instrument                      electric aqua  #9BF6FF
+%   * output instrument                       apricot        #FFD6A5
+%   * scalar                                  powder blush   #FFADAD
+%   * identity and trace node                 porcelain      #FFFFFC
+% Vectorising a tensor does not change its fill.  Red and yellow are the
+% pair used when two different blocks share an edge, as in Fig. 4(d).
 % Filled shapes are drawn on a foreground layer so wires never show through.
 % Trace symbols are cups (Hilbert) or compact Tr nodes (Liouville), never
 % ordinary measurement boxes.
@@ -108,23 +119,28 @@
 }
 
 % -----------------------------------------------------------------------------
-% Colours (Okabe--Ito / colour-blind friendly; intelligible in grayscale)
+% Fills.  Wires stay black; these colours are block fills only.
 % -----------------------------------------------------------------------------
-\definecolor{PTHilbertKet}{HTML}{0072B2}
-\definecolor{PTHilbertBra}{HTML}{D55E00}
-\definecolor{PTLiouville}{HTML}{7B3294}
-\definecolor{PTLink}{HTML}{009E73}
-\definecolor{PTTensor}{HTML}{E8E8E8}
-\definecolor{PTProcess}{HTML}{DCEAF7}
-\definecolor{QAMPOcore}{HTML}{ACE8AE}
-\definecolor{PTInstrument}{HTML}{F6E8A6}
-\definecolor{PTInstIn}{HTML}{F7E58B}
-\definecolor{PTInstOut}{HTML}{FCB06D}
-\definecolor{PTInstMap}{HTML}{AD9986}
-\definecolor{PTTrace}{HTML}{CC79A7}
-\definecolor{PTMeasurement}{HTML}{E69F00}
+\definecolor{PTState}{HTML}{A0C4FF}
+\definecolor{PTOperatorFill}{HTML}{FDFFB6}
+\definecolor{PTNeighbor}{HTML}{FFADAD}
+\definecolor{PTDual}{HTML}{BDB2FF}
+\definecolor{PTChannel}{HTML}{CAFFBF}
+\definecolor{PTUnitaryFill}{HTML}{FFC6FF}
+\definecolor{PTInstrument}{HTML}{9BF6FF}
+\definecolor{PTOutput}{HTML}{FFD6A5}
+\definecolor{PTPorcelain}{HTML}{FFFFFC}
+\colorlet{PTTensor}{PTOperatorFill}
+\colorlet{PTProcess}{PTChannel}
+\colorlet{QAMPOcore}{PTChannel}
+\colorlet{PTScalar}{PTNeighbor}
+\colorlet{PTInstIn}{PTState}
+\colorlet{PTInstOut}{PTOutput}
+\colorlet{PTInstMap}{PTInstrument}
 \definecolor{PTLabel}{HTML}{333333}
 \definecolor{PTBond}{HTML}{6A6A6A}
+% Kept for the appendix initial-state triangles.  Main-text states use PTState.
+\definecolor{PTLiouville}{HTML}{7B3294}
 
 % -----------------------------------------------------------------------------
 % Lengths (the single place to retune the visual language)
@@ -293,7 +309,7 @@
     on background layer,
   },
   PTTraceCup/.style={
-    draw=PTTrace,
+    draw=black,
     line width=\PTHilbertLW,
     line cap=round,
     line join=round,
@@ -325,7 +341,7 @@
   },
   PTTraceNode/.style={
     draw=black,
-    fill=PTTrace!18,
+    fill=PTPorcelain,
     rounded corners=\PTTraceNodeRound,
     minimum width=7.2mm,
     minimum height=7.2mm,
@@ -418,7 +434,7 @@
     \PTSetTriangleRound{\PTKetWidth}{\PTKetHeight}
     \filldraw[
       draw=black,
-      fill=PTHilbertKet!18,
+      fill=PTState,
       line width=\PTCoreStroke,
       line join=round,
       rounded corners=\PTRelRound,
@@ -441,7 +457,7 @@
     \PTSetTriangleRound{\PTKetWidth}{\PTKetHeight}
     \filldraw[
       draw=black,
-      fill=PTHilbertBra!18,
+      fill=PTDual,
       line width=\PTCoreStroke,
       line join=round,
       rounded corners=\PTRelRound,
@@ -451,55 +467,58 @@
   \end{scope}
 }
 
-\newcommand{\PTLiouvilleKet}[3]{%
+% Optional argument is the fill.  A Liouville ket defaults to a state.
+% A vectorised copy keeps the fill of the tensor it came from.
+\newcommand{\PTLiouvilleKet}[4][PTState]{%
   \node[
-    name=#1,
+    name=#2,
     inner sep=0pt,
     outer sep=0pt,
     minimum width=\PTKetWidth,
     minimum height=\PTKetHeight,
     font=\small,
-  ] at #2 {};
+  ] at #3 {};
   \begin{scope}[on PTforeground layer]
     \PTSetTriangleRound{\PTKetWidth}{\PTKetHeight}
     \filldraw[
       draw=black,
-      fill=PTLiouville!16,
+      fill=#1,
       line width=\PTCoreStroke,
       line join=round,
       rounded corners=\PTRelRound,
-    ] (#1.west |- #1.south) -- (#1.east) -- (#1.west |- #1.north) -- cycle;
+    ] (#2.west |- #2.south) -- (#2.east) -- (#2.west |- #2.north) -- cycle;
     \node[font=\small, text=PTLabel, inner sep=0.4pt]
-      at ($ (#1.west)!0.36!(#1.east) $) {#3};
+      at ($ (#2.west)!0.36!(#2.east) $) {#4};
   \end{scope}
 }
 
-\newcommand{\PTLiouvilleBra}[3]{%
+% Optional argument is the fill.  A Liouville bra defaults to the dual colour.
+\newcommand{\PTLiouvilleBra}[4][PTDual]{%
   \node[
-    name=#1,
+    name=#2,
     inner sep=0pt,
     outer sep=0pt,
     minimum width=\PTKetWidth,
     minimum height=\PTKetHeight,
     font=\small,
-  ] at #2 {};
+  ] at #3 {};
   \begin{scope}[on PTforeground layer]
     \PTSetTriangleRound{\PTKetWidth}{\PTKetHeight}
     \filldraw[
       draw=black,
-      fill=PTLiouville!16,
+      fill=#1,
       line width=\PTCoreStroke,
       line join=round,
       rounded corners=\PTRelRound,
-    ] (#1.east |- #1.south) -- (#1.west) -- (#1.east |- #1.north) -- cycle;
+    ] (#2.east |- #2.south) -- (#2.west) -- (#2.east |- #2.north) -- cycle;
     \node[font=\small, text=PTLabel, inner sep=0.4pt]
-      at ($ (#1.east)!0.36!(#1.west) $) {#3};
+      at ($ (#2.east)!0.36!(#2.west) $) {#4};
   \end{scope}
 }
 
 % Output Liouville ket when time runs right-to-left: left-pointing triangle,
-% wire attached at .east (same geometry as a Liouville bra).
-\newcommand{\PTLiouvilleKetLeft}[3]{\PTLiouvilleBra{#1}{#2}{#3}}
+% wire attached at .east.  The fill stays the state colour.
+\newcommand{\PTLiouvilleKetLeft}[4][PTState]{\PTLiouvilleBra[#1]{#2}{#3}{#4}}
 
 % -----------------------------------------------------------------------------
 % Square tensor cores (thick stroke, slight corner rounding)
@@ -547,7 +566,7 @@
 
 \newcommand{\PTSuperoperator}[4][]{%
   \PTTensor[
-    fill=PTTensor,
+    fill=PTOperatorFill,
     minimum width=\PTCoreWidth,
     minimum height=\PTCoreWidth,
     #1
@@ -948,7 +967,7 @@
 }
 
 \newcommand{\PTIdentity}[4][]{%
-  \PTInstrumentNode[fill=PTTensor, #1]{#2}{#3}{#4}%
+  \PTInstrumentNode[fill=PTPorcelain, #1]{#2}{#3}{#4}%
 }
 
 \newcommand{\PTControl}[4][]{%
@@ -956,15 +975,16 @@
 }
 
 \newcommand{\PTUnitary}[4][]{%
-  \PTInstrumentNode[#1]{#2}{#3}{#4}%
+  \PTInstrumentNode[fill=PTUnitaryFill, #1]{#2}{#3}{#4}%
 }
 
 \newcommand{\PTPrepare}[4][]{%
-  \PTInstrumentNode[kind=ket, fill=PTInstrument, #1]{#2}{#3}{#4}%
+  \PTInstrumentNode[kind=ket, fill=PTInstIn, #1]{#2}{#3}{#4}%
 }
 
 \newcommand{\PTMeasure}[4][]{%
   \PTInstrumentNode[
+    fill=PTInstOut,
     classical=down,
     classical label={x},
     #1
@@ -973,6 +993,7 @@
 
 \newcommand{\PTProjective}[4][]{%
   \PTInstrumentNode[
+    fill=PTInstOut,
     classical=down,
     classical label={x},
     #1
@@ -985,6 +1006,7 @@
 \newcommand{\PTCausalBreak}[3][]{%
   \begin{scope}[shift={#3}]
     \PTInstrumentNode[
+      fill=PTInstOut,
       classical=none,
       minimum width=8.4mm,
       minimum height=8.4mm,
@@ -997,10 +1019,10 @@
   \end{scope}
 }
 
-% Hilbert-space trace: magenta cup closing ket and bra tips.
+% Hilbert-space trace: black cup closing ket and bra tips.
 \newcommand{\PTTraceHilbert}[2]{%
   \PTCup[PTTraceCup]{#1}{#2}%
-  \node[font=\small, text=PTTrace, inner sep=0.5pt, anchor=north]
+  \node[font=\small, text=PTLabel, inner sep=0.5pt, anchor=north]
     at ($ (#1)!0.5!(#2) + (0,-\PTBendDepth-0.5pt) $) {\(\mathrm{Tr}\)};
 }
 

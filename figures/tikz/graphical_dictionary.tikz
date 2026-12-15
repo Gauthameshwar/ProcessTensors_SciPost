@@ -132,7 +132,7 @@
   \begin{scope}[shift={(11.10, 0)}]
     \node[g1lab] at (0, \cellHbot) {(h)};
     \begin{scope}[shift={(1.85, 1.22)}]
-      \PTOperator[minimum width=8.4mm,minimum height=8.4mm]{g1h}{(0,0.12)}{\(A\)}
+      \PTOperator[fill=PTDual,minimum width=8.4mm,minimum height=8.4mm]{g1h}{(0,0.12)}{\(A\)}
       \PTTransposeBends{g1h}
       \PTIndexLabel[anchor=west, math={i}, xshift=1.6pt]{g1h-i}
       \PTIndexLabel[anchor=east, math={j}, xshift=-1.6pt]{g1h-j}

@@ -12,7 +12,7 @@
   \def\cPad{2.3mm}%
   \def\GNineLabX{-2.55}%
   \def\GNineLhsX{-1.15}%
-  \definecolor{PTScalarFill}{HTML}{FF4A62}
+  \colorlet{PTScalarFill}{PTScalar}
   \tikzset{
     g9lab/.style={
       font=\large\bfseries,
@@ -89,8 +89,8 @@
     \coordinate (#1-g1L) at ([xshift=\cPad]#1-Q2.east |- #1-slot);
     \begin{scope}[on background layer]
       \filldraw[
-        draw=green!28!black,
-        fill=green!38!black!18!white,
+        draw=PTChannel!55!black,
+        fill=PTChannel!42,
         fill opacity=1,
         draw opacity=1,
         dash pattern=on 1.7pt off 1.25pt,
@@ -117,7 +117,7 @@
 
   % rho0 ket on i_1.  #1 = prefix.
   \newcommand{\GNineRho}[1]{%
-    \PTInstrumentNode[kind=ket,fill=PTInstIn]
+    \PTInstrumentNode[kind=ket,fill=PTState]
       {#1-rho}{($ (#1-Q0-i)+(\QAoff,0) $)}{\(\rho_0\)}
     \draw[PTLiouvilleLeg primed] (#1-Q0-i) -- (#1-rho.west);
   }
@@ -129,7 +129,7 @@
 
   % Unitary between Q^{[2]} and Q^{[3]}.  #1 = prefix.
   \newcommand{\GNineU}[1]{%
-    \PTTensor[fill=PTInstMap,minimum width=7.2mm,minimum height=7.2mm]
+    \PTTensor[fill=PTUnitaryFill,minimum width=7.2mm,minimum height=7.2mm]
       {#1-U}{($ (#1-Q1-o)!0.5!(#1-Q2-i) $)}{\(U\)}
     \draw[PTLiouvilleLeg] (#1-Q1-o) -- (#1-U.east);
     \draw[PTLiouvilleLeg primed] (#1-U.west) -- (#1-Q2-i);
@@ -157,7 +157,7 @@
   % ===================================================================== (b)
   \begin{scope}[shift={(0.05, 3.50)}]
     \node[g9lab] at (\GNineLabX, 1.42) {(b)};
-    \PTInstrumentNode[kind=ket,fill=PTInstIn]{b-lhs}{(\GNineLhsX,0.08)}{}
+    \PTInstrumentNode[kind=ket,fill=PTState]{b-lhs}{(\GNineLhsX,0.08)}{}
     \draw[PTLiouvilleLeg] (b-lhs.west) -- ++(-0.52,0) coordinate (b-lhs-leg);
     \node[g9leg, anchor=east, xshift=-1.4pt] at (b-lhs-leg) {\(o_3\)};
     \node[g9eq, anchor=north] at ([yshift=-2.8mm]b-lhs.south)
@@ -176,7 +176,7 @@
   % ===================================================================== (c)
   \begin{scope}[shift={(0.05, 0.15)}]
     \node[g9lab] at (\GNineLabX, 1.42) {(c)};
-    \PTInstrumentNode[kind=ket,fill=PTInstIn]{c-lhs}{(\GNineLhsX,0.08)}{}
+    \PTInstrumentNode[kind=ket,fill=PTState]{c-lhs}{(\GNineLhsX,0.08)}{}
     \draw[PTLiouvilleLeg] (c-lhs.west) -- ++(-0.52,0) coordinate (c-lhs-leg);
     \node[g9leg, anchor=east, xshift=-1.4pt] at (c-lhs-leg) {\(o_2\)};
     \node[g9eq, anchor=north] at ([yshift=-2.8mm]c-lhs.south)
@@ -188,7 +188,7 @@
       \draw[PTLiouvilleLeg] (c-Q1-o) -- ++(-0.55,0);
       \PTTraceOut{c-tr}{($ (c-Q2-o)+(-0.52,0) $)}
       \draw[PTLiouvilleLeg] (c-Q2-o) -- (c-tr-east);
-      \PTInstrumentNode[kind=ket,fill=PTInstIn]
+      \PTInstrumentNode[kind=ket,fill=PTState]
         {c-Id}{($ (c-Q2-i)+(\QAoff,0) $)}{\(\rho_{\mathrm{M}}\)}
       \draw[PTLiouvilleLeg primed] (c-Q2-i) -- (c-Id.west);
     \end{scope}

@@ -31,7 +31,7 @@
 
   % Hilbert-space density MPO
   \begin{scope}[shift={(0.10, 1.95)}]
-    \GFourSites{a}{1.15}{PTProcess}
+    \GFourSites{a}{1.15}{PTState}
     \foreach \j in {1,2,3} {
       \draw[PTHilbertKetLeg]
         (a-\j.west) -- ++(-0.42,0) coordinate (a-\j-s);
@@ -54,7 +54,7 @@
 
   % Bend each bra over the ket: column-major pair (s_j', s_j)
   \begin{scope}[shift={(4.05, 1.95)}]
-    \GFourSites{b}{1.55}{PTProcess}
+    \GFourSites{b}{1.55}{PTState}
     \foreach \j in {1,2,3} {
       \PTVectoriseToKet{b-\j}
       \PTIndexLabel[anchor=south east, math={s'_{\j}}, xshift=-0.6pt, yshift=0.3pt]
@@ -70,7 +70,7 @@
 
   % Liouville MPS: double wire α_j = (s_j', s_j)
   \begin{scope}[shift={(8.70, 1.95)}]
-    \GFourSites{c}{1.35}{PTLiouville!20}
+    \GFourSites{c}{1.35}{PTState}
     \foreach \j in {1,2,3} {
       \draw[PTLiouvilleLeg]
         (c-\j.west) -- ++(-0.62,0) coordinate (c-\j-a);
