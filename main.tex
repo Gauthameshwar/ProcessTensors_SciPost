@@ -32,6 +32,12 @@
 \usepackage[skins,breakable,minted]{tcolorbox}
 \input{figures/tikz/pt_tikz_styles.tex}
 \urlstyle{same}
+\usepackage{xurl}
+\urlstyle{tt}
+% \code must not absorb its argument. \nolinkurl changes catcodes (so that
+% "_" is not a subscript) before it reads the braces. Grabbing #1 first
+% leaves that "_" tokenised, and a later \code{..._...} then runs away to EOF.
+\DeclareRobustCommand{\code}{\nolinkurl}
 
 % Fix \cal and \mathcal characters look (so it's not the same as \mathscr)
 \DeclareSymbolFont{usualmathcal}{OMS}{cmsy}{m}{n}
@@ -442,11 +448,10 @@ Our goal is to make process tensors approachable for new users while providing a
 % =========================================================================
 
 \section*{Acknowledgements}
-S. G. thanks Abhirup Chatterjee and Sujay Mondal for the fruitful discussions on the theory of Feynman-Vernon Influence Functionals and Hierarchical Equations of Motion, respectively, during the  Winter School on Non-local Correlations in Quantum Technology at the Tata Institute of Fundamental Research (TIFR), Mumbai. G.S., D.P., and K.M. acknowledged the support from Advanced Quantum Algorithms and Solutions (AQAS) Grant No. S25Q9DA001/02. K.M. is supported by the Singapore Ministry of Education grant MOE Kick-Starter grant
-SKI\_2021\_07\_02. D.P. and K.M. are supported by the Centre for Quantum Technologies grant CQT SUTD 2025 01.
+S. G. thanks Abhirup Chatterjee and Sujay Mondal for the fruitful discussions on the theory of Feynman-Vernon Influence Functionals and Hierarchical Equations of Motion, respectively, during the  Winter School on Non-local Correlations in Quantum Technology at the Tata Institute of Fundamental Research (TIFR), Mumbai. G.S., D.P., and K.M. acknowledged the support from Advanced Quantum Algorithms and Solutions (AQAS) Grant No. S25Q9DA001/02 and the Centre for Quantum Technologies grant \code{CQT_SUTD_2025_01}. K.M. is supported by the Singapore Ministry of Education grant MOE Kick-Starter grant \code{SKI_2021_07_02}.
 
 \paragraph{Disclosure of generative AI use}
-The authors disclose that large language models accessed through coding assistants were used to draft \texttt{TikZ} figures, to generate example code listings that were subsequently verified by hand, and to assist in the construction of \texttt{ProcessTensors.jl}.
+The authors disclose that large language models accessed through coding assistants were used to draft \code{TikZ} figures, to generate example code listings that were subsequently verified by hand, and to assist in the construction of \code{ProcessTensors.jl}.
 All AI-generated source, including figure code, listing code, and package code, was examined thoroughly by the authors and tested against the intended mathematical and numerical behaviour.
 The authors take full responsibility for the contents of the manuscript and of the software.
 

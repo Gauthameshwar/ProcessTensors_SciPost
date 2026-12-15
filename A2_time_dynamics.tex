@@ -12,7 +12,7 @@ If \(\lvert\rho(0)\rangle\!\rangle\) is an initial Liouville MPS and \(\mathcal 
     \label{eq:appendix-liouville-time-evolution}
 \end{equation}
 %
-\texttt{ProcessTensors.jl} extends the time-evolution algorithms provided by \texttt{ITensorMPS.jl} to its typed Hilbert- and Liouville-space objects.\footnote{The gate-based MPS time-evolution interface is documented at \url{https://docs.itensor.org/ITensorMPS/stable/tutorials/MPSTimeEvolution.html}.}
+\code{ProcessTensors.jl} extends the time-evolution algorithms provided by \code{ITensorMPS.jl} to its typed Hilbert- and Liouville-space objects.\footnote{The gate-based MPS time-evolution interface is documented at \url{https://docs.itensor.org/ITensorMPS/stable/tutorials/MPSTimeEvolution.html}.}
 These routines are useful for time-local master equations and provide reference trajectories against which process tensor calculations can be validated.
 
 For a small two-spin example, Liouville-space TEBD approximates the propagator over successive time steps by constructing local gates for \(\exp(\Delta t\,\mathcal L)\) from a Hilbert-space Hamiltonian and local dissipators~\cite{vidalEfficientSimulationOneDimensional2004,MixedStateDynamicsOneDimensional,daleyTimedependentDensitymatrixRenormalizationgroup2004,RealTimeEvolutionUsing}:

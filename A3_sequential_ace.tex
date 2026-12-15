@@ -68,11 +68,11 @@ One factor becomes the updated core, while the remaining factor is absorbed into
 Sweeping through the chain carries information from the initial state and final trace into the intermediate tensors~\cite{cygorekSimulationOpenQuantum2022}. 
 Its dimension is determined by how well that influence can be compressed over the chosen time interval. 
 
-The two schedules compared in Sec.~\ref{subsec:ace-compressors} differ in when this truncation is performed. The \texttt{:canonzip} schedule completes the mode join without truncation, canonicalises towards the final time, and then performs a reverse relative-SVD sweep. 
-The \texttt{:zipup\_cpp} schedule truncates during the forward join and subsequently sweeps backward, reducing intermediate storage but choosing truncation bases before the complete joined chain has been canonicalised. 
+The two schedules compared in Sec.~\ref{subsec:ace-compressors} differ in when this truncation is performed. The \code{:canonzip} schedule completes the mode join without truncation, canonicalises towards the final time, and then performs a reverse relative-SVD sweep. 
+The \code{:zipup_cpp} schedule truncates during the forward join and subsequently sweeps backward, reducing intermediate storage but choosing truncation bases before the complete joined chain has been canonicalised. 
 The same numerical cutoff therefore need not give the same accuracy in both schedules. 
 We refer to Sec.~\ref{subsec:ace-compressors} for their measured accuracy and computational cost. 
 
 Driven or dissipative modes modify the first ingredient, while tree-like ACE joins partial influences hierarchically and introduces preselection and further compression sweeps~\cite{TreelikeProcessTensor}.
-These are the extension points described in Sec.~\ref{sec:roadmap} and can retain the same final \texttt{ProcessTensor} representation.
+These are the extension points described in Sec.~\ref{sec:roadmap} and can retain the same final \code{ProcessTensor} representation.
 Initially correlated modes or direct intermode interactions instead require revisiting the independent-mode decomposition used above.

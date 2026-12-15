@@ -4,8 +4,8 @@
 The previous section placed density operators, quantum operations, and many-body generators within a common Liouville-space tensor-network language.
 We now use that language to describe dynamics in which the system may be intervened upon at several times.
 In this section, we first show why a state-to-state quantum channel is insufficient for such experiments and introduce the process tensor as its multi-time generalisation.
-We then connect its operational and Choi representations to the temporal MPO stored by \texttt{ProcessTensors.jl}, identify the system and memory indices carried by its cores, and assemble the microscopic ingredients required for its construction.
-Finally, we construct the same \texttt{ProcessTensor} representation using the dense and ACE builders, with some details on the compression methods used by \texttt{ACE()}, and obtain the Choi MPO representation of the constructed process.
+We then connect its operational and Choi representations to the temporal MPO stored by \code{ProcessTensors.jl}, identify the system and memory indices carried by its cores, and assemble the microscopic ingredients required for its construction.
+Finally, we construct the same \code{ProcessTensor} representation using the dense and ACE builders, with some details on the compression methods used by \code{ACE()}, and obtain the Choi MPO representation of the constructed process.
 
 \markedsubsection{\toctheory}{From quantum channels to multi-time processes}
 \label{subsec:from-channels}
@@ -111,8 +111,8 @@ Starting from a possibly correlated state \(\rho_{SE}(t_0)\), the final reduced 
 %
 \begin{align}
     \rho_S(t_n)
-    ={}& \operatorname{Tr}_E \Bigl[ \mathcal U_{n:n-1} (\mathcal A_{n-1}\otimes\mathcal I_E) \cdots \mathcal U_{1:0} (\mathcal A_0\otimes\mathcal I_E) [\rho_{SE}(t_0)] \Bigr] \nonumber\\
-    =:{}& \mathcal T_{n:0} \bigl[ \mathcal A_{n-1},\ldots,\mathcal A_0 \bigr].
+    &= \operatorname{Tr}_E \Bigl[ \mathcal U_{n:n-1} (\mathcal A_{n-1}\otimes\mathcal I_E) \cdots \mathcal U_{1:0} (\mathcal A_0\otimes\mathcal I_E) [\rho_{SE}(t_0)] \Bigr] \nonumber\\
+    &=: \mathcal T_{n:0} \bigl[ \mathcal A_{n-1},\ldots,\mathcal A_0 \bigr].
     \label{eq:process-tensor-operational-definition}
 \end{align}
 %
@@ -257,7 +257,7 @@ The outcome is an MPO whose physical indices are ordered in time rather than in 
     \label{fig:process-tensor-anatomy}
 \end{figure}
 %
-In the present implementation, core \(Q^{[k]}\), \(k=1,\ldots,n\), propagates the system over \([t_{k-1},t_k]\) and carries input and output legs \(i_k,o_k\), both tagged \texttt{tstep=k}; instruments between consecutive cores connect \(o_k\) to \(i_{k+1}\).
+In the present implementation, core \(Q^{[k]}\), \(k=1,\ldots,n\), propagates the system over \([t_{k-1},t_k]\) and carries input and output legs \(i_k,o_k\), both tagged \code{tstep=k}; instruments between consecutive cores connect \(o_k\) to \(i_{k+1}\).
 Here \(i_k\) and \(o_k\) are the system input and output indices of that core, while \(\chi_k\) is an internal memory index joining neighbouring cores.
 The bond dimensions \(D_k=\dim(\chi_k)\) quantify how large an effective space must be carried across each temporal cut.
 A Markovian process factorises into independent channels, so its Choi operator is a tensor product of ordinary single-step Choi operators and the corresponding PT-MPO needs only trivial memory links.
@@ -283,7 +283,7 @@ siteinds(pt, 1)
 %
 \end{julialistingpair}
 %
-The primed index is \(i_1\), the unprimed index is \(o_1\), and their common \texttt{id} shows that they are two prime levels of the same ITensor index.
+The primed index is \(i_1\), the unprimed index is \(o_1\), and their common \code{id} shows that they are two prime levels of the same ITensor index.
 The numerical ID is generated at runtime and can change from what is shown above.
 
 The temporal memory indices are equally direct:
@@ -305,13 +305,13 @@ linkinds(pt)
 \end{julialistingpair}
 %
 These tags distinguish a PT-MPO from a conventional spatial MPO.
-A physical PT leg has \texttt{Liouv} (Liouville rather than Hilbert space), \texttt{ptype=S=1/2} (the underlying physical site type), and \texttt{tstep=k} (temporal position); its prime level distinguishes input from output.
-A memory bond has \texttt{PT} and \texttt{tstep=k} in addition to \texttt{Link}, replacing the usual spatial link position.
+A physical PT leg has \code{Liouv} (Liouville rather than Hilbert space), \code{ptype=S=1/2} (the underlying physical site type), and \code{tstep=k} (temporal position); its prime level distinguishes input from output.
+A memory bond has \code{PT} and \code{tstep=k} in addition to \code{Link}, replacing the usual spatial link position.
 Here each bond has dimension \(4\), the retained bath Liouville dimension; under compression the effective dimensions \(D_k=\dim(\chi_k)\) may vary with \(k\).
 
-Unknown property access is delegated to \texttt{core}, so familiar tensor-network inspection functions can be applied directly to \texttt{pt}.
-For example, \texttt{linkdims(pt)} and \texttt{maxlinkdim(pt)} inspect the temporal memory bonds.
-The package-specific helpers \texttt{input\_sites}, \texttt{output\_sites}, and \texttt{coupling\_times} then expose the exact temporal legs on which instruments will act.
+Unknown property access is delegated to \code{core}, so familiar tensor-network inspection functions can be applied directly to \code{pt}.
+For example, \code{linkdims(pt)} and \code{maxlinkdim(pt)} inspect the temporal memory bonds.
+The package-specific helpers \code{input_sites}, \code{output_sites}, and \code{coupling_times} then expose the exact temporal legs on which instruments will act.
 We postpone those contractions to the later sections.
 
 Finally, connecting this object back to its Choi representation, the Liouville legs \(i_k\) and \(o_k\) are simply the column-major packing of the Hilbert-space Choi indices of Sec.~\ref{subsec:choi-instruments}.
@@ -338,16 +338,16 @@ ITensor primes on a PT core distinguish the input leg \(i_k\) from the output le
 \markedsubsection{\tocjulia}{Ingredients to construct a \texttt{ProcessTensor}}
 \label{subsec:pt-ingredients}
 
-Having identified the anatomy of a \texttt{ProcessTensor}, we now specify the microscopic data needed to construct it.
+Having identified the anatomy of a \code{ProcessTensor}, we now specify the microscopic data needed to construct it.
 We introduce these inputs in the same order in which they define the physics: first the accessible system and its free Hamiltonian, then the environment together with its initial state, free Hamiltonian, and coupling to the system, and finally the discrete time grid on which the process is represented.
 Throughout, we use one system spin coupled to one bath spin for three time steps---the smallest running example that exhibits a non-trivial memory bond---so that each ingredient can be followed directly into the dense construction in the next subsection.
 
 \textbf{1.
 System}: The first ingredient is the accessible system.
 The PT-MPO constructor infers the type of particle that the system represents from the site index used to construct it.
-In v0.3.0 of \texttt{ProcessTensors.jl}, the supported system site types are \texttt{Spin-1/2}, \texttt{Spin-1}, \texttt{Qubit}, and \texttt{Boson}.
+In v0.3.0 of \code{ProcessTensors.jl}, the supported system site types are \code{Spin-1/2}, \code{Spin-1}, \code{Qubit}, and \code{Boson}.
 The system's free Hamiltonian is also used by the constructor to append the free evolution of the system to the PT-MPO.
-In our small example, we use a single \texttt{Spin-1/2} system with the Hamiltonian
+In our small example, we use a single \code{Spin-1/2} system with the Hamiltonian
 %
 \begin{equation}
     H_S=hS_S^x, \qquad h=0.7.
@@ -357,7 +357,7 @@ In our small example, we use a single \texttt{Spin-1/2} system with the Hamilton
 It is constructed from an ordinary Hilbert-space spin index:
 %
 \begin{julialistingpair}[
-    caption={System Hamiltonian and \texttt{SpinSystem} constructor.}, label={lst:pt-ingredients-system},
+    caption={System Hamiltonian and \code{SpinSystem} constructor.}, label={lst:pt-ingredients-system},
     ]
 %
     \begin{juliacode}[paired]
@@ -382,16 +382,16 @@ ProcessTensors.SpinSystem
 \end{julialistingpair}
 %
 The first line identifies the model type.
-Although we supplied a Hilbert index of dimension \(2\), \texttt{spin\_system} converted it internally into a Liouville index of dimension \(2^2=4\); this accounts for the next three lines.
+Although we supplied a Hilbert index of dimension \(2\), \code{spin_system} converted it internally into a Liouville index of dimension \(2^2=4\); this accounts for the next three lines.
 The final line reports that no Lindblad jump operators were supplied.
 The present process tensor builder requires a single-site system because the free-system propagation is embedded into every temporal core.
 An initial system state is intentionally absent: it is an experimental preparation and will later be inserted into the first open process tensor leg as an instrument.
 
 \textbf{2.
 Environment}: The next ingredient is the non-Markovian environment and its microscopic content that dictates how it influences the system.
-We store this microscopic content in an \texttt{AbstractBathMode}.
+We store this microscopic content in an \code{AbstractBathMode}.
 An environment is a collection of individual bath modes, and it may be empty.
-In v0.3.0 of \texttt{ProcessTensors.jl}, the supported bath-mode site types are \texttt{Spin-1/2}, \texttt{Spin-1}, and \texttt{Boson}.
+In v0.3.0 of \code{ProcessTensors.jl}, the supported bath-mode site types are \code{Spin-1/2}, \code{Spin-1}, and \code{Boson}.
 For each bath mode we need its Liouville site, local Hamiltonian, initial state, and coupling to the system.
 The present implementation does not include initially correlated bath states.
 In our example, we take
@@ -405,7 +405,7 @@ In our example, we take
 with \(\omega_E=1.1\) and \(g=0.35\):
 %
 \begin{julialistingpair}[
-    caption={Bath Hamiltonian, initial state, coupling, and \texttt{SpinBath} constructor.}, label={lst:pt-ingredients-bath},
+    caption={Bath Hamiltonian, initial state, coupling, and \code{SpinBath} constructor.}, label={lst:pt-ingredients-bath},
     ]
 %
     \begin{juliacode}[paired]
@@ -452,8 +452,8 @@ The two site labels in \(H_{SE}\) follow a local convention used by every indepe
 They do not refer to two sites inside the system.
 This output first identifies a spin bath containing one mode.
 Its single Liouville site again has dimension \(4\), so the complete bath Liouville space also has dimension \(D_E=4\).
-The mode summary confirms that both the local bath Hamiltonian and the mode--system coupling contain one \texttt{OpSum} term.
-Notice that \(\rho_E(0)\) was vectorised on the exact indices stored in \texttt{bath\_sites\_L}.
+The mode summary confirms that both the local bath Hamiltonian and the mode--system coupling contain one \code{OpSum} term.
+Notice that \(\rho_E(0)\) was vectorised on the exact indices stored in \code{bath_sites_L}.
 Two Liouville indices with the same dimension and tags are not interchangeable if they have different ITensor identities.
 
 \textbf{3.
@@ -484,14 +484,14 @@ time grid: dt=0.05, nsteps=3, t_final=0.15
 \end{julialistingpair}
 %
 Process labels count the stored intervention slots, not the number of time stamps.
-An \texttt{nsteps}\(=N\) process contains the cores \(Q^{[1]},\ldots,Q^{[N]}\), tagged \(\texttt{tstep}=1,\ldots,N\), and is denoted \(\Upsilon_{N:0}\); \texttt{t\_final}\(=N\,\Delta t\) is the endpoint of the last propagation interval.
+An \code{nsteps}\(=N\) process contains the cores \(Q^{[1]},\ldots,Q^{[N]}\), tagged \(\texttt{tstep}=1,\ldots,N\), and is denoted \(\Upsilon_{N:0}\); \code{t_final}\(=N\,\Delta t\) is the endpoint of the last propagation interval.
 The present example is therefore \(\texttt{nsteps}=3\Longleftrightarrow Q^{[1]},Q^{[2]},Q^{[3]}\Longleftrightarrow\Upsilon_{3:0}\), with \(t_3=\texttt{t\_final}=0.15\).
 Fig.~\ref{fig:pt-ingredients-schematic} summarises how these ingredients combine: a single-site system, an environment assembled from bath modes, and the chosen time grid.
 
 %
 \begin{figure}[t]
     \centering \resizebox{\linewidth}{!}{\input{figures/tikz/pt_ingredients_schematic.tikz}} \caption{
-        Microscopic ingredients of a \texttt{ProcessTensor}.
+        Microscopic ingredients of a \code{ProcessTensor}.
     }
     \label{fig:pt-ingredients-schematic}
 \end{figure}
@@ -501,10 +501,10 @@ Fig.~\ref{fig:pt-ingredients-schematic} summarises how these ingredients combine
 \markedsubsection{\tocboth}{Builders to construct a \texttt{ProcessTensor}}
 \label{subsec:pt-builders}
 
-The ingredients of Sec.~\ref{subsec:pt-ingredients} can be assembled by two builders that return the same \texttt{ProcessTensor} representation.
-\texttt{Dense()} retains the complete environmental Liouville space and suits one mode, a small multimode bath, or an exact reference calculation; \texttt{ACE()} adds independent modes sequentially and compresses the temporal memory after each addition.
+The ingredients of Sec.~\ref{subsec:pt-ingredients} can be assembled by two builders that return the same \code{ProcessTensor} representation.
+\code{Dense()} retains the complete environmental Liouville space and suits one mode, a small multimode bath, or an exact reference calculation; \code{ACE()} adds independent modes sequentially and compresses the temporal memory after each addition.
 
-For the one-spin environment introduced above, the complete joint Liouville space is still sufficiently small for the \texttt{Dense()} builder.
+For the one-spin environment introduced above, the complete joint Liouville space is still sufficiently small for the \code{Dense()} builder.
 To see what this method constructs, we return to the operational definition in Eq.~\eqref{eq:process-tensor-operational-definition}.
 Between two consecutive intervention times, the system and environment evolve together under the one-step map
 %
@@ -546,7 +546,7 @@ Instead, it writes
 This separation reflects the architecture shared by the process tensor builders.
 The bath and interaction generator \(\mathcal L_{E+SE}\) constructs the environmental influence and its temporal memory links, whereas \(\mathcal L_S\) generates the deterministic free evolution of the accessible system.
 Free-system evolution does not itself create environmental memory, but it changes how the system interacts with that memory and must therefore remain part of the final process tensor.
-Accordingly, \texttt{ProcessTensors.jl} constructs the environmental slab first and embeds the free-system map into every PT-MPO core afterwards; the system evolution is separated during construction, not discarded.
+Accordingly, \code{ProcessTensors.jl} constructs the environmental slab first and embeds the free-system map into every PT-MPO core afterwards; the system evolution is separated during construction, not discarded.
 
 Because \(\mathcal L_S\) and \(\mathcal L_{E+SE}\) need not commute, their propagators cannot generally be multiplied without approximation.
 Defining
@@ -611,7 +611,7 @@ println(pt_dense)
 %
 \end{julialistingpair}
 %
-The three MPO tensors correspond to the three propagation intervals specified by \texttt{nsteps}.
+The three MPO tensors correspond to the three propagation intervals specified by \code{nsteps}.
 Each memory link has dimension \(4=2^2\), confirming that the dense builder has retained the complete Liouville space of the single bath spin.
 No temporal compression has been introduced at this stage.
 
@@ -624,7 +624,7 @@ However, when the environment constructed in Sec.~\ref{subsec:pt-ingredients} is
     \label{eq:ace-independent-mode-decomposition}
 \end{equation}
 %
-This star-topology environment structure lets \texttt{ACE()} propagate each mode in its small Hilbert space, convert it to a closed influence PT-MPO, and absorb it sequentially without ever forming the full dense environmental operator.
+This star-topology environment structure lets \code{ACE()} propagate each mode in its small Hilbert space, convert it to a closed influence PT-MPO, and absorb it sequentially without ever forming the full dense environmental operator.
 
 After joining mode \(m\), ACE compresses the temporal links by SVD:
 %
@@ -634,8 +634,8 @@ After joining mode \(m\), ACE compresses the temporal links by SVD:
     \label{eq:ace-sequential-update}
 \end{equation}
 %
-Here \(\star\) joins the accumulated and single-mode influences and \(\varepsilon\) (the \texttt{cutoff}) and \(\chi_{\max}\) (the \texttt{maxdim}) are the singular value threshold and maximum bond dimension, respectively.
-When their generators do not commute, \texttt{combine\_alg=Trotter\{2\}()} performs this join with symmetric second-order ordering.
+Here \(\star\) joins the accumulated and single-mode influences and \(\varepsilon\) (the \code{cutoff}) and \(\chi_{\max}\) (the \code{maxdim}) are the singular value threshold and maximum bond dimension, respectively.
+When their generators do not commute, \code{combine_alg=Trotter{2}()} performs this join with symmetric second-order ordering.
 The map \(\mathcal C_{\varepsilon,\chi_{\max}}\) then compresses each temporal cut with
 %
 \begin{equation}
@@ -647,11 +647,11 @@ Thus \(\chi_k\) labels an effective temporal state rather than the complete micr
 A more detailed derivation and applications of the ACE algorithm can be found in Refs.~\cite{cygorekSimulationOpenQuantum2022,cygorekACEGeneralpurposeNonMarkovian2024,lacroixTensorNetworkMethods2026}.
 
 Two compression schedules are available.
-The default \texttt{:canonzip} first joins a complete mode without truncation, canonicalises towards the final time, and performs a right-to-left relative-SVD sweep, allowing the retained basis to see the mode over the full interval.
-\texttt{:zipup\_cpp} truncates during the forward join before a backward sweep, reducing intermediate sizes for long chains or tight memory budgets at the cost of greater cutoff sensitivity.
+The default \code{:canonzip} first joins a complete mode without truncation, canonicalises towards the final time, and performs a right-to-left relative-SVD sweep, allowing the retained basis to see the mode over the full interval.
+\code{:zipup_cpp} truncates during the forward join before a backward sweep, reducing intermediate sizes for long chains or tight memory budgets at the cost of greater cutoff sensitivity.
 Tree-like joining is another ACE strategy~\cite{TreelikeProcessTensor}, but is not implemented here.
 
-For a vector \texttt{modes} whose elements were constructed as in the preceding subsection, the many-mode process is built with
+For a vector \code{modes} whose elements were constructed as in the preceding subsection, the many-mode process is built with
 %
 \begin{juliacode}[
   caption={ACE construction for a bath of independent microscopic modes.},
@@ -675,11 +675,11 @@ pt_ace = build_process_tensor(
 \end{juliacode}
 %
 
-The cutoff is a convergence parameter, not a target observable accuracy: increasing it discards more directions, while a smaller \texttt{maxdim} may force truncation above the cutoff.
+The cutoff is a convergence parameter, not a target observable accuracy: increasing it discards more directions, while a smaller \code{maxdim} may force truncation above the cutoff.
 Because generic SVD truncation need not preserve complete positivity or causal normalisation, aggressive compression can cause trace drift, small negative eigenvalues, or unstable observables.
 Convergence therefore requires smaller cutoffs and larger caps while monitoring trace, Hermiticity, minimum eigenvalue, and target observables.
 
-We can obtain the Choi operator defined in Sec.~\ref{subsec:choi-instruments} from a \texttt{ProcessTensor} using the function \texttt{choi\_pt\_mpo}.
+We can obtain the Choi operator defined in Sec.~\ref{subsec:choi-instruments} from a \code{ProcessTensor} using the function \code{choi_pt_mpo}.
 %
 \begin{julialistingpair}[
     caption={Choi MPO of the dense one-spin process tensor.}, label={lst:choi-pt-mpo},
@@ -702,7 +702,7 @@ println(tr(W))
 %
 \end{julialistingpair}
 %
-Here \(W\) is the unnormalized Choi operator, returned as an \texttt{MPO\{Hilbert\}} with one core for each propagation interval.
+Here \(W\) is the unnormalized Choi operator, returned as an \code{MPO{Hilbert}} with one core for each propagation interval.
 On each core there are four Hilbert indices of dimension \(d_S\): two for the input and output legs, and two for the ket and bra.
-The tags \texttt{in} and \texttt{out} label the input and output ports, the unprimed index is ket-facing, and the primed index is bra-facing.
+The tags \code{in} and \code{out} label the input and output ports, the unprimed index is ket-facing, and the primed index is bra-facing.
 A point worth noting here is that priming changes its role: on the stored PT-MPO a prime separates the input leg from the output leg, whereas on \(W\) a prime separates the bra-facing index from the ket-facing index.

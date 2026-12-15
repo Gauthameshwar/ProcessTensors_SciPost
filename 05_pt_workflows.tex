@@ -3,7 +3,7 @@
 
 With the theory and programming interface of the previous sections in place, we now turn to physical examples. 
 We demonstrate how the reduced system evolves, what the probability of a multi-round experimental record is, how operators at different times are correlated, and what changes when the intervention itself carries a persistent quantum memory. 
-The following examples reproduce or adapt established open-system and quantum-information protocols; each is obtained by changing only the instruments contracted with a common \texttt{ProcessTensor}. 
+The following examples reproduce or adapt established open-system and quantum-information protocols; each is obtained by changing only the instruments contracted with a common \code{ProcessTensor}. 
 We give a brief physical motivation and the core code that produces the figures; complete walkthroughs are in the \href{https://gauthameshwar.github.io/ProcessTensors.jl/stable/}{package documentation}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -56,7 +56,7 @@ However, in the limit $N\rightarrow\infty$, the bath experiences vanishing back-
     \label{eq:central-spin-limit}
 \end{equation}
 %
-Each bath spin is supplied to \texttt{ACE()} as an independent \texttt{SpinMode}.
+Each bath spin is supplied to \code{ACE()} as an independent \code{SpinMode}.
 Once their joint influence has been compressed into a PT-MPO, the microscopic bath is no longer needed for the reduced calculation. 
 %
 \begin{juliacode}[
@@ -112,7 +112,7 @@ The qubit is coupled through $Z$ to a thermal bosonic environment described by t
 \end{equation}
 %
 which is a standard model of structured dephasing noise~\cite{leggettDynamicsDissipativeTwostate1987}. 
-The continuum is discretised into thermal oscillator modes and compressed once with \texttt{ACE()}. 
+The continuum is discretised into thermal oscillator modes and compressed once with \code{ACE()}. 
 
 The experimental protocol performed on the qubit is as follows: the qubit is initially prepared in $\rho_{\mathrm r}=|+\rangle_x\langle+|$, evolves for a fixed Ramsey time, and is read out with the POVM
 %
@@ -152,10 +152,10 @@ Measure-and-reprepare causal breaks are central to the operational definition an
 A causal break introduced in the system will ensure no information of the qubit's previous states before this break affects its future dynamics through the qubit itself. 
 If any correlation is observed in the following dynamics, it should come from the process tensor of the environment. 
 
-\texttt{ProcessTensors.jl} does not yet provide a dedicated POVM container in v0.3.0. 
-Each outcome map in Eq.~\eqref{eq:ramsey-measure-reset} is instead assembled from two single-leg instruments: an output-leg \texttt{observable\_measurement} of \(E_x^{(\eta)}\) and an input-leg \texttt{state\_preparation} of \(\rho_{\mathrm r}\). 
-The package overloads \texttt{*} for this purpose. 
-Provided the two instruments have opposite prime levels---one with \(\operatorname{plev}=0\) and one with \(\operatorname{plev}=1\)---their product is a \texttt{ProductInstrument}, a two-leg object inserted at a single evolve slot of an \texttt{InstrumentSeq}. 
+\code{ProcessTensors.jl} does not yet provide a dedicated POVM container in v0.3.0. 
+Each outcome map in Eq.~\eqref{eq:ramsey-measure-reset} is instead assembled from two single-leg instruments: an output-leg \code{observable_measurement} of \(E_x^{(\eta)}\) and an input-leg \code{state_preparation} of \(\rho_{\mathrm r}\). 
+The package overloads \code{*} for this purpose. 
+Provided the two instruments have opposite prime levels---one with \(\operatorname{plev}=0\) and one with \(\operatorname{plev}=1\)---their product is a \code{ProductInstrument}, a two-leg object inserted at a single evolve slot of an \code{InstrumentSeq}. 
 If we perform this POVM measurement and reset three times, we obtain the joint probability \(p(x_1,x_2,x_3)\) of the record \(\lvert x_1\rangle_x\), \(\lvert x_2\rangle_x\), \(\lvert x_3\rangle_x\).
 %
 \begin{juliacode}[
@@ -254,7 +254,7 @@ For $t_2\geq t_1$, the ordered correlation is
 %
 Thus $B$ is inserted from the left at $t_1$, the resulting operator is propagated to $t_2$, and $A$ closes the final leg. 
 The order is reversed when $t_1>t_2$, while coincident insertions are combined on the same temporal leg. 
-These cases are encoded by \texttt{two\_time\_correlation\_seq}, so a complete grid reuses one process tensor:
+These cases are encoded by \code{two_time_correlation_seq}, so a complete grid reuses one process tensor:
 %
 \begin{juliacode}[
     caption={Two-time correlation grid from one stored process tensor.},
@@ -273,8 +273,8 @@ Czz = [
 \end{juliacode}
 %
 
-For \(t_2>t_1\), the helper translates Eq.~\eqref{eq:exact-two-time-correlation} into instruments: \(\rho_S(0)\) is prepared at the first input, \(B\) is inserted as a left action at \(t_1\), \(A\) is inserted as a left action at \(t_2\), and a terminal \texttt{trace\_out} realises the partial trace. 
-The arguments of \texttt{two\_time\_correlation\_seq} are snapshot indices in \texttt{1:(pt.nsteps+1)}.
+For \(t_2>t_1\), the helper translates Eq.~\eqref{eq:exact-two-time-correlation} into instruments: \(\rho_S(0)\) is prepared at the first input, \(B\) is inserted as a left action at \(t_1\), \(A\) is inserted as a left action at \(t_2\), and a terminal \code{trace_out} realises the partial trace. 
+The arguments of \code{two_time_correlation_seq} are snapshot indices in \code{1:(pt.nsteps+1)}.
 Snapshot 1 is the initial state, so a correlator that includes \(t_0\) starts at index 1, and \(C_{zz}(t_3,t_1)\) uses snapshots 4 and 2.
 On a five-step process with \((n_2,n_1)=(4,2)\), the resulting schedule is
 %
@@ -392,7 +392,7 @@ trajectory = evolve(
 %
 
 The output of evolving a PT-MPO with a tester contains the reduced states $\rho_S(t)$ and $\rho_A(t)$ by default. 
-The joint trajectory $\rho_{SA}(t)$ is obtained by setting \texttt{return\_joint=true}. 
+The joint trajectory $\rho_{SA}(t)$ is obtained by setting \code{return_joint=true}. 
 We quantify the total correlations of that joint state by the quantum mutual information
 %
 \begin{equation}
@@ -411,4 +411,4 @@ Its peak value of about $0.02$ bits is small because the spin--boson coupling us
 The two memories remain distinct: environmental memory is compressed into the PT-MPO, whereas the experimenter's controllable memory is carried by the tester ancilla.
 
 Taken together, these workflows move from an unobserved reduced trajectory to outcome-resolved causal breaks, operator insertions at two times, and finally a coherent intervention with its own memory.  
-Their common implementation is the central design choice of \texttt{ProcessTensors.jl}: the expensive environment is encoded once, while the experiment is changed by replacing the instruments attached to its temporal legs.
+Their common implementation is the central design choice of \code{ProcessTensors.jl}: the expensive environment is encoded once, while the experiment is changed by replacing the instruments attached to its temporal legs.

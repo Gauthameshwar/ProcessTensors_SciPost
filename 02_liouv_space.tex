@@ -4,7 +4,7 @@
 The process tensor is a map acting on other maps.
 Before constructing such an object, it is useful to place density matrices and quantum operations on equal footing.
 Moving to the Liouville space does precisely this: density matrices become state-like vectors, while operations on density matrices become ordinary linear operators.
-This change of language is especially natural for tensor networks, because the same ideas can be read in three equivalent ways---as an equation, as a tensor diagram, and as the corresponding \texttt{ITensor} code.
+This change of language is especially natural for tensor networks, because the same ideas can be read in three equivalent ways---as an equation, as a tensor diagram, and as the corresponding \code{ITensor} code.
 We develop these three descriptions together below.
 Our graphical conventions are adapted from the open-system tensor calculus of Ref.~\cite{woodTensorNetworksGraphical2015}, with time and contractions drawn from right to left to match the convention used throughout this paper.
 In case the readers are not familiar with ITensors and their notations of sites and indices, they are encouraged to read the ITensor documentation~\cite{fishmanITensorSoftwareLibrary2022,ITensorsDocs,ITensorMPSDocs}.
@@ -53,10 +53,10 @@ Closing the two wires of an operator on the same index with a loop gives its tra
 
 Equations~\eqref{eq:tensor-contraction} and~\eqref{eq:graphical-trace}, Fig.~\ref{fig:graphical-dictionary}, and Listing~\ref{lst:itensor-grammar} express the same basic rule: tensors contract when their indices match.
 Transposing deserves one warning when we implement it in ITensor code.
-For an operator with indices \(s\) and \(s'\), \texttt{swapinds(A, s, prime(s))} exchanges those index identities and therefore implements \(A^{\mathsf T}\).
-An ITensor \texttt{prime} operation, by contrast, only changes the identity of an index; it does not transpose or conjugate the tensor.
-Likewise, \texttt{dag} conjugates the entries (and reverses index directions when applicable) but does not by itself exchange the two operator indices.
-This distinction becomes important when we use an unprimed index for the input and a primed copy for its output when constructing operator ITensors.\footnote{Index priming and the operations \texttt{dag} and \texttt{swapinds} are documented at \url{https://docs.itensor.org/ITensors/stable/IndexType.html} and \url{https://docs.itensor.org/ITensors/stable/ITensorType.html}.}
+For an operator with indices \(s\) and \(s'\), \code{swapinds(A, s, prime(s))} exchanges those index identities and therefore implements \(A^{\mathsf T}\).
+An ITensor \code{prime} operation, by contrast, only changes the identity of an index; it does not transpose or conjugate the tensor.
+Likewise, \code{dag} conjugates the entries (and reverses index directions when applicable) but does not by itself exchange the two operator indices.
+This distinction becomes important when we use an unprimed index for the input and a primed copy for its output when constructing operator ITensors.\footnote{Index priming and the operations \code{dag} and \code{swapinds} are documented at \url{https://docs.itensor.org/ITensors/stable/IndexType.html} and \url{https://docs.itensor.org/ITensors/stable/ITensorType.html}.}
 
 %
 \begin{juliacode}[
@@ -203,7 +203,7 @@ More generally, an observable \(O=O^\dagger\) closes the same Liouville leg and 
 Leaving the leg unclosed, as in panel~(a), instead retains the state-like object \(\lvert\rho\rangle\!\rangle\).
 These closure rules, visualised in the respective panels of Fig.~\ref{fig:wire-bending-vectorisation}, will reappear when process tensor outputs are traced, measured, or left open.
 
-Listing~\ref{lst:fig2-vectorisation} realises the four panels of Fig.~\ref{fig:wire-bending-vectorisation} with the package converters: an operator becomes a Liouville vector, the identity becomes the trace-out effect, and traces or expectation values are ordinary inner products.\footnote{\texttt{siteinds}, local operators, and \texttt{OpSum} are documented at \url{https://docs.itensor.org/ITensorMPS/stable/SiteType.html} and \url{https://docs.itensor.org/ITensorMPS/stable/OpSum.html}.}
+Listing~\ref{lst:fig2-vectorisation} realises the four panels of Fig.~\ref{fig:wire-bending-vectorisation} with the package converters: an operator becomes a Liouville vector, the identity becomes the trace-out effect, and traces or expectation values are ordinary inner products.\footnote{\code{siteinds}, local operators, and \code{OpSum} are documented at \url{https://docs.itensor.org/ITensorMPS/stable/SiteType.html} and \url{https://docs.itensor.org/ITensorMPS/stable/OpSum.html}.}
 
 %
 \begin{juliacode}[
@@ -325,8 +325,8 @@ A_jump = op("S-_Jump", sL)  # vec(S- * rho * S+)
 \end{juliacode}
 %
 
-In this notation, \texttt{Sx\_L} represents multiplication by \(S_x\) from the left, while \texttt{Sz\_R} represents multiplication by \(S_z\) from the right.
-The \texttt{\_Jump} suffix represents the corresponding left-right action, also known as the sandwich action in the context of Local Master Equation (LME) superoperators.
+In this notation, \code{Sx_L} represents multiplication by \(S_x\) from the left, while \code{Sz_R} represents multiplication by \(S_z\) from the right.
+The \code{_Jump} suffix represents the corresponding left-right action, also known as the sandwich action in the context of Local Master Equation (LME) superoperators.
 Together, these local operators provide the elementary building blocks for the Liouville-space dynamics and process tensor constructions developed below.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -377,7 +377,7 @@ A local combiner \(C_j\) then fuses this pair into the Liouville index
     \label{eq:local-liouville-combiner}
 \end{equation}
 %
-Applying these combiners across the chain turns the \texttt{MPO}\{\texttt{Hilbert}\} representation of \(\rho\) into an \texttt{MPS}\{\texttt{Liouville}\} representation of \(\lvert\rho\rangle\!\rangle\).
+Applying these combiners across the chain turns the \code{MPO}\{\code{Hilbert}\} representation of \(\rho\) into an \code{MPS}\{\code{Liouville}\} representation of \(\lvert\rho\rangle\!\rangle\).
 The virtual bonds are untouched; only the two local physical legs are fused.
 Thus vectorisation changes how the same object is represented, without introducing a second physical state.
 %
@@ -385,12 +385,12 @@ Thus vectorisation changes how the same object is represented, without introduci
     \centering
     \input{figures/tikz/mpo_to_liouville_mps.tikz}
     \caption{Local many-body vectorisation of a three-site density matrix.
-    A Hilbert-space \texttt{MPO}\{\texttt{Hilbert}\} has an unprimed ket \(s_j\) and a primed bra \(s'_j\) on every site.
-    Bending each bra over its ket gives the column-major pair \((s'_j,s_j)\), which is fused into the Liouville index \(\alpha_j\) of the resulting \texttt{MPS}\{\texttt{Liouville}\}.}
+    A Hilbert-space \code{MPO}\{\code{Hilbert}\} has an unprimed ket \(s_j\) and a primed bra \(s'_j\) on every site.
+    Bending each bra over its ket gives the column-major pair \((s'_j,s_j)\), which is fused into the Liouville index \(\alpha_j\) of the resulting \code{MPS}\{\code{Liouville}\}.}
     \label{fig:mpo-to-liouville-mps}
 \end{figure}
 %
-In \texttt{ProcessTensors.jl}, \texttt{to\_dm} constructs a Hilbert-space density MPO and \texttt{to\_liouville} applies the local fusion.
+In \code{ProcessTensors.jl}, \code{to_dm} constructs a Hilbert-space density MPO and \code{to_liouville} applies the local fusion.
 The resulting Liouville MPS can then be contracted with vectorised observables or the vectorised identity, exactly as in the single-site discussion.
 
 %
@@ -422,8 +422,8 @@ expectation = inner(O_L, rho_L)
 
 There is a point worth noting while defining the Liouville indices and using them to construct the corresponding Liouville-space object.
 The Liouville indices should be created once and reused.
-Calling \texttt{liouv\_sites} independently produces indices with the same dimensions and tags but different identities (IDs), so ITensor will not contract them as the same legs.
-The same issue appears when one constructs a density matrix without inputting the \texttt{liouv\_sites}.
+Calling \code{liouv_sites} independently produces indices with the same dimensions and tags but different identities (IDs), so ITensor will not contract them as the same legs.
+The same issue appears when one constructs a density matrix without inputting the \code{liouv_sites}.
 This would internally create a new set of indices from the Hilbert-space indices with a different index ID.
 
 For a closed system, the density operator obeys the von Neumann equation
@@ -445,9 +445,9 @@ Using the left and right actions from Eqs.~\eqref{eq:left-action} and~\eqref{eq:
     \label{eq:hamiltonian-liouvillian}
 \end{equation}
 %
-For an \texttt{OpSum} \(H=\sum_m h_m\), the package constructs this generator term by term: every operator string \(h_m\) is converted into its \texttt{\_L} and \texttt{\_R} actions before the Liouville MPO is built.
+For an \code{OpSum} \(H=\sum_m h_m\), the package constructs this generator term by term: every operator string \(h_m\) is converted into its \code{_L} and \code{_R} actions before the Liouville MPO is built.
 It does not first construct the full Hilbert-space Hamiltonian MPO and vectorise that object.
-This keeps the construction local and preserves the structure already present in the \texttt{OpSum}.
+This keeps the construction local and preserves the structure already present in the \code{OpSum}.
 
 Going beyond the unitary time evolution, the most common Markovian open-system generator is the Gorini--Kossakowski--Lindblad--Sudarshan (GKLS) master equation,
 %
@@ -475,7 +475,7 @@ The dictionary developed above translates it directly into
 \end{equation}
 %
 where \((L_{\mu})_{\mathrm{Jump}}=L_{\mu}^{*}\otimes L_{\mu}\).
-The package suffixes \texttt{\_Jump}, \texttt{\_LdagL\_L}, and \texttt{\_LdagL\_R} implement precisely these three dissipative terms.
+The package suffixes \code{_Jump}, \code{_LdagL_L}, and \code{_LdagL_R} implement precisely these three dissipative terms.
 
 %
 \begin{juliacode}[
@@ -508,11 +508,11 @@ Over a short interval \(\Delta t\), the time-evolution operator is given by
 TEBD approximates this propagator by a product of local gates, applied with MPS compression~\cite{vidalEfficientClassicalSimulation2003,vidalEfficientSimulationOneDimensional2004,MixedStateDynamicsOneDimensional,paeckelTimeevolutionMethodsMatrixproduct2019}.
 TDVP instead projects the evolution equation onto MPS tangent spaces and integrates the resulting dynamics~\cite{haegemanTimeDependentVariationalPrinciple2011,haegemanUnifyingTimeEvolution2016,paeckelTimeevolutionMethodsMatrixproduct2019}.
 Both methods implement Liouville-space evolution under a generally non-Hermitian generator.
-Appendix~\ref{app:time-dynamics} gives minimal examples where we can use the existing algorithms in \texttt{ITensorMPS.jl}, extend it to the Liouville space, and perform open-quantum dynamics.
+Appendix~\ref{app:time-dynamics} gives minimal examples where we can use the existing algorithms in \code{ITensorMPS.jl}, extend it to the Liouville space, and perform open-quantum dynamics.
 
 %
 \begin{table}[H]
-    \centering \caption{Hilbert-space expressions, Liouville-space representations, and their \texttt{ProcessTensors.jl} counterparts.}
+    \centering \caption{Hilbert-space expressions, Liouville-space representations, and their \code{ProcessTensors.jl} counterparts.}
     \label{tab:liouville-dictionary}
     \begin{tabular}{p{0.25\linewidth}p{0.38\linewidth}p{0.25\linewidth}}
         \hline
@@ -520,25 +520,25 @@ Appendix~\ref{app:time-dynamics} gives minimal examples where we can use the exi
         & Liouville-space object
         & Package representation \\ \hline \(\lvert\psi\rangle\)
         & state vector
-        & \texttt{MPS}\{\texttt{Hilbert}\} \\ \(\rho\)
+        & \code{MPS}\{\code{Hilbert}\} \\ \(\rho\)
         & \(\lvert\rho\rangle\!\rangle\)
-        & \texttt{MPS}\{\texttt{Liouville}\} \\ density operator
+        & \code{MPS}\{\code{Liouville}\} \\ density operator
         & ket--bra legs fused locally
-        & \texttt{to\_liouville} \\ \(A\rho\)
+        & \code{to_liouville} \\ \(A\rho\)
         & \(A_{\mathrm L}\lvert\rho\rangle\!\rangle\)
-        & \texttt{"A\_L"} \\ \(\rho A\)
+        & \code{"A_L"} \\ \(\rho A\)
         & \(A_{\mathrm R}\lvert\rho\rangle\!\rangle\)
-        & \texttt{"A\_R"} \\ \(A\rho B\)
+        & \code{"A_R"} \\ \(A\rho B\)
         & \((B^{\mathsf T}\otimes A)\lvert\rho\rangle\!\rangle\)
         & left--right action \\ \(A\rho A^\dagger\)
         & \((A^*\otimes A)\lvert\rho\rangle\!\rangle\)
-        & \texttt{"A\_Jump"} \\ \(\operatorname{Tr}\rho\)
+        & \code{"A_Jump"} \\ \(\operatorname{Tr}\rho\)
         & \(\langle\!\langle I\vert\rho\rangle\!\rangle\)
-        & \texttt{inner(Id\_L,rho\_L)} \\ \(\langle O\rangle\)
+        & \code{inner(Id_L,rho_L)} \\ \(\langle O\rangle\)
         & \(\langle\!\langle O\vert\rho\rangle\!\rangle\)
-        & \texttt{inner(O\_L,rho\_L)} \\ \(-i[H,\rho]\)
+        & \code{inner(O_L,rho_L)} \\ \(-i[H,\rho]\)
         & \(\mathcal L_H\lvert\rho\rangle\!\rangle\)
-        & \texttt{liouvillian\_mpo} \\ \hline
+        & \code{liouvillian_mpo} \\ \hline
     \end{tabular}
 \end{table}
 %
