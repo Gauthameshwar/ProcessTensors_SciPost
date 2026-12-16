@@ -2,7 +2,7 @@
 \label{sec:liouville-foundations}
 
 The process tensor is a map acting on other maps.
-Before constructing such an object, it is useful to place density matrices and quantum operations on equal footing.
+Before constructing such an object, it is useful to place density matrices and quantum operations on equal footing as vectors and linear operators acting on them.
 Moving to the Liouville space does precisely this: density matrices become state-like vectors, while operations on density matrices become ordinary linear operators.
 This change of language is especially natural for tensor networks, because the same ideas can be read in three equivalent ways---as an equation, as a tensor diagram, and as the corresponding \code{ITensor} code.
 We develop these three descriptions together below.
@@ -15,7 +15,7 @@ Alternatively, they can also go through the tutorials in the \href{https://gauth
 \label{subsec:graphical-dictionary}
 
 A tensor is represented by a shape with one open wire for every index.
-In our conventions, the direction of a wire records which dual space that leg belongs to: a leg pointing to the left is a ket index [Fig.~\ref{fig:graphical-dictionary}a], whereas a leg pointing to the right is a bra index [Fig.~\ref{fig:graphical-dictionary}b].
+In our conventions, the direction of a wire records which dual space that leg belongs to: a leg pointing to the left is a ket index [Fig.~\ref{fig:graphical-dictionary}a], whereas a leg pointing to the right, with a prime in its leg, is a bra index [Fig.~\ref{fig:graphical-dictionary}b].
 Joining two wires means summing over their shared index.
 For example, ordinary matrix multiplication,
 %

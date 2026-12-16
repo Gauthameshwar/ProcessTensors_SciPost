@@ -1,19 +1,24 @@
 \section{Introduction}
 \label{sec:intro}
 In principle, describing an open quantum system is straightforward: include every particle in the universe in one enormous quantum state and evolve it according to the Schrödinger equation. 
-Somewhere within that wavefunction lies everything we could wish to know about the system of interest\footnote{Ignoring the complication of measurements and collapses in this wavefunction.}. 
+Somewhere within that wavefunction lies everything we could wish to know about the system of interest.\footnote{Ignoring the complication of measurements and collapses in this wavefunction.}
 In practice, however, we cannot track every surrounding particle, lattice vibration, stray electromagnetic field, or experimental imperfection, let alone calculate their joint dynamics. 
 We therefore do what physicists have always done when the universe becomes inconveniently large: draw a boundary. 
 The degrees of freedom we wish to study are called the \emph{system}; everything beyond this boundary is called the \emph{environment} or \emph{bath}. 
 Open quantum system theory asks how the bath affects the system without requiring us to simulate the bath in all its microscopic detail. 
 
-Once we draw this boundary, we must describe how the bath influences the system. When the bath is large, the system-bath coupling is weak, and bath correlations decay rapidly, we can often treat the bath as effectively unaffected by its interaction with the system. 
-Under these conditions, a simple description of the system’s dynamics often suffices. 
-Such dynamics are called Markovian. 
-For quantum systems, they are described by the Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) equation~\cite{goriniCompletelyPositiveDynamical1976, lindbladGeneratorsQuantumDynamical1976}, or by a chain of completely positive maps. 
-The latter is shown in Fig.~\ref{fig:process-memory-cartoon}(a), where the system’s present state and the transition maps \(\Lambda\)s contain everything needed to determine its future evolution. 
-The map \(\Lambda_{1:0}\) takes \(\rho_S(t_0)\) to \(\rho_S(t_1)\), which is then mapped to \(\rho_S(t_2)\) by \(\Lambda_{2:1}\), and so on. 
-In this sense, the process is described by the system’s state at each time, \(\{\rho(t_1),\ldots,\rho(t_n)\}\), together with the maps that generate its evolution.
+% Once we draw this boundary, we must describe how the bath influences the system. When the bath is large, the system-bath coupling is weak, and bath correlations decay rapidly, we can often treat the bath as effectively unaffected by its interaction with the system. 
+% Under these conditions, a simple description of the system’s dynamics often suffices. 
+% Such dynamics are called Markovian. 
+% For quantum systems, they are described by the Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) equation~\cite{goriniCompletelyPositiveDynamical1976, lindbladGeneratorsQuantumDynamical1976}, or by a chain of completely positive maps. 
+% The latter is shown in Fig.~\ref{fig:process-memory-cartoon}(a), where the system’s present state and the transition maps \(\Lambda\)s contain everything needed to determine its future evolution. 
+% The map \(\Lambda_{1:0}\) takes \(\rho_S(t_0)\) to \(\rho_S(t_1)\), which is then mapped to \(\rho_S(t_2)\) by \(\Lambda_{2:1}\), and so on. 
+% In this sense, the process is described by the system’s state at each time, \(\{\rho(t_1),\ldots,\rho(t_n)\}\), together with the maps that generate its evolution.
+Drawing a boundary between the system and its environment, however, does not prevent information from crossing it. 
+As the system evolves, it can leave an imprint on its environment, which in turn can influence the system, leading to time-like correlations for the system, as illustrated in Fig.~\ref{fig:process-memory-cartoon}(b). 
+Consequently, two systems in exactly the same state at a given time can evolve quite differently depending on their respective histories. 
+Such dynamics are called non-Markovian.\footnote{In Markovian dynamics, any information about the system’s past that is lost to the environment has no further bearing on its future evolution.} 
+Over the past several decades, considerable effort has gone into developing analytical and numerical methods to calculate the reduced dynamics of open quantum systems in the presence of environmental memory~\cite{rivasQuantumNonMarkovianityCharacterization2014, devegaDynamicsNonMarkovianOpen2017}.
 %
 \begin{figure}[htbp]
     \centering
@@ -26,61 +31,39 @@ In this sense, the process is described by the system’s state at each time, \(
 \end{figure}
 %
 
-% On the other hand, when the system affects the environment, causing the environment’s influence on the system to depend on their past interactions, the system’s dynamics are non-Markovian. 
-% As illustrated in Fig.~\ref{fig:process-memory-cartoon}(b), here, the environment retains information about the system’s past, and this memory plays a nontrivial role in the system’s dynamics. 
-% Many tools and techniques have been developed to describe non-Markovian quantum systems. At the master-equation level, the Nakajima--Zwanzig equation accounts for the influence of earlier system states through a memory kernel. 
-% Another approach is the \textit{hierarchical equations of motion} (HEOM), which constructs a hierarchy of auxiliary operators to systematically capture the resulting environmental memory~\cite{rivasQuantumNonMarkovianityCharacterization2014, devegaDynamicsNonMarkovianOpen2017}. 
-% Such approaches can describe the system’s state as a function of time, providing snapshots at different times $\{\rho(t_1),\ldots,\rho(t_n)\}$.
-
-On the other hand, when the system affects the environment so that its later influence depends on their previous interactions, the resulting dynamics are non-Markovian.
-As illustrated in Fig.~\ref{fig:process-memory-cartoon}(b), the environment can retain information about the system's past and return it at a later time.
-Many tools have been developed to describe such dynamics.
-At the master-equation level, the Nakajima--Zwanzig equation incorporates the influence of earlier system states through a memory kernel, while the \textit{hierarchical equations of motion} (HEOM) augment the reduced system state with a hierarchy of auxiliary operators that retain environmental memory~\cite{rivasQuantumNonMarkovianityCharacterization2014,devegaDynamicsNonMarkovianOpen2017}.
-These approaches can provide the reduced state as a function of time, giving the sequence of snapshots ${\rho(t_1),\ldots,\rho(t_n)}$. 
+% On the other hand, when the system affects the environment so that its later influence depends on their previous interactions, the resulting dynamics are non-Markovian.
+% As illustrated in Fig.~\ref{fig:process-memory-cartoon}(b), the environment can retain information about the system's past and return it at a later time.
+% Many tools have been developed to describe such dynamics.
+% At the master-equation level, the Nakajima--Zwanzig equation incorporates the influence of earlier system states through a memory kernel, while the \textit{hierarchical equations of motion} (HEOM) augment the reduced system state with a hierarchy of auxiliary operators that retain environmental memory~\cite{rivasQuantumNonMarkovianityCharacterization2014,devegaDynamicsNonMarkovianOpen2017}.
+% These approaches can provide the reduced state as a function of time, giving the sequence of snapshots ${\rho(t_1),\ldots,\rho(t_n)}$. 
 % \sg{add some stuff on QuAPI, etc that might be relevant if we want to mention them here.}
-
-% \km{fig1b}
-% Modern experimental settings require multi-time correlations of the form $\left<A_n(t_n), \ldots, A_0(t_0) \right>$ for a sequence of observables\footnote{They are actually instruments, which will be defined formally later in Sec.~\ref{sec:quantum-instruments}.} $\{A_n,\ldots, A_0\}$ applied to the system~\sg{requires some references}. 
-% This includes gate design in quantum processors, the response of driven systems, repeated measurements, multidimensional spectroscopy, quantum-noise spectroscopy, and the characterization of many-body dynamics. 
-% Crucially, multi-time correlations cannot be obtained from a sequence of states because these descriptions retain different information. 
-% This necessitates methods that naturally capture the multi-time structure of open quantum dynamics. 
-
-% % \km{expand why this is important}
-% \sg{what problems are relevant in this process tensor framework? Driven systems, quantum chemistry, things where multi-time correlations are important? Look at the instances from PRX and ACE papers to find some good examples. We need to focus on the rich physics that people have found that is connected to non-Markovianity and process tensors.}
-% The process tensor framework~\cite{pollockNonMarkovianQuantumProcesses2018, milzQuantumStochasticProcesses2021} was developed to capture the multi-time correlations of non-Markovian processes while retaining the spirit of open-system dynamics. 
-% In other words, a process tensor only retains the temporal connections that are measurable in an experiment~\cite{pollockOperationalMarkovCondition2018}. 
-% Process tensor methods have consequently been used to calculate multi-time observables and multidimensional spectra in strongly non-Markovian settings~\cite{jorgensenDiscreteMemoryKernel2020, jorgensenExploitingCausalTensor2019, garbelliniUniformProcessTensor2026, dewitProcessTensorApproaches2025}.
+Suppose, then, that we have succeeded in calculating the reduced state of the system at \emph{every} time. 
+Is this sufficient to fully describe its dynamics? We can certainly calculate the expectation value of any system observable at any given time. 
+What we cannot infer, in general, from this sequence of states alone is how the system will respond if we intervene along the way~\cite{alonsoMultipleTimeCorrelationFunctions2005, ishizakiNonperturbativeNonMarkovianQuantum2008}. 
+In the presence of memory, the response to an intervention can depend on the history of earlier interventions, giving rise to temporal correlations not captured by the reduced states alone. 
+This limitation is common to both classical and quantum stochastic processes.
 
 % Many questions of interest in open quantum systems involve correlations between events occurring at several different times.
-% Beyond the familiar two-time correlation functions, quantities of the form $\langle A_n(t_n)\cdots A_0(t_0)\rangle$ appear naturally in nonlinear response, multidimensional spectroscopy, and other sequential experiments~\cite{jorgensenDiscreteMemoryKernel2020,dewitProcessTensorApproaches2025,garbelliniUniformProcessTensor2026}.
-% More generally, we may wish to predict how a system responds to a sequence of preparations, measurements, or control operations in the presence of environmental memory.
-% Such experiments can reveal information about the bath that is inaccessible from the reduced-state trajectory alone.
-% For instance, environmental memory can give rise to spectroscopic signals from which the spectral densities of molecular vibrational modes can be extracted, or be exploited to improve the fidelity of controlled quantum operations~\cite{butlerOptimizingPerformanceQuantum2024}.
-% From a many-body perspective, the influence of an interacting system on its local subsystems can also reveal how effectively it acts as a thermal bath and how information is retained during its dynamics~\cite{leroseInfluenceMatrixApproach2021}.
-% Understanding non-Markovian dynamics therefore involves not only predicting the evolution of the system, but also understanding how its response to different interventions is connected through the environment.
-% While two-time correlations can tell us how long the influence of an earlier interaction persists, a multi-time description can reveal how information accumulated in the bath through several interactions influences the subsequent dynamics of the system.
+% Beyond the familiar two-time correlation functions, the multi-time correlations of the form $\left<A_n(t_n) \ldots A_1(t_1) A_0(t_0) \right>$ for a sequence of observables\footnote{They are actually instruments, which will be defined formally later in Sec.~\ref{sec:quantum-instruments}.} $\{A_n,\ldots, A_0\}$ are of interest in several areas of physics, including nonlinear response, multidimensional spectroscopy, quantum gate control, quantum-noise spectroscopy, and the characterization of many-body dynamics~\cite{garbelliniUniformProcessTensor2026,butlerOptimizingPerformanceQuantum2024,leroseInfluenceMatrixApproach2021}.
+% In general, these correlations cannot be inferred from the reduced-state dynamics alone~\cite{alonsoMultipleTimeCorrelationFunctions2005,ishizakiNonperturbativeNonMarkovianQuantum2008}.
+% While two-time correlations can tell us how long the influence of an earlier interaction persists, a multi-time description can reveal how information accumulated in the bath through several interactions influences the subsequent dynamics of the system~\cite{luppiQuantifyingMultitimeMemory2026}.
 % This motivates us to seek a description of open quantum dynamics in which the memory of the bath is naturally encoded in the multi-time structure of the process itself.
+Indeed, temporal correlations are central to many problems in physics, from understanding the response of a system to a sequence of laser pulses to characterising correlations between successive measurement outcomes, even when the system is reset after each measurement. 
+More generally, multi-time correlation functions of the form \(\langle A_n(t_n)\cdots A_1(t_1)A_0(t_0)\rangle\) play an important role in nonlinear response theory, multidimensional spectroscopy, quantum control, noise spectroscopy, and the study of many-body dynamics~\cite{garbelliniUniformProcessTensor2026, butlerOptimizingPerformanceQuantum2024, leroseInfluenceMatrixApproach2021}. 
+They can also reveal how information accumulated in the environment over several interactions shapes the subsequent dynamics of the system~\cite{luppiQuantifyingMultitimeMemory2026}.
 
-% The process tensor framework~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021} provides a general description of precisely these connections.
-% Returning to Fig.~\ref{fig:process-memory-cartoon}(b), the aim is to retain the information carried between different times through the bath, without specifying in advance which operations will be performed on the system.
-% Once this multi-time object has been constructed, different preparations, measurements, and control sequences can be connected to it to obtain their corresponding states, measurement statistics, and correlations.
-% The same process tensor can thus be used to design and evaluate different experiments without reconstructing the environmental influence each time.
-% Importantly, the framework is not tied to a particular method of describing open quantum dynamics: joint system--bath propagators, effective auxiliary modes, and even the hierarchy of auxiliary operators in HEOM can provide different starting points for constructing the process tensor~\cite{ortega-tabernerUnifyingMethodsOptimal2024,OpenQuantumSystem}.
-% This allows us to bring different descriptions of environmental memory into a common framework, and to use the resulting process tensors both to predict multi-time experiments and to investigate the memory underlying them.
-
-Many questions of interest in open quantum systems involve correlations between events occurring at several different times.
-Beyond the familiar two-time correlation functions, the multi-time correlations of the form $\left<A_n(t_n) \ldots A_1(t_1) A_0(t_0) \right>$ for a sequence of observables\footnote{They are actually instruments, which will be defined formally later in Sec.~\ref{sec:quantum-instruments}.} $\{A_n,\ldots, A_0\}$ are of interest in several areas of physics, including nonlinear response, multidimensional spectroscopy, quantum gate control, quantum-noise spectroscopy, and the characterization of many-body dynamics~\cite{garbelliniUniformProcessTensor2026,butlerOptimizingPerformanceQuantum2024,leroseInfluenceMatrixApproach2021}.
-In general, these correlations cannot be inferred from the reduced-state dynamics alone~\cite{alonsoMultipleTimeCorrelationFunctions2005,ishizakiNonperturbativeNonMarkovianQuantum2008}.
-While two-time correlations can tell us how long the influence of an earlier interaction persists, a multi-time description can reveal how information accumulated in the bath through several interactions influences the subsequent dynamics of the system~\cite{luppiQuantifyingMultitimeMemory2026}.
-This motivates us to seek a description of open quantum dynamics in which the memory of the bath is naturally encoded in the multi-time structure of the process itself.
-
-% The process tensor framework provides such a description~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021}.
-The process tensor framework provides a general description of precisely these connections~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021}.
-Returning to Fig.~\ref{fig:process-memory-cartoon}(b), the idea is to trace out the microscopic degrees of freedom of the bath while retaining the information it carries between different times, without specifying in advance which operations will be performed on the system.
-Importantly, the framework is not restricted to a particular method of describing open quantum dynamics.
-Joint system--bath propagators, master equations for systems coupled to auxiliary modes, and even the hierarchy of auxiliary operators in HEOM can provide different starting points for constructing a process tensor~\cite{ortega-tabernerUnifyingMethodsOptimal2024,OpenQuantumSystem}.
-Once constructed, the same multi-time object can be used to predict the outcomes of different sequences of preparations, measurements, and control operations, as well as to evaluate multi-time correlations, without reconstructing the environmental influence for each new experiment.
-The process tensor thus provides a common framework in which environmental memory can be represented and its consequences for different physical experiments systematically investigated.
+% The process tensor framework provides a general description of precisely these connections~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021}.
+% Returning to Fig.~\ref{fig:process-memory-cartoon}(b), the idea is to trace out the microscopic degrees of freedom of the bath while retaining the information it carries between different times, without specifying in advance which operations will be performed on the system.
+% Importantly, the framework is not restricted to a particular method of describing open quantum dynamics.
+% Joint system--bath propagators, master equations for systems coupled to auxiliary modes, and even the hierarchy of auxiliary operators in HEOM can provide different starting points for constructing a process tensor~\cite{ortega-tabernerUnifyingMethodsOptimal2024,OpenQuantumSystem}.
+% Once constructed, the same multi-time object can be used to predict the outcomes of different sequences of preparations, measurements, and control operations, as well as to evaluate multi-time correlations, without reconstructing the environmental influence for each new experiment.
+% The process tensor thus provides a common framework in which environmental memory can be represented and its consequences for different physical experiments systematically investigated.
+We are thus led back to our original motivation for drawing a boundary between the system and its environment. 
+Our task is to eliminate the microscopic degrees of freedom of the environment while retaining all the information needed to account for the temporal correlations accessible through experiments on the system. 
+This is precisely what the process tensor framework achieves~\cite{pollockNonMarkovianQuantumProcesses2018, milzQuantumStochasticProcesses2021}. 
+Returning to Fig.~\ref{fig:process-memory-cartoon}(b), the idea is to trace out the environment while leaving open the choice of operations \(\{\mathcal{A}_0,\ldots,\mathcal{A}_n\}\) performed on the system at different times. 
+The resulting object, called the \emph{process tensor}, encodes the influence of the environment across time. 
+Once constructed, the same process tensor can be interrogated with different sequences of preparations, measurements, and control operations, allowing us to simulate a wide range of experiments without revisiting the microscopic dynamics of the environment.
 
 Keeping track of the numerous temporal correlations in the process tensor framework comes at a cost. 
 In the worst case, a dense process tensor grows exponentially. 
@@ -100,16 +83,6 @@ Constructing this compact representation from the original bath dynamics is, how
 Much of the numerical development in this field has therefore focused on methods for eliminating and compressing environmental degrees of freedom while retaining their relevant temporal influence. 
 This has prompted a growing effort to use tensor network software to represent complex quantum dynamics in the process tensor framework. 
 Such constructions have made calculations involving strong coupling and environmental memory possible in settings where explicitly tracking the joint system--environment state would be impractical~\cite{cygorekSublinearScalingNonMarkovian2024,keelingProcessTensorApproaches2025,lacroixTensorNetworkMethods2026}.
-%
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{figures/pt_construction_map.png}
-    \caption{Overview of existing tensor-network routes to construct a process tensor.
-    The diamonds identify construction and evaluation schemes or specialisations within these families; their roles are described in the text.
-    Solid and dashed outlines distinguish whether a method is available in \code{ProcessTensors.jl} v0.3.0.}
-    \label{fig:pt-construction-map}
-\end{figure}
-%
 
 This paper contributes to the growing collection of software packages for representing process tensors. 
 % Our package, written in Julia, is called \code{ProcessTensors.jl}. We discuss its scope and future directions in Sec.~\ref{sec:intro-software}. 
@@ -120,6 +93,16 @@ Section~\ref{sec:intro-software} then places \code{ProcessTensors.jl} within thi
 
 \subsection{Process tensor construction and the software landscape}
 \label{sec:intro-construction}
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/pt_construction_map.png}
+    \caption{Overview of existing tensor-network routes to construct a process tensor.
+    The diamonds identify construction and evaluation schemes or specialisations within these families; their roles are described in the text.
+    Solid and dashed outlines distinguish whether a method is available in \code{ProcessTensors.jl} v0.3.0.}
+    \label{fig:pt-construction-map}
+\end{figure}
+%
 
 A particularly useful tensor network representation is to arrange the process tensor as a Matrix Product Operator (MPO) along the time direction, giving a Process Tensor Matrix Product Operator (PT-MPO).
 Instead of storing the complete multi-time tensor explicitly, each intervention time is represented by a small local tensor, while the internal bonds joining neighbouring tensors carry the correlations needed to connect earlier and later timesteps of the process~\cite{jorgensenExploitingCausalTensor2019}.
@@ -179,14 +162,15 @@ These methods are particularly useful when the bath cannot naturally be reduced 
 \subsection{\texttt{ProcessTensors.jl}: a tensor-network framework for multi-time quantum processes}
 \label{sec:intro-software}
 
-We present \code{ProcessTensors.jl} as a tensor-network framework for constructing process tensors, and for designing and evaluating the multi-time experiments performed on them.
-The environmental influence is represented as a PT-MPO, while preparations, controls, measurements, and more general quantum instruments are represented as tensors that can be attached to the process at the chosen intervention times.
-Contracting this network gives the system states, measurement statistics, and multi-time correlations associated with the experiment.
-These quantities become particularly informative when environmental memory matters: correlations between outcomes at different times can reveal how information stored in the bath returns to the system, while experimentally accessible multi-time correlations appear naturally in repeated-measurement protocols, spectroscopy, response functions, and control.
+% We present \code{ProcessTensors.jl} as a tensor-network framework for constructing process tensors, and for designing and evaluating the multi-time experiments performed on them.
+% The environmental influence is represented as a PT-MPO, while preparations, controls, measurements, and more general quantum instruments are represented as tensors that can be attached to the process at the chosen intervention times.
+% Contracting this network gives the system states, measurement statistics, and multi-time correlations associated with the experiment.
+% These quantities become particularly informative when environmental memory matters: correlations between outcomes at different times can reveal how information stored in the bath returns to the system, while experimentally accessible multi-time correlations appear naturally in repeated-measurement protocols, spectroscopy, response functions, and control.
 
-Once the process tensor has been constructed, users can therefore change the operations applied to the system, combine them into different experimental sequences, and ask new questions of the same underlying multi-time process without rebuilding the environmental influence from the beginning.
-Throughout both the package and this paper, we keep the connection between the physical operation, its tensor diagram, and the corresponding code explicit, so that the reader can move naturally between the formalism and a working calculation.
-The implementation is written in Julia, with \code{ITensors.jl} and \code{ITensorMPS.jl} providing its tensor-network foundation~\cite{fishmanITensorSoftwareLibrary2022}.
+% Once the process tensor has been constructed, users can therefore change the operations applied to the system, combine them into different experimental sequences, and ask new questions of the same underlying multi-time process without rebuilding the environmental influence from the beginning.
+% The implementation is written in Julia, with \code{ITensors.jl} and \code{ITensorMPS.jl} providing its tensor-network foundation~\cite{fishmanITensorSoftwareLibrary2022}.
+
+In this work, we introduce \texttt{ProcessTensors.jl}, an open-source Julia package for constructing, compressing, and interrogating quantum stochastic processes using tensor networks. Built on \texttt{ITensors.jl}, the package provides a common framework for two complementary tasks. The first is to construct a process tensor from a microscopic model of the system and its environment. The second is to use the resulting process tensor to design and simulate multi-time experiments involving measurements, control operations, and ancillary quantum systems. A central feature of our approach is that these two tasks can be performed independently, allowing the same process tensor to be reused across a wide range of experiments.
 
 The current release, \code{v0.3.0}, provides direct finite-bath construction and sequential ACE for spin and truncated bosonic environments, together with the common PT-MPO interface used by the rest of the package.
 Figure~\ref{fig:pt-construction-map} also shows how we envisage this framework growing beyond the constructions available today.
@@ -198,7 +182,8 @@ The same separation also allows us to go beyond independent interventions throug
 A tester can therefore carry information---and even quantum correlations---from one experimental operation to the next, while the environmental memory remains stored separately in the process tensor.
 This gives the package a common tensor-network language not only for constructing a non-Markovian process, but also for asking increasingly sophisticated questions of it.
 
-The paper is organised to develop this connection between physical ideas, tensor networks, and their implementation step by step.
+The paper is organised to develop this connection between physical ideas, tensor networks, and their implementation step by step. 
+Throughout both the package and this paper, we keep the connection between the physical operation, its tensor diagram, and the corresponding code explicit, so that the reader can move naturally between the formalism and a working calculation.
 Sections~\ref{sec:liouville-foundations} and~\ref{sec:process-tensors} introduce the Liouville-space and tensor-network language needed to understand what a process tensor is, how it is represented as a PT-MPO, and how the direct and ACE constructions build it.
 Section~\ref{sec:quantum-instruments} then introduces quantum instruments and testers, showing how the open intervention slots of the process tensor become actual multi-time experiments in the software.
 Section~\ref{sec:pt-workflows} puts these ingredients together in worked examples, including central-spin dynamics, repeated Ramsey measurements with resets, two-time correlations, and control assisted by an ancillary memory.

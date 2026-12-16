@@ -35,7 +35,7 @@ A central spin-$1/2$, $\mathbf S$, interacts isotropically with $N$ noninteracti
         Reduced dynamics of the system spin coupled to a finite number of bath spins.
         Finite baths of the model in Eq.~\eqref{eq:central-spin-hamiltonian} approach the analytical $N\rightarrow\infty$ precession in Eq.~\eqref{eq:central-spin-limit} as $N$ increases.
         \textbf{Lower panel: deviation from the exact finite-$N$ result.}
-        The solid curves are $\lvert\langle S_x\rangle-\langle S_x\rangle_{\mathrm{exact}}\rvert$, and the other curves are $\lvert\operatorname{Tr}\rho-1\rvert$ and $\lVert\rho-\rho^\dagger\rVert/\lVert\rho\rVert$.
+        The solid curves are $\Delta S_x=\lvert\langle S_x\rangle-\langle S_x\rangle_{\mathrm{exact}}\rvert$, dashed curves show $\Delta_{\mathrm{tr}}=\lvert\operatorname{Tr}\rho-1\rvert$, and dotted curves show $\Delta_{\mathrm H}=\lVert\rho-\rho^\dagger\rVert/\lVert\rho\rVert$
     }
     \label{fig:workflow-central-spin}
 \end{figure}
@@ -206,7 +206,8 @@ Evaluating the process tensor for each of the above records, the returned scalar
     \caption{%
         \textbf{(a)~Timeline of the Ramsey readout protocol.}
         Three repeated readouts of the thermally dephasing qubit in Eq.~\eqref{eq:ramsey-spin-boson}, each followed by the same active reset, Eq.~\eqref{eq:ramsey-measure-reset}.
-        The time exposed to the environment between each prepare and measure is the same for all three readouts.
+        % The time exposed to the environment between each prepare and measure is the same for all three readouts.
+        The readouts at $t=0.6,1.2,1.8$ follow equal exposure intervals.
         The green fill between the PT and QUBIT line depicts constant interaction between them.
         \textbf{(b)~Outcome-record probabilities $p(x_1,x_2,x_3)$.}
         For some three-shot records the process tensor probabilities do not coincide with the products of the single-round marginals, indicating correlations between successive readouts.
@@ -239,6 +240,19 @@ We take a minimal two-spin analogue so that every result can also easily be chec
 \end{equation}
 %
 with the system initially in $|\!\downarrow\rangle$ and the environment in $|\!\uparrow\rangle$.
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/multitime_correlations.pdf}
+    \caption{%
+        \textbf{Two-time spin correlations from a reused process tensor.}
+        The upper panels show the real parts of $C_{zz}$, $C_{zx}$, and $C_{xy}$ for the two-spin model in Eq.~\eqref{eq:correlation-spin-model}; the lower panels show the corresponding imaginary parts.
+        The autocorrelation has a unit real diagonal and the conjugate symmetry of Eq.~\eqref{eq:czz-structure}; the cross-correlation diagonals follow Eq.~\eqref{eq:cross-correlation-diagonal}.
+        Every pixel is obtained by changing only the two operator-insertion times of the same stored process tensor.
+    }
+    \label{fig:workflow-correlations}
+\end{figure}
+%
 
 For $t_2\geq t_1$, the ordered correlation is
 %
@@ -326,19 +340,6 @@ The equal-time cross-correlations instead follow from
 %
 Consequently, the real parts of the corresponding equal-time correlations vanish. 
 The numerical grids in Fig.~\ref{fig:workflow-correlations} reproduce these correlation properties faithfully.
-%
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{figures/multitime_correlations.pdf}
-    \caption{%
-        \textbf{Two-time spin correlations from a reused process tensor.}
-        The upper panels show the real parts of $C_{zz}$, $C_{zx}$, and $C_{xy}$ for the two-spin model in Eq.~\eqref{eq:correlation-spin-model}; the lower panels show the corresponding imaginary parts.
-        The autocorrelation has a unit real diagonal and the conjugate symmetry of Eq.~\eqref{eq:czz-structure}; the cross-correlation diagonals follow Eq.~\eqref{eq:cross-correlation-diagonal}.
-        Every pixel is obtained by changing only the two operator-insertion times of the same stored process tensor.
-    }
-    \label{fig:workflow-correlations}
-\end{figure}
-%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Memory-assisted control with a quantum tester}
@@ -375,21 +376,6 @@ trajectory = evolve(
 )
 \end{juliacode}
 %
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{figures/tester_instrument.pdf}
-    \caption{%
-        \textbf{(a)~Schematic of the SWAP--phase--SWAP protocol.}
-        The process tensor acts on the processor qubit; two SWAPs exchange that qubit with the tester's ancillary memory, and a $Z$ gate acts on the ancilla while the logical state is parked away from the bath.
-        \textbf{(b)~Transverse magnetisation.}
-        The first SWAP transfers $\langle X\rangle$ from the noisy processor $S$ to the isolated ancilla $A$, the $Z$ gate reverses its sign, and the second SWAP returns it; without a tester, $S$ continues to dephase.
-        \textbf{(c)~System--ancilla mutual information.}
-        The first SWAP parks the logical state in $A$ while the environment retains the processor history; later evolution and the retrieval SWAP convert part of that history into $I(S{:}A)\approx 0.02$ bits.
-        The small magnitude reflects the weak-coupling parameters used here.
-    }
-    \label{fig:workflow-tester}
-\end{figure}
-%
 
 The output of evolving a PT-MPO with a tester contains the reduced states $\rho_S(t)$ and $\rho_A(t)$ by default. 
 The joint trajectory $\rho_{SA}(t)$ is obtained by setting \code{return_joint=true}. 
@@ -409,6 +395,22 @@ The first SWAP parks the logical state in the isolated ancilla, while the enviro
 Subsequent evolution and the final SWAP convert part of that environmental history into system--ancilla correlations, so the observed $I(S{:}A)$ is a signature of the process tensor rather than of the joint gates alone. 
 Its peak value of about $0.02$ bits is small because the spin--boson coupling used here is weak. 
 The two memories remain distinct: environmental memory is compressed into the PT-MPO, whereas the experimenter's controllable memory is carried by the tester ancilla.
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/tester_instrument.pdf}
+    \caption{%
+        \textbf{(a)~Schematic of the SWAP--phase--SWAP protocol.}
+        The process tensor acts on the processor qubit; two SWAPs exchange that qubit with the tester's ancillary memory, and a $Z$ gate acts on the ancilla while the logical state is parked away from the bath.
+        \textbf{(b)~Transverse magnetisation.}
+        The first SWAP transfers $\langle X\rangle$ from the noisy processor $S$ to the isolated ancilla $A$, the $Z$ gate reverses its sign, and the second SWAP returns it; without a tester, $S$ continues to dephase.
+        \textbf{(c)~System--ancilla mutual information.}
+        The first SWAP parks the logical state in $A$ while the environment retains the processor history; later evolution and the retrieval SWAP convert part of that history into $I(S{:}A)\approx 0.02$ bits.
+        The small magnitude reflects the weak-coupling parameters used here.
+    }
+    \label{fig:workflow-tester}
+\end{figure}
+%
 
 Taken together, these workflows move from an unobserved reduced trajectory to outcome-resolved causal breaks, operator insertions at two times, and finally a coherent intervention with its own memory.  
 Their common implementation is the central design choice of \code{ProcessTensors.jl}: the expensive environment is encoded once, while the experiment is changed by replacing the instruments attached to its temporal legs.

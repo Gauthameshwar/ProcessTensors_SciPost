@@ -101,7 +101,7 @@ For a memoryless evolution, this state-to-state picture may be applied successiv
 %
 But must the map \(\Phi_{k+1:k}\) be determined by the present reduced state alone?
 Suppose two experimental histories produce exactly the same \(\rho_S(t_k)\), while leaving behind different correlations between the system and its environment.
-An operation performed at an earlier time may have disturbed the environment, conditioned it on a measurement outcome, or stored information in degrees of freedom that are no longer visible in \(\rho_S(t_k)\).
+An operation performed at an earlier time may have indirectly disturbed the environment, conditioned it on a measurement outcome, or stored information in degrees of freedom that are no longer visible in \(\rho_S(t_k)\).
 The same current system state can then have different futures.
 In that situation, the question ``what state comes next?'' has omitted part of the experimental input: ``how did we reach the present state?''.
 
@@ -118,7 +118,7 @@ Starting from a possibly correlated state \(\rho_{SE}(t_0)\), the final reduced 
 %
 The process tensor \(\mathcal T_{n:0}\) is the higher-order map that remains after the initial joint state, the inaccessible environment, and all intermediate system--environment propagators have been absorbed into a single object~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
 A channel accepts a state and returns a state; a one-slot superchannel accepts an operation and returns a state or another operation.
-A process tensor (also referred to as quantum combs, commonly in the literature) is their multi-time extension: it accepts an ordered sequence of operations and returns the final state.
+A process tensor (also commonly referred to as a quantum comb in the literature) is their multi-time extension: it accepts an ordered sequence of operations and returns the final state.
 If the final output is also measured or traced, the same object instead returns the associated probability or expectation value.
 %
 \begin{figure}[t]
@@ -134,19 +134,21 @@ If the final output is also measured or traced, the same object instead returns 
 \end{figure}
 %
 
-Despite acting on operations rather than directly on states, a physical process tensor inherits three familiar structural properties from quantum mechanics~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
+% Although it acts on operations rather than directly on states, a physical process tensor inherits three familiar structural properties from quantum mechanics~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
+% First, it is \emph{linear in every intervention}.
+A process tensor is a multilinear map from a sequence of system superoperators to a system density operator.
+Although it acts on operations rather than directly on states, a physical process tensor inherits three familiar structural properties from quantum mechanics~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
 First, it is \emph{linear in every intervention}.
 If an operation at time \(t_k\) is chosen as a probabilistic mixture \(p\mathcal A_k+(1-p)\mathcal B_k\), then the resulting output is the same mixture of the outputs obtained from \(\mathcal A_k\) and \(\mathcal B_k\).
 For example,
 %
-\begin{align}
-    &\mathcal T_{n:0} \bigl[ \ldots, p\mathcal A_k+(1-p)\mathcal B_k, \ldots \bigr] \nonumber\\
-    &\qquad= p\, \mathcal T_{n:0} \bigl[\ldots,\mathcal A_k,\ldots\bigr]
+\begin{equation}
+    \mathcal T_{n:0} \bigl[ \ldots, p\mathcal A_k+(1-p)\mathcal B_k, \ldots \bigr] \nonumber = p\, \mathcal T_{n:0} \bigl[\ldots,\mathcal A_k,\ldots\bigr]
     +(1-p)\, \mathcal T_{n:0} \bigl[\ldots,\mathcal B_k,\ldots\bigr].
     \label{eq:process-tensor-linearity}
-\end{align}
+\end{equation}
 %
-
+  
 Second, the process tensor is \emph{completely positive}.
 Inserting completely positive operations at its open times must produce a positive final state, even when those operations act jointly on the system and an arbitrary untouched ancilla.
 This is the multi-time counterpart of Eq.~\eqref{eq:channel-complete-positivity}.
@@ -168,7 +170,7 @@ In the Choi representation it becomes a hierarchy of partial-trace constraints, 
 Together, linearity, complete positivity, and causality distinguish a physical time-ordered process from an arbitrary multilinear tensor with matching dimensions.
 
 A point worth emphasising is that an individual trajectory selected from a process tensor need not be deterministic.
-An operation inserted at an intermediate time may represent a probabilistic event, which would then, reduce the trace of the outcome quantum state.
+An operation inserted at an intermediate time may represent a probabilistic event, which would then reduce the trace of the outcome quantum state.
 Unit trace is fixed by the instruments contracted with the process, so a process tensor itself is not required to describe a trace-preserving trajectory.
 We return to this distinction in Sec.~\ref{sec:quantum-instruments}, where instruments are defined as families of completely positive maps that need not preserve the trace individually, while the complete experiment remains CPTP.
 
@@ -187,7 +189,7 @@ The process Choi operator therefore belongs to
 %
 The intervention \(\mathcal{A}_k\) connects the output of step \(k\) to the input of step \(k+1\), so its Choi operator \(J(\mathcal{A}_k)\) acts on \(\mathcal H_{\mathrm{out},k}\otimes\mathcal H_{\mathrm{in},k+1}\).
 
-The action of the process tensor in Eq.~\ref{eq:process-tensor-operational-definition} in terms of its Choi operator is expressed as
+The action of the process tensor in Eq.~\eqref{eq:process-tensor-operational-definition} in terms of its Choi operator is expressed as
 %
 \begin{equation}
     \rho_S(t_n)
@@ -214,22 +216,9 @@ Causality additionally requires the recursive partial trace conditions
 %
 These constraints impose that later interventions cannot affect past statistics and ensure normalization under trace-preserving interventions.
 
-% \textcolor{red}{NOTES: I intentionally made this subsection sparse so this section doesn't drag on.
-% You could make the discussion more verbose, or include additional details like how a Markovian process corresponds to a Choi operator that can be written as a tensor product of regular channel Choi operators, etc. There's also relating the Choi representation to the MPS representation, which would be better placed in the next section:}
-% %
-% \begin{equation*}
-%     \left[\Upsilon_{n:0}^\mathrm{Choi}\right]_{(a_1b_1\dots a_{n}b_{n}),(a_1'b_1'\dots a_{n}'b_{n}')}
-%     = \left[\Upsilon_{n:0}^\mathrm{Liouville}\right]_{(o_1\dots o_{n}),(i_1\dots i_{n})}
-% \end{equation*}
-% %
-% where we've unpacked the Liouville indices,
-% %
-% \begin{equation*}
-%     i_k = (a_k', a_k), \qquad o_k (b_k', b_k).
-% \end{equation*}
-%
 Instruments, outcome-resolved probabilities, and the numerical contraction of a schedule against a stored process tensor are developed in Sec.~\ref{sec:quantum-instruments}.
 The object stored by the package is not the dense Choi matrix, but its Liouville-space matrix-product representation, which we turn to now.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \markedsubsection{\tocjulia}{Anatomy of a \texttt{ProcessTensor}}
 \label{subsec:pt-anatomy}
@@ -626,7 +615,17 @@ However, when the environment constructed in Sec.~\ref{subsec:pt-ingredients} is
 %
 This star-topology environment structure lets \code{ACE()} propagate each mode in its small Hilbert space, convert it to a closed influence PT-MPO, and absorb it sequentially without ever forming the full dense environmental operator.
 
-After joining mode \(m\), ACE compresses the temporal links by SVD:
+% After joining mode \(m\), ACE compresses the temporal links by SVD:
+% %
+% \begin{equation}
+%     \widetilde{\Upsilon}^{(m)}_{n:0}
+%     = \mathcal C_{\varepsilon,\chi_{\max}} \!\left[ \widetilde{\Upsilon}^{(m-1)}_{n:0} \star \Upsilon^{(m)}_{n:0} \right],
+%     \label{eq:ace-sequential-update}
+% \end{equation}
+% %
+% Here \(\star\) joins the accumulated and single-mode influences and \(\varepsilon\) (the \code{cutoff}) and \(\chi_{\max}\) (the \code{maxdim}) are the singular value threshold and maximum bond dimension, respectively.
+Joining the influence of mode \(m\) with the accumulated influence of the previous \(m-1\) modes increases the temporal bond dimensions, since the resulting PT-MPO must now account for the memory of all \(m\) modes.
+To prevent these bond dimensions from growing exponentially as more modes are added, ACE compresses the temporal bonds using singular value decomposition (SVD) after each joining step:
 %
 \begin{equation}
     \widetilde{\Upsilon}^{(m)}_{n:0}
@@ -634,7 +633,9 @@ After joining mode \(m\), ACE compresses the temporal links by SVD:
     \label{eq:ace-sequential-update}
 \end{equation}
 %
-Here \(\star\) joins the accumulated and single-mode influences and \(\varepsilon\) (the \code{cutoff}) and \(\chi_{\max}\) (the \code{maxdim}) are the singular value threshold and maximum bond dimension, respectively.
+Here \(\star\) joins the accumulated and single-mode influences, while \(\mathcal C_{\varepsilon,\chi_{\max}}\) compresses the resulting PT-MPO by truncating the singular value spectrum along its temporal bonds.
+The truncation is controlled by the allowed truncation error \(\varepsilon\) (the \code{cutoff}) and the maximum retained bond dimension \(\chi_{\max}\) (the \code{maxdim}).
+The compressed PT-MPO then serves as the starting point for incorporating the next bath mode.
 When their generators do not commute, \code{combine_alg=Trotter{2}()} performs this join with symmetric second-order ordering.
 The map \(\mathcal C_{\varepsilon,\chi_{\max}}\) then compresses each temporal cut with
 %

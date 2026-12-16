@@ -5,14 +5,14 @@
 \begingroup
 \definecolor{PTMemInk}{HTML}{202D3A}
 \definecolor{PTMemStateFill}{HTML}{CAEBE1}
-\definecolor{PTMemStateEdge}{HTML}{05B083}
+\definecolor{PTMemStateEdge}{HTML}{037758}
 \definecolor{PTMemBath}{HTML}{F0C571}
 \colorlet{PTMemBathFill}{PTMemBath!42}
 \definecolor{PTMemBathEdge}{HTML}{F47A00}
-\definecolor{PTMemRed}{HTML}{FD005C}
+\definecolor{PTMemRed}{HTML}{C20047}
 \definecolor{PTMemRedFill}{HTML}{FECED6}
 \definecolor{PTMemPurpFill}{HTML}{D3CCFF}
-\definecolor{PTMemPurpEdge}{HTML}{7B66FF}
+\definecolor{PTMemPurpEdge}{HTML}{482BFF}
 \definecolor{PTMemMap}{HTML}{A559AA}
 \colorlet{PTMemMapFill}{PTMemMap!36}
 \usetikzlibrary{decorations.pathmorphing}

@@ -83,15 +83,16 @@ For an input state \(\rho\), this POVM element assigns the outcome probability
 p(x)=\operatorname{Tr}(E_x\rho).
 \]
 %
-Combining the POVM element with a newly prepared state \(\sigma_x\) gives the measure-and-prepare operation
+Combining the POVM element \(E_x\) with a newly prepared state \(\sigma_x\) gives the measure-and-prepare operation
 %
 \begin{equation}
     \mathcal A_x^{\mathrm{MP}}(\rho)
-    = \operatorname{Tr}(E_x\rho),\sigma_x,
+    = \operatorname{Tr}(E_x\rho)\,\sigma_x,
     \label{eq:measure-and-prepare}
 \end{equation}
 %
-which explicitly breaks the system channel carrying information from the past while allowing the environment to retain a conditional memory of the outcome.
+where \(\operatorname{Tr}(E_x\rho)\) is the probability of obtaining outcome \(x\).
+The original system state is discarded and replaced by \(\sigma_x\), while information about its past interactions may still remain in the environment.
 
 An observable should be distinguished from an instrument outcome.
 A positive effect \(E_x\) defines a physical event, whereas a general Hermitian observable \(O=\sum_x o_xE_x\) defines the weighted combination
