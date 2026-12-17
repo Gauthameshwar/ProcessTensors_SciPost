@@ -1,7 +1,7 @@
 \section{Introduction}
 \label{sec:intro}
 In principle, describing an open quantum system is straightforward: include every particle in the universe in one enormous quantum state and evolve it according to the Schrödinger equation. 
-Somewhere within that wavefunction lies everything we could wish to know about the system of interest.\footnote{Ignoring the complication of measurements and collapses in this wavefunction.}
+Somewhere within that wavefunction lies everything we could wish to know about the system of interest.\footnote{Ignoring the complication stemming from measurement apparata and the so-called "measurement problem".}
 In practice, however, we cannot track every surrounding particle, lattice vibration, stray electromagnetic field, or experimental imperfection, let alone calculate their joint dynamics. 
 We therefore do what physicists have always done when the universe becomes inconveniently large: draw a boundary. 
 The degrees of freedom we wish to study are called the \emph{system}; everything beyond this boundary is called the \emph{environment} or \emph{bath}. 
@@ -35,12 +35,6 @@ Indeed, temporal correlations are central to many problems in physics, from unde
 More precisely, multi-time correlation functions of the form \(\langle A_n(t_n)\cdots A_1(t_1)A_0(t_0)\rangle\) play an important role in nonlinear response theory, multidimensional spectroscopy, quantum control, noise spectroscopy, and the study of many-body dynamics~\cite{garbelliniUniformProcessTensor2026, butlerOptimizingPerformanceQuantum2024, leroseInfluenceMatrixApproach2021}. 
 They can also reveal how information accumulated in the environment over several interactions shapes the subsequent dynamics of the system~\cite{luppiQuantifyingMultitimeMemory2026}.
 
-% The process tensor framework provides a general description of precisely these connections~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021}.
-% Returning to Fig.~\ref{fig:process-memory-cartoon}(b), the idea is to trace out the microscopic degrees of freedom of the bath while retaining the information it carries between different times, without specifying in advance which operations will be performed on the system.
-% Importantly, the framework is not restricted to a particular method of describing open quantum dynamics.
-% Joint system--bath propagators, master equations for systems coupled to auxiliary modes, and even the hierarchy of auxiliary operators in HEOM can provide different starting points for constructing a process tensor~\cite{ortega-tabernerUnifyingMethodsOptimal2024,OpenQuantumSystem}.
-% Once constructed, the same multi-time object can be used to predict the outcomes of different sequences of preparations, measurements, and control operations, as well as to evaluate multi-time correlations, without reconstructing the environmental influence for each new experiment.
-% The process tensor thus provides a common framework in which environmental memory can be represented and its consequences for different physical experiments systematically investigated.
 We are thus led back to our original motivation for drawing a boundary between the system and its environment. 
 Our task is to eliminate the microscopic degrees of freedom of the environment while retaining all the information needed to account for the temporal correlations accessible through experiments on the system. 
 This is precisely what the process tensor framework achieves~\cite{pollockNonMarkovianQuantumProcesses2018, milzQuantumStochasticProcesses2021}. 
@@ -68,8 +62,6 @@ This has prompted a growing effort to use tensor network software to represent c
 Such constructions have made calculations involving strong coupling and environmental memory possible in settings where explicitly tracking the joint system--environment state would be impractical~\cite{cygorekSublinearScalingNonMarkovian2024,keelingProcessTensorApproaches2025,lacroixTensorNetworkMethods2026}.
 
 This paper contributes to the growing collection of software packages for representing process tensors. 
-% Our package, written in Julia, is called \code{ProcessTensors.jl}. We discuss its scope and future directions in Sec.~\ref{sec:intro-software}. 
-% First, Sec.~\ref{sec:intro-construction} introduces existing tensor network-based packages and describes their scope.
 \code{ProcessTensors.jl} is a Julia package for constructing and working with tensor-network representations of multi-time quantum processes.
 Before describing the capabilities of the package itself, Sec.~\ref{sec:intro-construction} reviews the main numerical constructions and existing software used to obtain such representations from different classes of environments.
 Section~\ref{sec:intro-software} then places \code{ProcessTensors.jl} within this landscape, outlining its current scope and directions for extension.
@@ -144,14 +136,6 @@ These methods are particularly useful when the bath cannot naturally be reduced 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{\texttt{ProcessTensors.jl}: a tensor-network framework for multi-time quantum processes}
 \label{sec:intro-software}
-
-% We present \code{ProcessTensors.jl} as a tensor-network framework for constructing process tensors, and for designing and evaluating the multi-time experiments performed on them.
-% The environmental influence is represented as a PT-MPO, while preparations, controls, measurements, and more general quantum instruments are represented as tensors that can be attached to the process at the chosen intervention times.
-% Contracting this network gives the system states, measurement statistics, and multi-time correlations associated with the experiment.
-% These quantities become particularly informative when environmental memory matters: correlations between outcomes at different times can reveal how information stored in the bath returns to the system, while experimentally accessible multi-time correlations appear naturally in repeated-measurement protocols, spectroscopy, response functions, and control.
-
-% Once the process tensor has been constructed, users can therefore change the operations applied to the system, combine them into different experimental sequences, and ask new questions of the same underlying multi-time process without rebuilding the environmental influence from the beginning.
-% The implementation is written in Julia, with \code{ITensors.jl} and \code{ITensorMPS.jl} providing its tensor-network foundation~\cite{fishmanITensorSoftwareLibrary2022}.
 
 In this work, we introduce \texttt{ProcessTensors.jl}, an open-source Julia package for constructing, compressing, and interrogating quantum stochastic processes using tensor networks. Built on \texttt{ITensors.jl}, the package provides a common framework for two complementary tasks. The first is to construct a process tensor from a microscopic model of the system and its environment. The second is to use the resulting process tensor to design and simulate multi-time experiments involving measurements, control operations, and ancillary quantum systems. A central feature of our approach is that these two tasks can be performed independently, allowing the same process tensor to be reused across a wide range of experiments.
 

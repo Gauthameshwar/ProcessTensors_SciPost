@@ -261,10 +261,6 @@ These algorithms provide natural future optimisation routes, but are not prerequ
 \label{subsec:roadmap-chainmapping}
 
 A complementary long-term direction is to construct process tensors from an explicit tensor-network simulation of the joint system--environment dynamics.
-% Orthogonal-polynomial transformations map a system linearly coupled to a continuum of bosonic or fermionic modes onto a semi-infinite nearest-neighbour chain whose onsite energies, hopping amplitudes, and system--chain coupling are fixed by the bath spectral density~\cite{chinExactMappingSystemreservoir2010,priorEfficientSimulationStrong2010}.
-% This mapping is exact before numerical truncation and places the environment in a geometry naturally suited to MPS/MPO methods.
-% Finite-temperature extensions such as T-TEDOPA additionally permit thermal environments to be represented through temperature-dependent chain parameters and pure-state propagation~\cite{EfficientSimulationFiniteTemperature}.
-% For finite simulations, the chain length and, for bosons, the local Hilbert spaces must still be truncated, but rigorous error bounds are available for these approximations~\cite{SimulatingBosonicBaths}.
 Orthogonal-polynomial transformations map a system linearly coupled to a continuum of bosonic or fermionic modes onto a semi-infinite nearest-neighbour chain whose parameters are determined by the bath spectral density~\cite{chinExactMappingSystemreservoir2010,priorEfficientSimulationStrong2010}.
 Combined with a thermofield transformation, this mapping allows finite-temperature bosonic baths to be represented by two chains initially in their vacuum states~\cite{devegaThermofieldbasedChainmappingApproach2015,chenSteadystateQuantumTransport2020,chenThermodynamicPerformancePeriodically2021}.
 Alternatively, T-TEDOPA incorporates the temperature dependence into the spectral density, allowing pure-state propagation on a single chain~\cite{EfficientSimulationFiniteTemperature}.

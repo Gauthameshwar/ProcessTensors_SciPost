@@ -62,7 +62,7 @@ The near coincidence of the \code{Dense()} and \code{ACE()} errors at each times
 
 At fixed \(\Omega\Delta t=0.10\), panels (c) and (d) separate the two Trotter choices made during an ACE construction.
 The labels S1 and S2 refer to the system--environment splitting in Eq.~\eqref{eq:system-bath-splitting}: S1 applies the environmental and free-system maps in an asymmetric first-order sequence, whereas S2 places half of the free-system evolution on either side of the environmental map to give the symmetric second-order sequence.
-The labels M1 and M2 make the analogous distinction when the independently propagated mode influences of Eq.~\eqref{eq:ace-independent-mode-decomposition} are combined: M1 joins them in a first-order ordered product, while M2 uses a symmetric second-order composition before the SVD compression in Eq.~\eqref{eq:ace-sequential-update}.
+The labels M1 and M2 make the analogous distinction when the independently propagated mode influences of Eq.~\eqref{eq:ace-independent-mode-decomposition} are combined: M1 joins them in a first-order ordered product, while M2 uses a symmetric second-order composition before the SVD compression in Eq.~\eqref{eq:ace-appendix-svd}.
 For this particular four-spin bath, the mode generators commute, so changing M1 to M2 leaves the result unchanged; the visible improvement comes from replacing S1 by S2.
 
 In general, the error in an observable will stem from four sources:
@@ -231,7 +231,7 @@ For the partially polarised and unpolarised central-spin cases, the bath-spin or
 Figure~\ref{fig:ace-cpp} compares construction time and \(D_{\max}\) as the number of bath modes is increased for three central-spin polarisations (Figure~\ref{fig:ace-cpp}(a)) and four spin--boson temperatures (Figure~\ref{fig:ace-cpp}(b)).
 Across both model families, matched Julia and C++ points have the same \(D_{\max}\), showing that the two implementations retain the same maximum bond dimension under the matched cutoff and propagation settings.
 The central-spin runtimes agree closely, with C++ slightly faster for the larger partially polarised and unpolarised baths.
-For the spin--boson model, Julia remains faster, particularly for cases involving larger intermediate tensors.
+For the spin--boson model, Julia is faster, particularly for cases involving larger intermediate tensors.
 The much closer agreement after enabling LAPACKE in C++ suggests that the numerical SVD backend accounted for much of the earlier runtime difference.
 The remaining difference is plausibly associated with the use of \code{gesvd} in C++ and \code{gesdd} in Julia; a comparison using the same driver would help isolate this contribution.
 These results therefore reflect the performance of the two implementations with their respective OpenBLAS configurations, rather than an algorithmic speedup over sequential ACE.

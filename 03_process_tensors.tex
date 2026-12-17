@@ -90,38 +90,85 @@ where the Kraus operators obey
 In finite dimensions, a linear map is CPTP if and only if it admits such a Kraus representation; equivalently, every quantum channel can be realised by adjoining an initially uncorrelated environment, evolving the joint state unitarily, and discarding the environment afterwards~\cite{GuideHigherOrderQuantum}.
 Unitary evolution and GKLS propagation are therefore not separate ideas, but familiar members of the same family of physical state-to-state maps.
 
-All these channels answer essentially the same question: given the state of the system now, what will its state be later?
-For a memoryless evolution, this state-to-state picture may be applied successively,
+% All these channels answer essentially the same question: given the state of the system now, what will its state be later?
+% For a memoryless evolution, this state-to-state picture may be applied successively,
+% %
+% \begin{equation}
+%     \rho_S(t_{k+1})
+%     = \Phi_{k+1:k}[\rho_S(t_k)].
+%     \label{eq:stepwise-channel-picture}
+% \end{equation}
+% %
+
+% \sg{motivate the memory violating this assumption a bit here.}
+% But must the map \(\Phi_{k+1:k}\) be determined by the present reduced state alone?
+% Suppose two experimental histories produce exactly the same \(\rho_S(t_k)\), while leaving behind different correlations between the system and its environment.
+% The effect of an operation performed on the system at an earlier time may affect the environment, condition it on a measurement outcome, or store information in degrees of freedom that are no longer visible in \(\rho_S(t_k)\).
+% The same current system state can then have different futures.
+% In that situation, the question ``what state comes next?'' has omitted part of the experimental input: ``how did we reach the present state?''.
+The generators introduced above give rise to channels describing the evolution of the system over a prescribed time interval.
+For a Markovian process, these channels can be applied successively,
 %
 \begin{equation}
     \rho_S(t_{k+1})
-    = \Phi_{k+1:k}[\rho_S(t_k)].
+    = \Phi_{k+1:k}[\rho_S(t_k)],
     \label{eq:stepwise-channel-picture}
 \end{equation}
 %
+where the same channel $\Phi_{k+1:k}$ applies irrespective of the experimental history preceding $t_k$.
 
-\sg{motivate the memory violating this assumption a bit here.}
-But must the map \(\Phi_{k+1:k}\) be determined by the present reduced state alone?
-Suppose two experimental histories produce exactly the same \(\rho_S(t_k)\), while leaving behind different correlations between the system and its environment.
-The effect of an operation performed on the system at an earlier time may affect the environment, condition it on a measurement outcome, or store information in degrees of freedom that are no longer visible in \(\rho_S(t_k)\).
-The same current system state can then have different futures.
-In that situation, the question ``what state comes next?'' has omitted part of the experimental input: ``how did we reach the present state?''.
+To see where this picture can break down, let us revisit Eq.~\eqref{eq:channel-dilation-kraus}.
+There, the environment was initially in a fixed state and uncorrelated with the system.
+After their first interaction, however, the environment may itself have changed and developed correlations with the system.
+The subsequent evolution is then given by
+%
+\begin{equation}
+    \rho_S(t_{k+1})
+    = \operatorname{Tr}_E\!\left[
+        U_{k+1:k}\rho_{SE}(t_k)U_{k+1:k}^\dagger
+    \right].
+    \label{eq:correlated-joint-evolution}
+\end{equation}
+%
+Two experimental histories can therefore lead to exactly the same reduced state $\rho_S(t_k)$ while leaving behind different joint states $\rho_{SE}(t_k)$.
+As illustrated in Fig.~\ref{fig:process-memory-cartoon}(b), information retained by the environment can subsequently influence the system, leading to different reduced states at $t_{k+1}$ even under the same joint evolution.
+A single history-independent channel $\Phi_{k+1:k}$ can no longer describe both experiments~\cite{pollockOperationalMarkovCondition2018}.
 
-The natural remedy is to promote the history of interventions to an input of the dynamical description.
-Let \(\mathcal A_k\) denote the operation applied to the system at time \(t_k\), while the joint system--environment dynamics between consecutive times are described by \(\mathcal U_{k+1:k}\).
-Starting from a possibly correlated state \(\rho_{SE}(t_0)\), the final reduced state is
+A natural solution is to promote the history of interventions to an input of the dynamical description.
+Let $\mathcal B(\mathcal H_S)$ denote the space of operators on the system Hilbert space $\mathcal H_S$, and $\mathcal V_S=\mathcal L(\mathcal B(\mathcal H_S), \mathcal B(\mathcal H_S))$ the space of linear maps acting on these operators.
+Given a sequence of interventions $\mathcal A_k\in\mathcal V_S$ at times $t_k$, the \emph{process tensor} (also known as \emph{quantum comb}) is a multilinear map
+%
+\begin{equation}
+    \mathcal T_{n:0}:
+    \underbrace{\mathcal V_S\times\cdots\times\mathcal V_S}
+    _{n\ \mathrm{interventions}}
+    \longrightarrow \mathcal B(\mathcal H_S),
+    \qquad
+    (\mathcal A_{n-1},\ldots,\mathcal A_0)
+    \longmapsto \rho_S(t_n).
+    \label{eq:process-tensor-map}
+\end{equation}
+%
+For a possibly correlated initial state $\rho_{SE}(t_0)$ and joint system--environment propagators $\mathcal U_{k+1:k}$ between consecutive interventions, its action is defined by~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}
 %
 \begin{align}
-    \rho_S(t_n)
-    &= \operatorname{Tr}_E \Bigl[ \mathcal U_{n:n-1} (\mathcal A_{n-1}\otimes\mathcal I_E) \cdots \mathcal U_{1:0} (\mathcal A_0\otimes\mathcal I_E) [\rho_{SE}(t_0)] \Bigr] \nonumber\\
-    &=: \mathcal T_{n:0} \bigl[ \mathcal A_{n-1},\ldots,\mathcal A_0 \bigr].
+    \mathcal T_{n:0}
+    \bigl[\mathcal A_{n-1},\ldots,\mathcal A_0\bigr]
+    &= \operatorname{Tr}_E \Bigl[
+        \mathcal U_{n:n-1} (\mathcal A_{n-1}\otimes\mathcal I_E)
+        \cdots
+        \mathcal U_{1:0} (\mathcal A_0\otimes\mathcal I_E)
+        [\rho_{SE}(t_0)]
+    \Bigr].
     \label{eq:process-tensor-operational-definition}
 \end{align}
 %
-The process tensor \(\mathcal T_{n:0}\) is the higher-order map that remains after the initial joint state, the inaccessible environment, and all intermediate system--environment propagators have been absorbed into a single object~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
-A channel accepts a state and returns a state; a one-slot superchannel accepts an operation and returns a state or another operation.
-A process tensor (also commonly referred to as a quantum comb in the literature) is their multi-time extension: it accepts an ordered sequence of operations and returns the final state.
-If the final output is also measured or traced, the same object instead returns the associated probability or expectation value.
+Figure~\ref{fig:channel-to-multitime-process} illustrates how this generalises the familiar notion of a quantum channel.
+While a channel in panel (a) takes a system state as its input and returns another state, panel (b) shows the joint evolution of the system and its environment interspersed with operations on the system alone.
+Leaving these operations unspecified and tracing out the environment gives the process tensor in panel (c), with an open slot for each intervention.
+This higher-order map can now be contracted with different sequences of operations to obtain the corresponding final system states.
+For interventions associated with specific measurement outcomes, the resulting state is generally subnormalised, with its trace giving the joint probability of obtaining those outcomes.
+
 %
 \begin{figure}[t]
     \centering
@@ -136,9 +183,6 @@ If the final output is also measured or traced, the same object instead returns 
 \end{figure}
 %
 
-% Although it acts on operations rather than directly on states, a physical process tensor inherits three familiar structural properties from quantum mechanics~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
-% First, it is \emph{linear in every intervention}.
-A process tensor is a multilinear map from a sequence of system superoperators to a system density operator. \sg{add the mathematical definition of the spaces on both sides.}
 Although it acts on operations rather than directly on states, a physical process tensor inherits three familiar structural properties from quantum mechanics~\cite{pollockNonMarkovianQuantumProcesses2018,milzQuantumStochasticProcesses2021,GuideHigherOrderQuantum}.
 First, it is \emph{linear in every intervention}.
 If an operation at time \(t_k\) is chosen as a probabilistic mixture \(p\mathcal A_k+(1-p)\mathcal B_k\), then the resulting output is the same mixture of the outputs obtained from \(\mathcal A_k\) and \(\mathcal B_k\).
@@ -492,8 +536,13 @@ Fig.~\ref{fig:pt-ingredients-schematic} summarises how these ingredients combine
 \markedsubsection{\tocboth}{Builders to construct a \texttt{ProcessTensor}}
 \label{subsec:pt-builders}
 
-The ingredients of Sec.~\ref{subsec:pt-ingredients} can be assembled by two builders that return the same \code{ProcessTensor} representation.
-\code{Dense()} retains the complete environmental Liouville space and suits one mode, a small multimode bath, or an exact reference calculation; \code{ACE()} adds independent modes sequentially and compresses the temporal memory after each addition.
+% The ingredients of Sec.~\ref{subsec:pt-ingredients} can be assembled by two builders that return the same \code{ProcessTensor} representation.
+% \code{Dense()} retains the complete environmental Liouville space and suits one mode, a small multimode bath, or an exact reference calculation; \code{ACE()} adds independent modes sequentially and compresses the temporal memory after each addition.
+Having specified the physical ingredients in Sec.~\ref{subsec:pt-ingredients}, we now need to choose how to construct the corresponding process tensor.
+In \code{ProcessTensors.jl}, this choice of construction algorithm is specified through a \emph{builder}.
+The package currently provides two builders, \code{Dense()} and \code{ACE()}, both of which return the same \code{ProcessTensor} representation.
+\code{Dense()} retains the complete environmental Liouville space and is suited to a single mode, a small multimode bath, or an exact reference calculation.
+\code{ACE()} incorporates independent bath modes sequentially and compresses the temporal memory after each addition.
 
 For the one-spin environment introduced above, the complete joint Liouville space is still sufficiently small for the \code{Dense()} builder.
 To see what this method constructs, we return to the operational definition in Eq.~\eqref{eq:process-tensor-operational-definition}.
@@ -615,9 +664,10 @@ However, when the environment constructed in Sec.~\ref{subsec:pt-ingredients} is
     \label{eq:ace-independent-mode-decomposition}
 \end{equation}
 %
-This star-topology environment structure lets \code{ACE()} propagate each mode in its small Hilbert space, convert it to a closed influence PT-MPO, and absorb it sequentially without ever forming the full dense environmental operator.
+This star-topology structure of the environment, where individual bath modes don't couple directly to each other, lets \code{ACE()} propagate each mode independently in its small Hilbert space, convert it to a closed influence PT-MPO, and absorb it sequentially without ever forming the full dense environmental operator.
 
-% After joining mode \(m\), ACE compresses the temporal links by SVD:
+% Joining the influence of mode \(m\) with the accumulated influence of the previous \(m-1\) modes increases the temporal bond dimensions, since the resulting PT-MPO must now account for the memory of all \(m\) modes.
+% To prevent these bond dimensions from growing exponentially as more modes are added, ACE compresses the temporal bonds using singular value decomposition (SVD) after each joining step:
 % %
 % \begin{equation}
 %     \widetilde{\Upsilon}^{(m)}_{n:0}
@@ -625,34 +675,39 @@ This star-topology environment structure lets \code{ACE()} propagate each mode i
 %     \label{eq:ace-sequential-update}
 % \end{equation}
 % %
-% Here \(\star\) joins the accumulated and single-mode influences and \(\varepsilon\) (the \code{cutoff}) and \(\chi_{\max}\) (the \code{maxdim}) are the singular value threshold and maximum bond dimension, respectively.
-Joining the influence of mode \(m\) with the accumulated influence of the previous \(m-1\) modes increases the temporal bond dimensions, since the resulting PT-MPO must now account for the memory of all \(m\) modes.
-To prevent these bond dimensions from growing exponentially as more modes are added, ACE compresses the temporal bonds using singular value decomposition (SVD) after each joining step:
-%
-\begin{equation}
-    \widetilde{\Upsilon}^{(m)}_{n:0}
-    = \mathcal C_{\varepsilon,\chi_{\max}} \!\left[ \widetilde{\Upsilon}^{(m-1)}_{n:0} \star \Upsilon^{(m)}_{n:0} \right],
-    \label{eq:ace-sequential-update}
-\end{equation}
-%
-Here \(\star\) joins the accumulated and single-mode influences, while \(\mathcal C_{\varepsilon,\chi_{\max}}\) compresses the resulting PT-MPO by truncating the singular value spectrum along its temporal bonds.
-The truncation is controlled by the allowed truncation error \(\varepsilon\) (the \code{cutoff}) and the maximum retained bond dimension \(\chi_{\max}\) (the \code{maxdim}).
-The compressed PT-MPO then serves as the starting point for incorporating the next bath mode.
-When their generators do not commute, \code{combine_alg=Trotter{2}()} performs this join with symmetric second-order ordering.
-The map \(\mathcal C_{\varepsilon,\chi_{\max}}\) then compresses each temporal cut with
-%
-\begin{equation}
-    \sigma_j>\varepsilon\sigma_1, \qquad \chi_k\leq\chi_{\max}.
-    \label{eq:ace-relative-truncation}
-\end{equation}
-%
-Thus \(\chi_k\) labels an effective temporal state rather than the complete microscopic bath, and ACE is efficient when its dimension remains small.
-A more detailed derivation and applications of the ACE algorithm can be found in Refs.~\cite{cygorekSimulationOpenQuantum2022,cygorekACEGeneralpurposeNonMarkovian2024,lacroixTensorNetworkMethods2026}.
+% Here \(\star\) joins the accumulated and single-mode influences, while \(\mathcal C_{\varepsilon,\chi_{\max}}\) compresses the resulting PT-MPO by truncating the singular value spectrum along its temporal bonds.
+% The truncation is controlled by the allowed truncation error \(\varepsilon\) (the \code{cutoff}) and the maximum retained bond dimension \(\chi_{\max}\) (the \code{maxdim}).
+% The compressed PT-MPO then serves as the starting point for incorporating the next bath mode.
+% When their generators do not commute, \code{combine_alg=Trotter{2}()} performs this join with symmetric second-order ordering.
+% The map \(\mathcal C_{\varepsilon,\chi_{\max}}\) then compresses each temporal cut with
+% %
+% \begin{equation}
+%     \sigma_j>\varepsilon\sigma_1, \qquad \chi_k\leq\chi_{\max}.
+%     \label{eq:ace-relative-truncation}
+% \end{equation}
+% %
+% Thus \(\chi_k\) labels an effective temporal state rather than the complete microscopic bath, and ACE is efficient when its dimension remains small.
+% A more detailed derivation and applications of the ACE algorithm can be found in Refs.~\cite{cygorekSimulationOpenQuantum2022,cygorekACEGeneralpurposeNonMarkovian2024,lacroixTensorNetworkMethods2026}.
+Joining the influence of mode $m$ with the accumulated influence of the previous $m-1$ modes increases the temporal bond dimensions of the PT-MPO.
+Each temporal bond now has to carry information about the past interactions of the system with all $m$ bath modes.
+Fortunately, much of this information can often be represented using a smaller number of effective memory states.
+ACE exploits this by compressing the temporal bonds using singular value decomposition (SVD) as each mode is incorporated.
 
-Two compression schedules are available.
-The default \code{:canonzip} first joins a complete mode without truncation, canonicalises towards the final time, and performs a right-to-left relative-SVD sweep, allowing the retained basis to see the mode over the full interval.
-\code{:zipup_cpp} truncates during the forward join before a backward sweep, reducing intermediate sizes for long chains or tight memory budgets at the cost of greater cutoff sensitivity.
-Tree-like joining is another ACE strategy~\cite{TreelikeProcessTensor}, but is not implemented here.
+Two parameters control this compression.
+The \code{cutoff} ($\varepsilon$) sets the threshold for discarding singular values relative to the largest singular value at each decomposition, while \code{maxdim} ($\chi_{\max}$) places an upper bound on the number of singular values retained.
+The resulting compressed PT-MPO serves as the starting point for incorporating the next bath mode.
+When the mode generators do not commute, \code{combine_alg=Trotter{2}()} combines their influences using a symmetric second-order splitting.
+We illustrate the sequential construction and compression of the PT-MPO in Appendix~\ref{app:sequential-ace}.
+Further details and applications of ACE can be found in Refs.~\cite{cygorekSimulationOpenQuantum2022,cygorekACEGeneralpurposeNonMarkovian2024,lacroixTensorNetworkMethods2026}.
+
+% Two compression schedules are available.
+% The default \code{:canonzip} first joins a complete mode without truncation, canonicalises towards the final time, and performs a right-to-left relative-SVD sweep, allowing the retained basis to see the mode over the full interval.
+% \code{:zipup_cpp} truncates during the forward join before a backward sweep, reducing intermediate sizes for long chains or tight memory budgets at the cost of greater cutoff sensitivity.
+% Tree-like joining is another ACE strategy~\cite{TreelikeProcessTensor}, but is not implemented here.
+The two compression schedules available in \code{ACE()} differ in when the temporal bonds are truncated.
+While \code{:zipup_cpp} truncates each temporal bond as the corresponding time blocks are joined, the default \code{:canonzip} first joins the entire PT-MPO and brings it into canonical form.
+It then truncates each temporal bond as the orthogonality centre is moved along the chain.
+We discuss the two schedules in Appendix~\ref{app:sequential-ace} and compare their accuracy and computational cost in Sec.~\ref{subsec:ace-compressors}.
 
 For a vector \code{modes} whose elements were constructed as in the preceding subsection, the many-mode process is built with
 %
@@ -677,7 +732,6 @@ pt_ace = build_process_tensor(
 )
 \end{juliacode}
 %
-
 The cutoff is a convergence parameter, not a target observable accuracy: increasing it discards more directions, while a smaller \code{maxdim} may force truncation above the cutoff.
 Because generic SVD truncation need not preserve complete positivity or causal normalisation, aggressive compression can cause trace drift, small negative eigenvalues, or unstable observables.
 Convergence therefore requires smaller cutoffs and larger caps while monitoring trace, Hermiticity, minimum eigenvalue, and target observables.

@@ -5,20 +5,27 @@
   \definecolor{PTBlochVec}{HTML}{1D50C4}
   \definecolor{PTSpin}{HTML}{E36A5C}
   \definecolor{PTBoson}{HTML}{B78AE3}
+  % Pastel strip between each double border.
+  \colorlet{PTIngSys}{PTState}
+  \colorlet{PTIngBath}{PTOutput}
+  \colorlet{PTIngEnv}{PTInstrument}
+  \colorlet{PTIngTime}{PTUnitaryFill}
 
   \tikzset{
     ingred box/.style={
       draw=black,
       line width=0.75pt,
       double,
-      double distance=1.25pt,
+      double distance=2.15pt,
       rounded corners=2.4pt,
       inner sep=2.7mm,
       fill=none,
     },
     time box/.style={
       draw=black,
-      line width=0.85pt,
+      line width=0.75pt,
+      double=PTIngTime,
+      double distance=2.15pt,
       rounded corners=2.4pt,
       inner xsep=3.4mm,
       inner ysep=2.6mm,
@@ -151,14 +158,14 @@
   \IngQubit{(sys-q.center)}
   \IngSpin{(sys-s.center)}
   \IngBoson{(sys-b.center)}
-  \node[ingred box, fit=(sys-lab)(sys-q)(sys-s)(sys-b)] (sys) {};
+  \node[ingred box, double=PTIngSys, fit=(sys-lab)(sys-q)(sys-s)(sys-b)] (sys) {};
 
   % ---- Bath modes ----------------------------------------------------------
   \node[icon slot] (bm-box-l) at (0.20,0.15) {};
   \node[icon slot] (bm-box-r) at (2.80,0.15) {};
   \node[box title, above=1.8mm] (bath-lab)
     at ($(bm-box-l.north)!0.5!(bm-box-r.north)$) {Bath modes};
-  \node[ingred box, fit=(bath-lab)(bm-box-l)(bm-box-r)] (bath) {};
+  \node[ingred box, double=PTIngBath, fit=(bath-lab)(bm-box-l)(bm-box-r)] (bath) {};
   % Three equal gaps: edge--mode, mode--mode, mode--edge (11mm icon slots).
   \path let
     \p1 = (bath.west),
@@ -199,7 +206,7 @@
   \node[box sub, below=1.2pt] (spinbath-lab) at (spinbath.south) {Spin bath};
 
   \node[box title, above=2.8mm] (env-lab) at (spinbath.north) {Environment};
-  \node[ingred box, fit=(env-lab)(spinbath)(bosonbath)(spinbath-lab)(bosonbath-lab)] (env) {};
+  \node[ingred box, double=PTIngEnv, fit=(env-lab)(spinbath)(bosonbath)(spinbath-lab)(bosonbath-lab)] (env) {};
 
   % ---- PT-MPO comb: right of Environment, bottoms aligned ------------------
   \path let
@@ -225,40 +232,47 @@
     }
     \node[box title, anchor=south east] (ptlab)
       at ([xshift=1.7mm, yshift=1.4mm]ing-Q-0.north east) {PT-MPO};
-    \coordinate (pt-in) at ([xshift=-2.2mm]ing-Q-2.west);
-    \coordinate (pt-top) at ([yshift=3.0mm]ing-Q-1.north);
-    \coordinate (pt-aim-sys) at ([yshift=3.0mm]ing-Q-2.north);
+    % Trio centred on the core: time on top, system in the middle,
+    % environment below. Tips stop short of the double wires.
+    \coordinate (pt-face) at (ing-Q-2.west);
+    \coordinate (pt-in-sys)  at ([xshift=-3.2mm]pt-face);
+    \coordinate (pt-in-time) at ([yshift=2.15mm]pt-in-sys);
+    \coordinate (pt-in-env)  at ([yshift=-2.15mm]pt-in-sys);
     \coordinate (pt-right) at (ing-Q-0.east);
   \end{scope}
 
-  % ---- Time discretisation: east = Q^{[1]} core, north = Environment ------
+  % ---- Time discretisation: original place, above the right of the PT -----
   \node[time box, anchor=north east] (time) at (pt-right |- env.north) {%
     \textbf{\normalsize Time discretisation}\\[-0.08em]
     {\small\texttt{dt}, \texttt{nsteps}}%
   };
 
-  % ---- Flow arrows (drawn after the PT is in place) -----------------------
+  % ---- Flow arrows ---------------------------------------------------------
+  % The system arrow leaves the right edge halfway between the system
+  % and environment tops, then drops into the middle lane past the
+  % environment. Time is the top entry.
+  \coordinate (env-jog)  at ([xshift=2.2mm]env.east);
+  \coordinate (sys-run)  at ([xshift=4.6mm]env.east);
+  \coordinate (time-run) at ([xshift=3.2mm]sys-run);
+  \tikzset{
+    into pt/.style={
+      flow,
+      rounded corners=0.55mm,
+      -{Stealth[length=1.9mm, width=1.35mm]},
+    },
+  }
   \path let
-    \p1 = (sys.east),
-    \p2 = (bath.east),
-    \p3 = (env.west),
-    \p4 = (env.east),
-    \p5 = (env.north),
-    \p6 = (time.west),
-    \p7 = (time.south),
-    \p8 = (pt-aim-sys)
+    \p1 = (bath.east),
+    \p2 = (env.west)
   in
-    coordinate (bath-turn) at ({0.5*(\x2+\x3)},\y2)
-    coordinate (sys-elbow) at ({0.5*(\x1+\x3)},\y1)
-    coordinate (sys-over) at ({0.5*(\x1+\x3)},\y5+3.8mm)
-    coordinate (gap-top) at (\x6-5.8mm,\y5+3.8mm)
-    coordinate (sys-low) at (\x6-5.8mm,\y7-4.6mm)
-    coordinate (sys-run) at (\x8,\y7-4.6mm)
-    coordinate (env-run) at (\x4+7.2mm,\y4);
+    coordinate (bath-turn) at ({0.5*(\x1+\x2)},\y1);
   \draw[flow] (bath.east) -- (bath-turn) |- (env.west);
-  \draw[flow] (env.east) -- (env-run) |- (pt-in);
-  \draw[flow]
-    (sys.east) -- (sys-elbow) -- (sys-over) -- (gap-top)
-    -- (sys-low) -- (sys-run) -- (pt-aim-sys);
-  \draw[flow] (pt-top |- time.south) -- (pt-top);
+  \draw[into pt] (env.east) -- (env-jog) -- (env-jog |- pt-in-env) -- (pt-in-env);
+  \draw[into pt]
+    (time.west) -- (time.west -| time-run) -- (time-run |- pt-in-time) -- (pt-in-time);
+  \path (sys.north) -- (env.north) coordinate[midway] (sys-clear);
+  \coordinate (sys-out) at (sys.east |- sys-clear);
+  \draw[into pt]
+    (sys-out) -- (sys-out -| sys-run)
+    -- (sys-run |- pt-in-sys) -- (pt-in-sys);
 \end{tikzpicture}
