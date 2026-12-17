@@ -15,28 +15,36 @@ We use \code{Paanini}, an AMD Ryzen Threadripper 7980X workstation with 64 physi
 Our validation model is a single spin coupled to four independent bath spins,
 %
 \begin{equation}
-    H=S_x^{(S)}+\sum_{m=1}^{4}
+    H=\Omega S_x^{(S)}+\sum_{m=1}^{4}
     \left[\omega_m S_x^{(B_m)}
-    +g_m S_z^{(B_m)}S_z^{(S)}\right],
-    \quad \omega_m=0.5+0.1m,\quad g_m=0.2+0.3m ,
+    +\frac{g_m}{\hbar}S_z^{(B_m)}S_z^{(S)}\right],
     \label{eq:ace-validation-hamiltonian}
 \end{equation}
 %
-with \(\hbar=1\), \(S_\alpha=\sigma_\alpha/2\), and all spins initially in \(\lvert\uparrow\rangle\).
-The joint Hilbert space has dimension \(2^5=32\), allowing direct diagonalisation without timestep discretisation to provide the reference trajectory.
+where \(\Omega\) is the system precession frequency and \(S_\alpha=\hbar\sigma_\alpha/2\).
+We initialise all spins in \(\lvert\uparrow\rangle\) and set the bath frequencies and couplings to
+%
+\begin{equation*}
+    \frac{\omega_m}{\Omega}=0.5+0.1m,
+    \qquad
+    \frac{g_m}{\Omega}=0.2+0.3m.
+\end{equation*}
+%
+The joint Hilbert space has dimension \(2^5=32\), so we can obtain the reference trajectory by direct diagonalisation without discretising time.
 
 %
 \begin{figure*}[h]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/ace_correctness.pdf}
     \caption{\textbf{Correctness and propagation errors for the four-mode spin bath.}
-    Panel (a) shows the system-spin observable $\langle\sigma_y(t)\rangle$ from direct ED, uncompressed \code{Dense()}, and \code{ACE()} for three different $\Delta t$ values; panel (b) shows their absolute errors relative to ED.
-    Panels (c,d) compare first- and second-order system and mode-combination splittings at fixed $\Delta t$.}
+    Panel (a) shows the system-spin observable $\langle\sigma_y(t)\rangle$ from direct ED, uncompressed \code{Dense()}, and \code{ACE()} for \(\Omega\Delta t=0.20,0.10,0.05\); panel (b) shows their absolute errors relative to ED.
+    Panels (c,d) compare first- and second-order system and mode-combination splittings at fixed \(\Omega\Delta t=0.10\).
+    All trajectories end at \(\Omega t_{\mathrm f}=6\).}
     \label{fig:ace-correctness}
 \end{figure*}
 %
 
-Figure~\ref{fig:ace-correctness} compares direct system--environment evolution with uncompressed \code{Dense()} and compressed \code{ACE()} process tensors for $\Delta t=0.20$, $0.10$, and $0.05$.
+Figure~\ref{fig:ace-correctness} compares direct system--environment evolution with uncompressed \code{Dense()} and compressed \code{ACE()} process tensors for \(\Omega\Delta t=0.20,0.10,0.05\).
 The plotted observable is the transverse system-spin polarisation $\langle\sigma_y(t)\rangle$, evaluated from the reduced state as $\operatorname{Tr}[\sigma_y\rho_S(t)]$.
 The compressed tensors are constructed with \code{ACE(cutoff=1e-12, compression=:canonzip)}.
 We define
@@ -49,10 +57,10 @@ We define
 \end{equation}
 %
 In panel (a), the \code{Dense()} and \code{ACE()} trajectories lie on top of one another and closely follow the discretisation-free ED result.
-Panel (b) resolves the remaining timestep error: the error curves shift systematically downward as $\Delta t$ is reduced from $0.20$ to $0.10$ and then to $0.05$.
+Panel (b) resolves the remaining timestep error: the error curves shift systematically downward as \(\Omega\Delta t\) is reduced from $0.20$ to $0.10$ and then to $0.05$.
 The near coincidence of the \code{Dense()} and \code{ACE()} errors at each timestep shows that compression at the stated cutoff adds no visible error on this scale; the observed convergence towards ED is instead controlled by the time discretisation and propagation splitting.
 
-At fixed $\Delta t=0.10$, panels (c) and (d) separate the two Trotter choices made during an ACE construction.
+At fixed \(\Omega\Delta t=0.10\), panels (c) and (d) separate the two Trotter choices made during an ACE construction.
 The labels S1 and S2 refer to the system--environment splitting in Eq.~\eqref{eq:system-bath-splitting}: S1 applies the environmental and free-system maps in an asymmetric first-order sequence, whereas S2 places half of the free-system evolution on either side of the environmental map to give the symmetric second-order sequence.
 The labels M1 and M2 make the analogous distinction when the independently propagated mode influences of Eq.~\eqref{eq:ace-independent-mode-decomposition} are combined: M1 joins them in a first-order ordered product, while M2 uses a symmetric second-order composition before the SVD compression in Eq.~\eqref{eq:ace-sequential-update}.
 For this particular four-spin bath, the mode generators commute, so changing M1 to M2 leaves the result unchanged; the visible improvement comes from replacing S1 by S2.
@@ -67,24 +75,18 @@ In general, the error in an observable will stem from four sources:
     +\varepsilon_{\rm SVD}.
 \end{equation}
 %
-Here \(\varepsilon_{\Delta t}\) is the finite-timestep propagation error, \(\varepsilon_{\rm sys}\) and \(\varepsilon_{\rm mode}\) arise from the system--environment and intermode Trotter splittings, and \(\varepsilon_{\rm SVD}\) is introduced by SVD truncation.
+Here \(\varepsilon_{\Delta t}\) denotes the finite-timestep propagation error and \(\varepsilon_{\rm SVD}\) the SVD truncation error.
+The terms \(\varepsilon_{\rm sys}\) and \(\varepsilon_{\rm mode}\) arise from the system--environment and intermode Trotter splittings, respectively.
 For the commuting mode generators used here, \(\varepsilon_{\rm mode}=0\); the observed deviation from ED is therefore set by the remaining contributions, dominated in this converged calculation by the timestep.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Temporal bond dimensions and compressibility}
 \label{subsec:ace-bond-dimensions}
 
-For the temporal-bond study, we use the unpolarised central-spin model
-%
-\begin{equation}
-    H=\frac{J}{N}\sum_{k=1}^{N}
-    (S_xs_k^x+S_ys_k^y+S_zs_k^z),\qquad H_S=H_{B_k}=0 ,
-    \label{eq:ace-central-spin}
-\end{equation}
-%
-with the system initially along \(+x\) and independently sampled pure bath-spin states, uniform on the Bloch sphere.
+For the temporal-bond study, we use the central-spin Hamiltonian of Eq.~\eqref{eq:central-spin-hamiltonian} in Sec.~\ref{subsec:workflow-central-spin}, but with an unpolarised bath.
+The system starts along \(+x\), and we sample the pure bath-spin states independently and uniformly on the Bloch sphere.
 A single archived \code{Random.Xoshiro(20260905)} realisation defines the bath orientations for every run.
-The sweep uses \(N=50\), \(T=21\), \(\Delta t\in\{1.5,0.5,0.2,0.1,0.05\}\), and \(\epsilon_{\rm SVD}\in\{10^{-6},10^{-8},10^{-10},10^{-12}\}\).
+The sweep uses \(N=50\), \(Jt_{\mathrm f}/\hbar=21\), \(J\Delta t/\hbar\in\{1.5,0.5,0.2,0.1,0.05\}\), and \(\epsilon_{\rm SVD}\in\{10^{-6},10^{-8},10^{-10},10^{-12}\}\).
 
 Each internal bond \(\chi_k\) of a PT-MPO crosses the temporal cut at \(t_k=k\Delta t\).
 Its dimension \(D_k=\dim(\chi_k)\) counts the effective memory states needed to transmit the influence of the history before that cut to interventions made afterwards.
@@ -94,15 +96,15 @@ Inspecting \(D_k\) along the time direction therefore shows where the environmen
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/ace_temporal_bonds.pdf}
-    \caption{Temporal compressibility of the unpolarised central-spin process tensor.
-    (a) Internal bond dimensions along the temporal MPO for several relative cutoffs.
+    \caption{\textbf{Temporal compressibility of the unpolarised central-spin process tensor.}
+    (a) Internal bond dimensions along the temporal MPO for several relative cutoffs at \(J\Delta t/\hbar=0.10\).
     (b) Maximum internal bond dimension versus timestep and cutoff.
     Open symbols indicate runs limited by \code{maxdim}; the bath realisation is fixed across all points.}
     \label{fig:ace-bonds}
 \end{figure}
 %
 
-Figure~\ref{fig:ace-bonds} applies this diagnostic to the unpolarised central-spin model in Eq.~\eqref{eq:ace-central-spin}.
+Figure~\ref{fig:ace-bonds} applies this diagnostic to the central-spin model of Eq.~\eqref{eq:central-spin-hamiltonian} with the unpolarised bath.
 Panel (a) follows \(D_k\) across all internal time legs.
 Tightening the relative SVD cutoff retains weaker singular directions at every cut, so the temporal memory spaces become larger and the bond profile rises.
 This is the expected accuracy--cost trade-off: a tighter cutoff preserves more channels through which past system--bath correlations can affect the future.
@@ -123,42 +125,57 @@ For smaller \(\Delta t\), each individual step is closer to the identity and typ
 \subsection{Compression schedules and accuracy--cost trade-offs}
 \label{subsec:ace-compressors}
 
-The central-spin scaling below uses the model of Eq.~\eqref{eq:ace-central-spin}, while the cutoff-versus-error comparison additionally uses a heterogeneous eight-spin environment.
-The package currently provides \code{:zipup_cpp} and \code{:canonzip} compression schedules.
-The former follows the C++ ACE join order: truncation is applied during the forward join and the resulting chain is swept backward.
-The latter forms the complete mode join, canonicalises towards the final time, and performs a relative SVD sweep from right to left.
-Both use the same cutoff and \code{maxdim}; only the schedule differs.
+The stage at which we truncate the temporal bonds during an ACE construction can affect both its accuracy and computational cost.
+The relative merits of canonicalising before truncation and truncating during the forward zip-up sweep were discussed in Referee Report~1 and the accompanying author response to the SciPost submission of the original ACE toolkit~\cite{SciPostReport9135}.
+\code{ProcessTensors.jl} provides both compression schedules.
+The first, \code{:zipup_cpp}, follows the C++ ACE join order, truncating during the forward join and sweeping the resulting chain backward.
+The second, \code{:canonzip}, forms the complete mode join, canonicalises towards the final time, and performs a relative SVD truncation sweep from right to left.
+For each comparison, we keep the cutoff and \code{maxdim} fixed and vary only the compression schedule.
 
+For the scaling benchmark in Fig.~\ref{fig:ace-compressors}(a)--(c), we use the unpolarised central-spin model of Sec.~\ref{subsec:ace-bond-dimensions}, with $J\Delta t/\hbar=0.05$ and $Jt_{\mathrm f}/\hbar=4$.
+As the bath grows, \code{:zipup_cpp} generally requires less time and memory than \code{:canonzip}, despite both producing PT-MPOs of comparable bond dimensions.
+To assess the accuracy of the two schedules, we consider a bath of eight spins with different precession frequencies, coupling strengths, and coupling axes.\footnote{
+The Hamiltonian is
+$H=\Omega(0.45S_x+0.20S_z)
++\sum_{k=1}^{8}[\omega_k s_k^x+(g_k/\hbar)S_{\alpha_k}s_k^{\alpha_k}]$,
+where $\alpha_k\in\{x,y,z\}$ and $\Omega$ sets the frequency scale.
+The system is initially polarised along $+x$ and evolved over eight timesteps of $\Omega\Delta t=0.1$.
+The individual bath parameters and initial states are specified in \code{ace_compression_common.jl}.}
+We quantify the maximum deviation of the reduced-state trajectory from a reference obtained using \code{:canonzip} with a cutoff of $10^{-13}$,
 %
-\begin{figure*}[h]
+\begin{equation}
+    \varepsilon_\rho
+    = \max_k \left\|
+        \rho(t_k)-\rho_{\mathrm{ref}}(t_k)
+      \right\|_{\mathrm F},
+    \label{eq:ace-compression-error}
+\end{equation}
+%
+where $\|\cdot\|_{\mathrm F}$ denotes the Frobenius norm.
+Panels (d) and (e) show that, at each matched cutoff, \code{:canonzip} produces a smaller trajectory error at the expense of additional runtime and memory.
+
+Panel (f) examines how the computational workload affects the benefits of multithreading the SVDs during compression.
+We consider two instances of PT-MPO construction with substantially different SVD matrix sizes.
+The first uses five fully polarised bath spins of Eq.~\eqref{eq:central-spin-hamiltonian}, with $J\Delta t/\hbar=0.1$, $200$ timesteps, cutoff $10^{-10}$, and $\chi_{\max}=28$.
+The second uses eight modes of the Lorentzian bosonic bath of Eq.~\eqref{eq:ace-lorentzian}, each retaining five Fock levels, with $\Omega\Delta t=0.1$, $60$ timesteps, cutoff $10^{-8}$, and $\chi_{\max}\simeq50$.
+ITensors uses LAPACK's divide-and-conquer \code{gesdd} routine for these decompositions.
+The larger local Hilbert spaces and temporal bond dimensions in the second example lead to larger SVD matrices, for which increasing the number of BLAS threads substantially reduces the construction time.
+In the first example, the smaller SVDs provide little computational work to offset the overhead of parallelisation.
+%
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/ace_compression.pdf}
-    \caption{Comparison of the two ACE compression schedules.
-    Panels (a)--(c) show median build time, total allocated memory, and maximum temporal bond dimension of the two compression schedules for the unpolarised central-spin scaling, benchmarked over seven samples.
-    Panels (d)--(e) show trajectory error relative to a tightly converged reference.
-    Panel (f) shows one benchmarked build per BLAS thread count for fixed spin (easy) and bosonic (hard) process tensors.}
+    \caption[Comparison of the two ACE compression schedules.]{
+    \textbf{Comparison of the two ACE compression schedules.}
+    (a)--(c) Median construction time, allocated memory, and maximum temporal bond dimension as a function of the number of bath spins, benchmarked over seven samples.
+    (d)--(e) Maximum trajectory error versus construction time and allocated memory for different SVD cutoffs.
+    (f) Construction time as a function of the number of BLAS threads for a five-spin bath and an eight-mode bosonic bath.}
     \label{fig:ace-compressors}
 \end{figure*}
 %
 
-Figure~\ref{fig:ace-compressors} compares these schedules.
-Panels (a) and (b) show that \code{:zipup_cpp} is consistently faster and allocates less memory than \code{:canonzip} as the spin bath grows.
-This saving does not come from retaining a smaller final PT-MPO: panel (c) shows comparable bond dimensions, with \code{:canonzip} sometimes reaching a slightly smaller \(\chi_{\max}\).
-The benefit of canonicalisation is clearest in panels (d) and (e).
-At each matched cutoff, \code{:canonzip} produces the smaller trajectory error, so it is the more accurate compression schedule for a fixed truncation threshold, but that accuracy comes at the cost of greater runtime and memory allocation.
-
-Panel (f) isolates parallelism that can be used inside the SVDs by varying the BLAS thread count.
-ITensors uses LAPACK's divide-and-conquer \code{gesdd} routine for these decompositions, so users can accelerate sufficiently large ACE builds through a multithreaded BLAS/LAPACK backend.
-The ``easy'' case is a five-mode polarised spin bath with local Hilbert dimension \(2\), \(200\) time steps, cutoff \(10^{-10}\), and \(\chi_{\max}=28\).
-The ``hard'' case is an eight-mode Lorentzian bosonic bath with local dimension \(5\), \(60\) time steps, cutoff \(10^{-8}\), and \(\chi_{\max}\simeq50\).
-Its larger mode indices and temporal bonds produce much larger SVD matrices, making the build more expensive while exposing enough dense linear-algebra work for effective BLAS parallelism.
-For the smaller spin problem, the SVD matrices are too small to pay for the overhead of thread startup, scheduling, and synchronization, so additional BLAS threads provide little benefit and can even increase runtime.
-In the bosonic case, large SVDs dominate the build, and their BLAS kernels contain sufficient parallel work to produce substantial speedup.
-
-The relative merits of canonicalising before truncation and truncating during the forward zip-up sweep were raised in Referee Report~1 and the accompanying author response in the SciPost submission thread~\cite{SciPostReport9135}.
-The referee argued that canonicalising before truncation makes each SVD locally optimal, while the authors defended forward truncation as a substantially faster approximation that remains accurate in practice.
-Our results in Fig.~\ref{fig:ace-compressors} indeed show a trade-off rather than a universally superior schedule: \code{:canonzip} is more accurate at a fixed cutoff, whereas \code{:zipup_cpp} is faster and uses less memory.
-A tighter zip-up cutoff can recover the required accuracy, so the appropriate choice depends on the available memory and target error.
+For practical calculations, a tighter cutoff with \code{:zipup_cpp} can recover accuracy lost during the forward truncation.
+The choice of compression schedule and cutoff therefore depends on the desired accuracy and the available computational resources.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Benchmark against the original C++ ACE toolkit}
@@ -171,22 +188,41 @@ Both implementations use one application thread and one BLAS/OpenMP thread, with
 Julia timings cover the warmed builder call; C++ timings cover the executable with propagation disabled, including setup and PT-file output.
 Full software versions, compiler flags, and run parameters are recorded with the benchmark scripts in the \code{benchmark/} directory of the main repository.
 
-The benchmark covers fully polarised, partially polarised, and unpolarised central-spin baths, together with a Lorentzian spin--boson bath,
+The central-spin comparison covers fully polarised, partially polarised, and unpolarised baths.
+All three cases use \(J=1\,\mathrm{meV}\), \(\Delta t=0.1\,\mathrm{ps}\), and \(t_{\mathrm f}=20\,\mathrm{ps}\).
+In Julia, we divide the Hamiltonian coefficients in \(\mathrm{meV}\) by \(\hbar=0.658\,\mathrm{meV\,ps}\) to obtain the coefficients of \(H/\hbar\) in \(\mathrm{ps}^{-1}\).
+
+For the spin--boson benchmark, we consider a two-level system
+with $H_S=\hbar\Omega\sigma_x/2$ coupled to a bath of
+harmonic oscillators,
+%
+\begin{equation}
+    H_E=\sum_k\hbar\omega_k b_k^\dagger b_k,
+    \qquad
+    H_{SE}=\hbar P_\uparrow\sum_k
+    \left[g_k(b_k+b_k^\dagger)
+    +\frac{g_k^2}{\omega_k}\right],
+    \label{eq:ace-spin-boson-hamiltonian}
+\end{equation}
+%
+where $P_\uparrow=\lvert\uparrow\rangle\langle\uparrow\rvert$ and the last term compensates for the energy shift induced by the coupling.
+The coupling frequencies $g_k=\sqrt{J(\omega_k)\Delta\omega}$ are obtained by discretising the Lorentzian spectral density.
 %
 \begin{equation}
     J(\omega)=\frac{C}{\pi}\frac{\gamma}{(\omega-\omega_c)^2+\gamma^2},
-    \qquad \omega_c=\Omega,\quad\gamma=0.1\Omega ,
+    \qquad \omega_c=\Omega,\quad\gamma=0.1\Omega .
     \label{eq:ace-lorentzian}
 \end{equation}
 %
-with \(C/\Omega^2=0.2\), \(M=5\), \(\Omega T=8\), \(\Omega\Delta t=0.1\), and \(k_BT/\Omega\in\{0,0.5,1,3\}\).
+We discretise the frequency interval $[0,7.5\Omega]$ into $N$ modes, retaining $M=5$ Fock levels per mode.
+We use $C/\Omega^2=0.2$, $\Omega t_{\mathrm f}=8$, $\Omega\Delta t=0.1$, and temperatures $k_{\mathrm B}T/(\hbar\Omega)\in\{0,0.5,1,3\}$.
 Both implementations use the same timestep, final time, bath discretisation, relative cutoff, second-order propagation choice, and bath realisation.
 For the partially polarised and unpolarised central-spin cases, the bath-spin orientations generated by C++ are read back and supplied directly to our Julia constructors.
 %
-\begin{figure*}[h]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/julia_vs_cpp.pdf}
-    \caption{Runtime and maximum PT-MPO bond dimension for (a) central-spin baths at three polarisations and (b) Lorentzian spin--boson baths at four temperatures.
+    \caption{\textbf{Runtime and maximum PT-MPO bond dimension comparison between \code{ProcessTensors.jl} and the C++ ACE toolkit.} (a) central-spin baths at three polarisations and (b) Lorentzian spin--boson baths at four temperatures.
     Filled symbols denote Julia and open symbols denote C++; labels indicate the number \(N\) of bath modes.}
     \label{fig:ace-cpp}
 \end{figure*}

@@ -27,6 +27,8 @@ A central spin-$1/2$, $\mathbf S$, interacts isotropically with $N$ noninteracti
     \label{eq:central-spin-hamiltonian}
 \end{equation}
 %
+We use a timestep \(J\Delta t/\hbar=0.01\) and evolve to \(Jt_{\mathrm f}/\hbar=20\).
+%
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{figures/central_spin.pdf}
@@ -35,7 +37,8 @@ A central spin-$1/2$, $\mathbf S$, interacts isotropically with $N$ noninteracti
         Reduced dynamics of the system spin coupled to a finite number of bath spins.
         Finite baths of the model in Eq.~\eqref{eq:central-spin-hamiltonian} approach the analytical $N\rightarrow\infty$ precession in Eq.~\eqref{eq:central-spin-limit} as $N$ increases.
         \textbf{Lower panel: deviation from the exact finite-$N$ result.}
-        The solid curves are $\Delta S_x=\lvert\langle S_x\rangle-\langle S_x\rangle_{\mathrm{exact}}\rvert$, dashed curves show $\Delta_{\mathrm{tr}}=\lvert\operatorname{Tr}\rho-1\rvert$, and dotted curves show $\Delta_{\mathrm H}=\lVert\rho-\rho^\dagger\rVert/\lVert\rho\rVert$
+        The solid curves show the dimensionless spin error \(\Delta S_x=\lvert\langle S_x\rangle-\langle S_x\rangle_{\mathrm{exact}}\rvert/\hbar\).
+        Dashed curves show $\Delta_{\mathrm{tr}}=\lvert\operatorname{Tr}\rho-1\rvert$, and dotted curves show $\Delta_{\mathrm H}=\lVert\rho-\rho^\dagger\rVert/\lVert\rho\rVert$.
     }
     \label{fig:workflow-central-spin}
 \end{figure}
@@ -103,16 +106,23 @@ This choice is also motivated by recent studies of temporally correlated circuit
 The qubit is coupled through $Z$ to a thermal bosonic environment described by the pure-dephasing spin--boson model,
 %
 \begin{equation}
-    H_E=\sum_k\omega_k b_k^\dagger b_k,
+    H_E=\sum_k\hbar\omega_k b_k^\dagger b_k,
     \qquad
-    H_{SE}=Z\sum_k \sqrt{J(\omega_k)}(b_k+b_k^\dagger),
-    \qquad
-    J(\omega_k)=2\alpha\omega_k e^{-\omega_k/\omega_c},
+    H_{SE}=\hbar Z\sum_k g_k(b_k+b_k^\dagger),
     \label{eq:ramsey-spin-boson}
 \end{equation}
 %
 which is a standard model of structured dephasing noise~\cite{leggettDynamicsDissipativeTwostate1987}. 
-The continuum is discretised into thermal oscillator modes and compressed once with \code{ACE()}. 
+We discretise the Ohmic spectral density into frequency bins of width \(\Delta\omega\), with
+%
+\begin{equation}
+    J(\omega)=2\alpha\omega e^{-\omega/\omega_c},
+    \qquad
+    g_k=\sqrt{J(\omega_k)\Delta\omega}.
+\end{equation}
+%
+For the Ramsey protocol, we use \(\alpha=0.20\) and \(\omega_{\max}/\omega_c=5\), with four bosonic modes and three Fock levels per mode.
+We initialise the modes at \(k_{\mathrm B}T/(\hbar\omega_c)=0.625\) and construct the process tensor once with \code{ACE()} at \(\omega_c\Delta t=0.6\).
 
 The experimental protocol performed on the qubit is as follows: the qubit is initially prepared in $\rho_{\mathrm r}=|+\rangle_x\langle+|$, evolves for a fixed Ramsey time, and is read out with the POVM
 %
@@ -212,7 +222,7 @@ Thus, this is an operational signature of non-Markovianity.
         \textbf{(a)~Timeline of the Ramsey readout protocol.}
         Three repeated readouts of the thermally dephasing qubit in Eq.~\eqref{eq:ramsey-spin-boson}, each followed by the same active reset, Eq.~\eqref{eq:ramsey-measure-reset}.
         % The time exposed to the environment between each prepare and measure is the same for all three readouts.
-        The readouts at $t=0.6,1.2,1.8$ follow equal exposure intervals.
+        The readouts at \(\omega_c t=2.4,4.8,7.2\) follow equal exposure intervals.
         The green fill between the PT and QUBIT lines depicts constant interaction between them.
         \textbf{(b)~Outcome-record probabilities $p(x_1,x_2,x_3)$.}
         For some three-shot records, the process tensor probabilities do not coincide with the products of the single-round marginals, indicating correlations between successive readouts.
@@ -231,15 +241,16 @@ PT-MPO calculations of such correlations have been developed for strongly couple
 We take a minimal two-spin analogue so that every result can also easily be checked against direct joint evolution,
 %
 \begin{equation}
-    H_S=S_x,
+    H_S=\Omega S_x,
     \qquad
-    H_E=S_x,
+    H_E=\Omega s_x,
     \qquad
-    H_{SE}=S_z\otimes S_z,
+    H_{SE}=\frac{\Omega}{\hbar}S_z\otimes s_z,
     \label{eq:correlation-spin-model}
 \end{equation}
 %
-with the system initially in $|\!\downarrow\rangle$ and the environment in $|\!\uparrow\rangle$.
+where \(\Omega\) is the common precession frequency of the system spin \(\mathbf S\) and the bath spin \(\mathbf s\).
+The system starts in $|\!\downarrow\rangle$ and the environment in $|\!\uparrow\rangle$.
 
 For $t_2\geq t_1$, the ordered correlation is
 %
@@ -258,6 +269,7 @@ For $t_2\geq t_1$, the ordered correlation is
     \includegraphics[width=\linewidth]{figures/multitime_correlations.pdf}
     \caption{%
         \textbf{Two-time spin correlations from a reused process tensor.}
+        The time grid has spacing \(\Omega\Delta t=0.5\) and ends at \(\Omega t_{\mathrm f}=5.5\).
         The upper panels show the real parts of $C_{zz}$, $C_{zx}$, and $C_{xy}$ for the two-spin model in Eq.~\eqref{eq:correlation-spin-model}; the lower panels show the corresponding imaginary parts.
         The autocorrelation has a unit real diagonal and the conjugate symmetry of Eq.~\eqref{eq:czz-structure}; the cross-correlation diagonals follow Eq.~\eqref{eq:cross-correlation-diagonal}.
         Every pixel is obtained by changing only the two operator-insertion times of the same stored process tensor.
@@ -349,8 +361,11 @@ We finally consider the opposite setting, in which the intervention deliberately
 Quantum testers and combs were introduced to describe the most general probing strategies for channels used over several times, including protocols in which an ancilla persists between uses~\cite{chiribellaMemoryEffectsQuantum2008, TheoreticalFrameworkQuantum}. 
 Such memory-assisted strategies are particularly natural for correlated circuit noise, whose implications for randomized benchmarking have been analysed in Refs.~\cite{RandomizedBenchmarkingNonMarkovian,QuantumNonMarkovianNoise}.
 
-We return to the thermal spin--boson process of Eq.~\eqref{eq:ramsey-spin-boson}, but attach an isolated ancillary qubit $A$ to the noisy processor qubit $S$.  
-The protocol is as follows: first SWAP the system and ancilla to store the logical state in $A$, then apply a $Z_A$ gate only on the ancilla while it is parked away from the bath, and then do the second SWAP to retrieve it. 
+We return to the thermal spin--boson model of Eq.~\eqref{eq:ramsey-spin-boson} in Sec.~\ref{subsec:workflow-ramsey} and attach an isolated ancillary qubit \(A\) to the noisy processor qubit \(S\).
+Here we use \(\alpha=0.008\) and 24 bosonic modes with three Fock levels per mode at \(k_{\mathrm B}T/(\hbar\omega_c)=0.625\).
+We evolve the system with \(\omega_c\Delta t=0.8\) until \(\omega_c t_{\mathrm f}=20\).
+At \(\omega_c t=4\), a SWAP stores the logical state in \(A\), where it is isolated from the bath.
+We apply \(Z_A\) at \(\omega_c t=8\) and retrieve the state with a second SWAP at \(\omega_c t=12\).
 The persistent ancillary wire turns this sequence into a temporally correlated tester. 
 %
 \begin{figure}[H]
@@ -358,7 +373,8 @@ The persistent ancillary wire turns this sequence into a temporally correlated t
     \includegraphics[width=\linewidth]{figures/tester_instrument.pdf}
     \caption{%
         \textbf{(a)~Schematic of the SWAP--phase--SWAP protocol.}
-        The process tensor acts on the processor qubit; two SWAPs exchange that qubit with the tester's ancillary memory, and a $Z$ gate acts on the ancilla while the logical state is parked away from the bath.
+        The process tensor acts on the processor qubit, which exchanges states with the ancilla at \(\omega_c t=4\) and \(12\).
+        A \(Z\) gate acts on the ancilla at \(\omega_c t=8\), and the evolution continues until \(\omega_c t_{\mathrm f}=20\).
         \textbf{(b)~Transverse magnetisation.}
         The first SWAP transfers $\langle X\rangle$ from the noisy processor $S$ to the isolated ancilla $A$; the $Z$ gate reverses its sign, and the second SWAP returns it; without a tester, $S$ continues to dephase.
         \textbf{(c)~System--ancilla mutual information.}

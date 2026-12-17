@@ -431,9 +431,9 @@ For a closed system, the density operator obeys the von Neumann equation
 \begin{equation}
     \frac{d\rho(t)}{dt}
     =
-    -i[H,\rho(t)]
+    -\frac{\mathrm i}{\hbar}[H,\rho(t)]
     =
-    -i\bigl(H\rho(t)-\rho(t)H\bigr).
+    -\frac{\mathrm i}{\hbar}\bigl(H\rho(t)-\rho(t)H\bigr).
     \label{eq:von-neumann-equation}
 \end{equation}
 %
@@ -441,11 +441,12 @@ Using the left and right actions from Eqs.~\eqref{eq:left-action} and~\eqref{eq:
 %
 \begin{equation}
     \frac{d}{dt}\lvert\rho(t)\rangle\!\rangle
-    = \mathcal L_H\lvert\rho(t)\rangle\!\rangle, \qquad \mathcal L_H=-i\bigl(H_{\mathrm L}-H_{\mathrm R}\bigr).
+    = \mathcal L_H\lvert\rho(t)\rangle\!\rangle, \qquad \mathcal L_H=-\frac{\mathrm i}{\hbar}\bigl(H_{\mathrm L}-H_{\mathrm R}\bigr).
     \label{eq:hamiltonian-liouvillian}
 \end{equation}
 %
-For an \code{OpSum} \(H=\sum_m h_m\), the package constructs this generator term by term: every operator string \(h_m\) is converted into its \code{_L} and \code{_R} actions before the Liouville MPO is built.
+In the Julia listings, we choose a time unit \(t_\ast\) and supply the dimensionless Hamiltonian \(t_\ast H/\hbar\) as an \code{OpSum}.
+The package constructs the generator term by term, converting each operator string into its \code{_L} and \code{_R} actions before building the Liouville MPO.
 It does not first construct the full Hilbert-space Hamiltonian MPO and vectorise that object.
 This keeps the construction local and preserves the structure already present in the \code{OpSum}.
 
@@ -454,7 +455,7 @@ Going beyond the unitary time evolution, the most common Markovian open-system g
 \begin{equation}
     \frac{d\rho}{dt}
     =
-    -i[H,\rho]
+    -\frac{\mathrm i}{\hbar}[H,\rho]
     + \sum_{\mu}\gamma_{\mu} \left(
         L_{\mu}\rho L_{\mu}^{\dagger}
         -\frac{1}{2}L_{\mu}^{\dagger}L_{\mu}\rho
@@ -467,7 +468,7 @@ The dictionary developed above translates it directly into
 \begin{equation}
     \mathcal L
     =
-    -i\bigl(H_{\mathrm L}-H_{\mathrm R}\bigr)
+    -\frac{\mathrm i}{\hbar}\bigl(H_{\mathrm L}-H_{\mathrm R}\bigr)
     + \sum_{\mu}\gamma_{\mu} \left[ (L_{\mu})_{\mathrm{Jump}}
         -\frac{1}{2}(L_{\mu}^{\dagger}L_{\mu})_{\mathrm L}
         -\frac{1}{2}(L_{\mu}^{\dagger}L_{\mu})_{\mathrm R} \right],
@@ -475,6 +476,7 @@ The dictionary developed above translates it directly into
 \end{equation}
 %
 where \((L_{\mu})_{\mathrm{Jump}}=L_{\mu}^{*}\otimes L_{\mu}\).
+For dimensionless jump operators, the numerical rates are \(\gamma_\mu t_\ast\), and the numerical timestep is \(\Delta t/t_\ast\).
 The package suffixes \code{_Jump}, \code{_LdagL_L}, and \code{_LdagL_R} implement precisely these three dissipative terms.
 
 %
@@ -536,7 +538,7 @@ Appendix~\ref{app:time-dynamics} gives minimal examples where we can use the exi
         & \(\langle\!\langle I\vert\rho\rangle\!\rangle\)
         & \code{inner(Id_L,rho_L)} \\ \(\langle O\rangle\)
         & \(\langle\!\langle O\vert\rho\rangle\!\rangle\)
-        & \code{inner(O_L,rho_L)} \\ \(-i[H,\rho]\)
+        & \code{inner(O_L,rho_L)} \\ \(-\frac{\mathrm i}{\hbar}[H,\rho]\)
         & \(\mathcal L_H\lvert\rho\rangle\!\rangle\)
         & \code{liouvillian_mpo} \\ \hline
     \end{tabular}
