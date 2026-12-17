@@ -89,7 +89,7 @@ A future implementation could therefore parallelise independent branches of the 
 The precise scheduling strategy should remain an implementation choice---in particular, it must balance task-level parallelism against threaded linear-algebra kernels and the memory cost of holding several intermediate PT--MPOs simultaneously---but the treelike organization provides the required independence without any change to the mathematical object returned to the user.
 
 ACE can also be extended from static to explicitly time-dependent bath modes.
-The current single-mode construction reuses a timestep propagator when the bath Hamiltonian is time independent.
+The current single-mode construction reuses a timestep propagator when the bath Hamiltonian is time-independent.
 Allowing the Hamiltonian of a bath mode, or its coupling to the system, to depend on time would instead let the builder generate a mode propagator appropriate to each interval \([t_k,t_{k+1}]\).
 At the API level, this could be expressed directly through the bath-mode Hamiltonian or coupling object, for example by permitting callable or otherwise time-dependent operator coefficients.
 A driven spin mode and its process tensor could then be constructed through a prospective interface such as in Listing~\ref{lst:roadmap-driven-bath-mode}:
@@ -110,7 +110,7 @@ driven_mode = spin_mode(bath_sites_L, H_E, rho_E0_L; coupling=H_SE)
 %
 \noindent
 The ACE builder would then read the mode at the requested time and construct the corresponding microscopic timestep map before carrying out the usual PT--MPO combination and compression.
-In this way driven auxiliary modes, modulated couplings, and other non-stationary environments could be introduced without changing the representation of the final process tensor.
+In this way, driven auxiliary modes, modulated couplings, and other non-stationary environments could be introduced without changing the representation of the final process tensor.
 
 More generally, the ACE backend provides a natural route toward user-defined baths and bath modes.
 The essential requirement of ACE is not that every environmental degree of freedom belongs to one of a small number of predefined physical classes, but that the influence of each independent microscopic component can be supplied as a compatible system--mode timestep map.
@@ -264,9 +264,9 @@ A complementary long-term direction is to construct process tensors from an expl
 Orthogonal-polynomial transformations map a system linearly coupled to a continuum of bosonic or fermionic modes onto a semi-infinite nearest-neighbour chain whose onsite energies, hopping amplitudes, and system--chain coupling are fixed by the bath spectral density~\cite{chinExactMappingSystemreservoir2010,priorEfficientSimulationStrong2010}.
 This mapping is exact before numerical truncation and places the environment in a geometry naturally suited to MPS/MPO methods.
 Finite-temperature extensions such as T-TEDOPA additionally permit thermal environments to be represented through temperature-dependent chain parameters and pure-state propagation~\cite{EfficientSimulationFiniteTemperature}.
-For finite simulations the chain length and, for bosons, the local Hilbert spaces must still be truncated, but rigorous error bounds are available for these approximations~\cite{SimulatingBosonicBaths}.
+For finite simulations, the chain length and, for bosons, the local Hilbert spaces must still be truncated, but rigorous error bounds are available for these approximations~\cite{SimulatingBosonicBaths}.
 Compared with ACE, this route does not require the bath to remain a collection of mutually independent modes during the simulation; compared with PT-TEMPO, it does not rely on evaluating the Gaussian Feynman--Vernon influence functional analytically.
-More interestingly, this formalism can accept initially correlated bath as an initial condition (although the bath modes still don't talk to each other).
+More interestingly, this formalism can accept an initially correlated bath as an initial condition (although the bath modes still do not talk to each other).
 It therefore offers a potentially broader route to strongly coupled and structured environments, at the price of explicitly propagating a many-body bath.
 
 The corresponding process tensor can be understood by viewing the discretised joint propagation as a two-dimensional space--time tensor network~\cite{keelingProcessTensorApproaches2025}.

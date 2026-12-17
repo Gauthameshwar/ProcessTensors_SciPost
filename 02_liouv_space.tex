@@ -46,7 +46,7 @@ Closing the two wires of an operator on the same index with a loop gives its tra
     (e)~The matrix multiplication \(AB=a_{ik}b_{kj}\).
     (f)~The tensor product \(A\otimes B=a_{ij}b_{kl}\), drawn by stacking \(A\) above \(B\).
     (g)~The trace \(\operatorname{Tr}(A)=a_{ii}\).
-    (h)~The transpose \(A^{\mathsf T}=A_{ji}\), obtained by bending the left and right wires to the opposite directions.}
+    (h)~The transpose \(A^{\mathsf T}=A_{ji}\), obtained by bending the left and right wires in opposite directions.}
     \label{fig:graphical-dictionary}
 \end{figure}
 %
@@ -237,7 +237,7 @@ expect_O = inner(O_L, rho_L) # (d) <O> = <<O|rho>>
 \markedsubsection{\tocboth}{Left and right actions}
 \label{subsec:left-right-actions}
 
-Vectorisation becomes especially useful when we want to describe an operation such as \(A\rho B\) as a linear action on the Liouville-space vector \(\lvert\rho\rangle\!\rangle\), because it brings the opeartions on the bra and ket bases to the same space.
+Vectorisation becomes especially useful when we want to describe an operation such as \(A\rho B\) as a linear action on the Liouville-space vector \(\lvert\rho\rangle\!\rangle\), because it brings the operations on the bra and ket bases to the same space.
 This allows Hamiltonian evolution, dissipative jumps, and process tensor contractions to be written as ordinary tensor-network operations or MPOs.
 The only small surprise is that multiplication from the right does not look exactly like multiplication from the left after vectorisation.
 The transpose appearing below is the bookkeeping rule that keeps the two descriptions consistent.
@@ -265,7 +265,7 @@ For the vectorised identity,
     \label{eq:operator-sliding}
 \end{equation}
 %
-Graphically, \(A\) sits on the ket rail of the cup; after it slides through the bend it reappears transposed on the bra rail [Fig.~\ref{fig:left-right-wire-sliding}a].
+Graphically, \(A\) sits on the ket rail of the cup; after it slides through the bend, it reappears transposed on the bra rail [Fig.~\ref{fig:left-right-wire-sliding}a].
 The transpose is not an additional physical operation; it records the change in index ordering induced by our column-major vectorisation convention.
 Applying this identity to a product gives Roth's lemma~\cite{Roth1934},
 %
@@ -449,7 +449,7 @@ For an \code{OpSum} \(H=\sum_m h_m\), the package constructs this generator term
 It does not first construct the full Hilbert-space Hamiltonian MPO and vectorise that object.
 This keeps the construction local and preserves the structure already present in the \code{OpSum}.
 
-Going beyond the unitary time evolution, the most common Markovian open-system generator is the Gorini--Kossakowski--Lindblad--Sudarshan (GKLS) master equation,
+Going beyond the unitary time evolution, the most common Markovian open-system generator is the Gorini--Kossakowski--Lindblad--Sudarshan (GKLS) master equation~\cite{lindbladGeneratorsQuantumDynamical1976,goriniCompletelyPositiveDynamical1976},
 %
 \begin{equation}
     \frac{d\rho}{dt}

@@ -136,7 +136,7 @@
       \PTTransposeBends{g1h}
       \PTIndexLabel[anchor=west, math={i}, xshift=1.6pt]{g1h-i}
       \PTIndexLabel[anchor=east, math={j}, xshift=-1.6pt]{g1h-j}
-      \node[g1eq, below=4.0pt] at (0,-0.72) {\(A^{\mathsf T}=A_{ji'}\)};
+      \node[g1eq, below=4.0pt] at (0,-0.72) {\(A^{\mathsf T}=A_{ji}\)};
     \end{scope}
   \end{scope}
 \end{tikzpicture}
